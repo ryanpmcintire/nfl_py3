@@ -10,7 +10,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** NYJ -3.5 in NYJ at MIA. The pool scores one Best Pick per regular-season week. This pick was the Tuesday star, held until the Sunday-morning re-nomination moves it.
+**Best Pick of the week (★):** SEA +3.5 in SEA at SF. The pool scores one Best Pick per regular-season week. The star moved here on Sunday morning: it is provisionally the highest estimated chance to cover among games still open for changes at the spread the pool locked on Tuesday. Its estimated lead over the other picks is uncertain. Tuesday's Best Pick was NYJ -3.5 in NYJ at MIA.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
@@ -24,10 +24,10 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Sun, Nov 29 | LV at CLE  | CLE -4.5         | 57.3%          |
 | Sun, Nov 29 | NE at LAC  | NE +1.5          | 75.3%          |
 | Sun, Nov 29 | NO at CIN  | CIN -9.5         | 51.4%          |
-| Sun, Nov 29 | NYG at IND | IND +6.5         | 59.5%          |
-| Sun, Nov 29 | NYJ at MIA | ★ NYJ -3.5       | 73.6%          |
-| Sun, Nov 29 | SEA at SF  | SEA +3.5         | 80.8%          |
-| Sun, Nov 29 | TEN at JAX | TEN +14.5        | 55.7%          |
+| Sun, Nov 29 | NYG at IND | IND +6.5         | 63.4%          |
+| Sun, Nov 29 | NYJ at MIA | NYJ -3.5         | 76.6%          |
+| Sun, Nov 29 | SEA at SF  | ★ SEA +3.5       | 80.8%          |
+| Sun, Nov 29 | TEN at JAX | TEN +14.5        | 58.4%          |
 | Sun, Nov 29 | WAS at ARI | ARI +7.5         | 56.0%          |
 | Mon, Nov 30 | CAR at TB  | CAR +2.5         | 51.8%          |
 
@@ -39,6 +39,8 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 <!-- LATE_WEEK_REFRESH:START -->
 ## Late-week refresh
+
+The Best Pick moved to SEA at SF on the Sunday refresh. It provisionally has the highest estimated chance to cover among games that have not kicked off at the spread the pool locked on Tuesday. Its estimated lead over the other picks is uncertain. Tuesday's Best Pick was NYJ at MIA.
 
 2 picks changed since the Tuesday card. The new picks below replace the corresponding picks above; each keeps its original grading line. Cover chance uses the latest information available before the pick locked.
 

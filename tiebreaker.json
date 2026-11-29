@@ -49,11 +49,11 @@
   },
   "total_move_quote": {
     "books": 1,
-    "observed_at_utc": "2026-11-29T00:00:52.473297+00:00",
-    "path": "data\\market\\raw\\20261129T000052Z\\quotes.parquet",
-    "sha256": "74f799c4dce59297d158023766395c9c9b7a1231d0e8e87834f0a76a5153415f"
+    "observed_at_utc": "2026-11-29T13:16:37.454656+00:00",
+    "path": "data\\market\\raw\\20261129T131637Z\\quotes.parquet",
+    "sha256": "5ebf93ba56ef6f3400f0b8cb2ace1d459a5776d5c72c010e5cbb24f4c7f0f906"
   },
-  "total_move_refreshed_at_utc": "2026-11-29T00:15:58.479023+00:00",
+  "total_move_refreshed_at_utc": "2026-11-29T13:31:02.129051+00:00",
   "total_move_slope": 0.8,
   "total_move_status": "adjusted",
   "tuesday_total": 43.5,
