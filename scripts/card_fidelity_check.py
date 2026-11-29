@@ -16,7 +16,7 @@ import check_served_terms
 import mos_fetch
 import pandas as pd
 
-from nfl_ats import pick_refresh
+from nfl_ats import pick_refresh, players
 from nfl_ats.active_model import active_forecast_season_week
 from nfl_ats.clv import LIVE_CAPTURE_KIND, load_decision_quotes
 from nfl_ats.pick_probability import (
@@ -27,6 +27,7 @@ from nfl_ats.pick_probability import (
 )
 from nfl_ats.qb_identity_features import default_depth_chart_observations
 from nfl_ats.sharp_book_movement_features import LEADER_BOOKS, sharp_book_movement_features
+from nfl_ats.specialist_absence_fade_refresh_overlay import latest_nflverse_injuries_snapshot
 
 REPO = Path(__file__).resolve().parents[1]
 CARD_PATH = REPO / "CURRENT_PREDICTIONS.md"
@@ -166,7 +167,16 @@ def written_before(
     return latest(writes, limit)
 
 
-def depth_starters(as_of: pd.Timestamp) -> dict[str, str]:
+def listed_out_qbs(season: int, week: int, as_of: pd.Timestamp) -> frozenset[str]:
+    path = latest_nflverse_injuries_snapshot(REPO / "data", as_of=as_of)
+    if path is None:
+        return frozenset()
+    injuries = pd.read_parquet(path, columns=["season", "week", "gsis_id", "report_status"])
+    visible = injuries.loc[injuries["season"].eq(season) & injuries["week"].eq(week)]
+    return players._qb_ids_listed_out(visible)
+
+
+def depth_starters(as_of: pd.Timestamp, listed_out: frozenset[str]) -> dict[str, str]:
     depth = default_depth_chart_observations()
     if depth.empty:
         return {}
@@ -176,7 +186,11 @@ def depth_starters(as_of: pd.Timestamp) -> dict[str, str]:
     ).loc[lambda rows: rows["position"].eq("QB") & rows["observed"].le(as_of)]
     newest = depth.groupby("team")["observed"].transform("max")
     current = depth.loc[depth["observed"].eq(newest)].sort_values("rank", kind="stable")
-    return current.groupby("team")["gsis_id"].first().astype(str).to_dict()
+    starters = {}
+    for team, rows in current.groupby("team"):
+        eligible = rows.loc[~rows["gsis_id"].astype(str).isin(listed_out)]
+        starters[str(team)] = str((rows if eligible.empty else eligible)["gsis_id"].iloc[0])
+    return starters
 
 
 def check(season: int, week: int, now: pd.Timestamp) -> dict[str, Any]:
@@ -319,7 +333,9 @@ def check(season: int, week: int, now: pd.Timestamp) -> dict[str, Any]:
                 found.append(f"open-air game without served {'/'.join(missing)} after MOS fetch")
         instant = refresh[1] if refresh is not None else as_of[gid]
         if instant not in starters_by_instant:
-            starters_by_instant[instant] = depth_starters(instant)
+            starters_by_instant[instant] = depth_starters(
+                instant, listed_out_qbs(season, week, instant)
+            )
         starters = starters_by_instant[instant]
         for team_side, team in (("home", game.home_team), ("away", game.away_team)):
             projected = inputs.loc[gid].get(f"{team_side}_projected_qb_id")

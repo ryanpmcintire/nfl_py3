@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-11-29T13:39:39.962351+00:00`
+Refreshed at: `2026-11-29T13:57:23.552888+00:00`
 
 ## Start here
 
@@ -21,15 +21,12 @@ Refreshed at: `2026-11-29T13:39:39.962351+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `61b2e3484ef0` — Republish the site with the latest settled results
-- Pending change set: 319 paths
-  - `M  CURRENT_PREDICTIONS.md`
-  - `M  docs/findings.html`
-  - `M  docs/history.html`
-  - `M  docs/index.html`
+- Baseline commit: `f7fdc3ab7454` — Republish the site with the latest settled results
+- Pending change set: 315 paths
+  - `A  docs/lanes/week12-sunday-2026-11-29.md`
   - ` M docs/lead64_freshness_audit.md`
-  - `M  docs/model.html`
   - ` M scripts/armb_forward_log.py`
+  - `M  scripts/card_fidelity_check.py`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
   - ` M scripts/lead102_blinded_read.py`
@@ -43,7 +40,10 @@ Refreshed at: `2026-11-29T13:39:39.962351+00:00`
   - ` M scripts/mod23_unit9b.py`
   - ` M scripts/mod24_u1.py`
   - ` M scripts/mod24_u2.py`
-  - ...and 299 more
+  - ` M scripts/mod24_u2b.py`
+  - ` M scripts/mod24_u7a.py`
+  - ` M scripts/mod24_u7b.py`
+  - ...and 295 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
