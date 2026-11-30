@@ -26,9 +26,9 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Sun, Nov 29 | NO at CIN  | NO +9.5          | 51.3%          |
 | Sun, Nov 29 | NYG at IND | IND +6.5         | 65.9%          |
 | Sun, Nov 29 | NYJ at MIA | NYJ -3.5         | 77.6%          |
-| Sun, Nov 29 | SEA at SF  | ★ SEA +3.5       | 80.8%          |
+| Sun, Nov 29 | SEA at SF  | ★ SEA +3.5       | 79.0%          |
 | Sun, Nov 29 | TEN at JAX | TEN +14.5        | 58.4%          |
-| Sun, Nov 29 | WAS at ARI | ARI +7.5         | 56.0%          |
+| Sun, Nov 29 | WAS at ARI | ARI +7.5         | 57.4%          |
 | Mon, Nov 30 | CAR at TB  | CAR +2.5         | 51.5%          |
 
 **Tiebreaker (last game, CAR at TB):** TB 22 - CAR 20, total 42 (market total 43.5) -- consistent with the CAR +2.5 pick.
