@@ -15,7 +15,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** SEA +3.5 in SEA at SF. The pool scores one Best Pick per regular-season week. This pick was provisionally chosen because it has the highest estimated chance to cover among eligible games. Its estimated lead over the other picks is uncertain.
+**Best Pick of the week (★):** SEA +3.5 in SEA at SF. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
@@ -28,12 +28,12 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Sun, Nov 29 | BAL at HOU | HOU -6.5         | 54.4%          |
 | Sun, Nov 29 | LV at CLE  | CLE -4.5         | 57.3%          |
 | Sun, Nov 29 | NE at LAC  | NE +1.5          | 75.3%          |
-| Sun, Nov 29 | NO at CIN  | CIN -9.5         | 51.4%          |
-| Sun, Nov 29 | NYG at IND | IND +6.5         | 63.4%          |
-| Sun, Nov 29 | NYJ at MIA | NYJ -3.5         | 76.6%          |
-| Sun, Nov 29 | SEA at SF  | ★ SEA +3.5       | 80.8%          |
+| Sun, Nov 29 | NO at CIN  | NO +9.5          | 51.3%          |
+| Sun, Nov 29 | NYG at IND | IND +6.5         | 65.9%          |
+| Sun, Nov 29 | NYJ at MIA | NYJ -3.5         | 77.6%          |
+| Sun, Nov 29 | SEA at SF  | ★ SEA +3.5       | 79.0%          |
 | Sun, Nov 29 | TEN at JAX | TEN +14.5        | 58.4%          |
-| Sun, Nov 29 | WAS at ARI | ARI +7.5         | 56.0%          |
+| Sun, Nov 29 | WAS at ARI | ARI +7.5         | 57.4%          |
 | Mon, Nov 30 | CAR at TB  | CAR +2.5         | 51.5%          |
 
 [Open the standalone card](CURRENT_PREDICTIONS.md) for provenance and interpretation.
@@ -47,7 +47,7 @@ close. A close-graded number alone is never grounds to reject a candidate
 (see `AGENTS.md`); it is reported below only as the secondary figure it is.
 
 <!-- ACTIVE_MODEL_STATE:START -->
-Active model: `market_residual` with `weak_stack` features (`c2112427d3785dd7`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
+Active model: `market_residual` with `weak_stack` features (`33a4b9ea9a027075`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
 
 - **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.36%** on **1,537 paired games**, week-blocked 95% interval [50.81%, 55.85%].
 - Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.46%** (1,174 of 2,238 non-push games), week-blocked 95% interval [50.36%, 54.51%].

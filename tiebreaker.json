@@ -3,10 +3,10 @@
   "blended_total": 42.47307599992416,
   "comparison_total_blend_k01": 43.5462267576354,
   "consistency_note": "consistent with the CAR +2.5 pick",
-  "current_median_total": 44.0,
-  "forecast_artifact": "margin_predictions/2026-week-12-20261129T171242Z",
+  "current_median_total": 43.5,
+  "forecast_artifact": "margin_predictions/2026-week-12-20261130T171157Z",
   "game_id": "2026_12_CAR_TB",
-  "generated_at_utc": "2026-11-29T17:21:33.752736+00:00",
+  "generated_at_utc": "2026-11-30T17:21:21.857347+00:00",
   "guess_away": 20,
   "guess_home": 22,
   "home": "TB",
@@ -14,7 +14,7 @@
   "lattice_centre_margin": 1.681911885637573,
   "market_total": 43.5,
   "method_note": "one lattice, one margin, one total -- see docs/tiebreaker.md",
-  "model_id": "c2112427d3785dd7",
+  "model_id": "33a4b9ea9a027075",
   "pick_cover_probability": 0.5812389223349241,
   "pick_push_probability": 0.0,
   "pick_side": "AWAY",
@@ -26,12 +26,12 @@
   "served_total_method": "joint_residual",
   "total_low_side_shade_points": -1.0,
   "total_low_side_shade_source": "docs/tiebreaker_low_side_shading.md",
-  "total_move_adjustment": 0.4,
+  "total_move_adjustment": 0.0,
   "total_move_applied_adjustment": 0.0,
   "total_move_baseline": {
     "blended_total": 42.47307599992416,
     "consistency_note": "consistent with the CAR +2.5 pick",
-    "generated_at_utc": "2026-11-29T17:21:33.752736+00:00",
+    "generated_at_utc": "2026-11-30T17:21:21.857347+00:00",
     "guess_away": 20,
     "guess_home": 22,
     "lattice_centre_margin": 1.681911885637573,
@@ -42,20 +42,9 @@
     "pick_spread_line": 2.5,
     "served_total": 42.47307599992416
   },
-  "total_move_deadline_utc": "2026-11-29T21:00:00+00:00",
-  "total_move_fit": {
-    "path": "artifacts\\tiebreaker_total_move\\fit.json",
-    "sha256": "05f969696ef8a6486c963f828bde358ed1513c639ca377d4c59d3098273f7ea4"
-  },
-  "total_move_quote": {
-    "books": 1,
-    "observed_at_utc": "2026-11-29T20:21:02.638288+00:00",
-    "path": "data\\market\\raw\\20261129T202102Z\\quotes.parquet",
-    "sha256": "2b4bef1fc543a1428ef20fa28d8e155feba172f3b18cde3343231bd4e3cb8402"
-  },
-  "total_move_refreshed_at_utc": "2026-11-29T20:35:45.357433+00:00",
-  "total_move_slope": 0.8,
-  "total_move_status": "same_cell",
+  "total_move_fit": null,
+  "total_move_slope": null,
+  "total_move_status": "tuesday_baseline",
   "tuesday_total": 43.5,
   "week": 12
 }

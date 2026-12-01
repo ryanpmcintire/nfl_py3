@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 12
 
-Published from the synchronized weak stack model, 2026-11-29 17:21 UTC.
+Published from the synchronized weak stack model, 2026-11-30 17:21 UTC.
 
-<!-- publication: model_id=c2112427d3785dd7 published_at_utc=2026-11-29T17:21:33.752736+00:00 -->
+<!-- publication: model_id=33a4b9ea9a027075 published_at_utc=2026-11-30T17:21:21.857347+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -10,7 +10,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** SEA +3.5 in SEA at SF. The pool scores one Best Pick per regular-season week. This pick was provisionally chosen because it has the highest estimated chance to cover among eligible games. Its estimated lead over the other picks is uncertain.
+**Best Pick of the week (★):** SEA +3.5 in SEA at SF. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
