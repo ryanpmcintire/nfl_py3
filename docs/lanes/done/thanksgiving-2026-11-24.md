@@ -22,6 +22,9 @@ Week 12 lock plus the owner's Thanksgiving side pot ($500: all three Thanksgivin
 - Scheduler restarted 13:29 (one daemon, 466 enabled jobs). thanksgiving_total_wed_1840 and _thu_1210 MANUAL-RUN OK (skipped by date).
 - Fixed reader text: card_explanation.py said "taken together its inputs land on PHI" when the model leaned DAL and served terms carried the pick; now "the adjustments that follow carry the pick to ...". publish-predictions + publish-board rerun in background to rewrite explanations.json.
 
+## Result (measured 2026-12-01)
+- thanksgiving_total_wed_1840 and _thu_1210 ran OK. Finals: CHI 39 DET 35, PHI 39 DAL 38, KC 10 BUF 13; combined 174 (guess 149, middle half 134-167). Card: DET +2.5 lost, PHI +8.5 won, BUF -2.5 won, so the three-right side pot was lost on CHI at DET. Closed.
+
 ## Tried
 - Neighborhood median from tiebreaker.py drifts low for high totals (CHI at DET 55.5 fell back to all history, median 44); residuals around the served total used instead.
 

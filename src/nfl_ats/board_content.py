@@ -2536,6 +2536,7 @@ class PoolOutlook:
     luck_coin: tuple[int, int] = (0, 0)
     luck_field: tuple[int, int] = (0, 0)
     luck_ours: int = 0
+    last_week_text: str = ""
 
 
 def _percent_text(value: float) -> str:
@@ -2665,13 +2666,23 @@ def _load_pool_outlook(
         start = result["start"]
         chance = result["p_first_served"]
         low, high = chance["interval_95"]
-        totals = [
-            sum(int(value) for value in entry.split())
+        rows = [
+            [int(value) for value in entry.split()]
             for line in raw_files[-1].read_text(encoding="utf-8").splitlines()
             if not line.startswith("#")
             for entry in line.split("|")
             if entry.strip()
         ]
+        totals = [sum(row) for row in rows]
+        last_week = field_weeks[-1]
+        last_week_scores = [row[-1] for row in rows if len(row) == weeks_played]
+        last_week_text = (
+            f"In Week {int(last_week['week'])} the pool's entries averaged "
+            f"{float(last_week['mean']):.1f} right out of {int(last_week['games'])}; "
+            f"the best scored {max(last_week_scores)}."
+            if last_week_scores and len(last_week_scores) == len(rows)
+            else ""
+        )
         points = int(start["points"])
         rank = int(start["rank"])
         entries = int(start["entries"])
@@ -2773,6 +2784,7 @@ def _load_pool_outlook(
         assumption_text=assumption_text,
         as_of_text=f"After Week {weeks_played}",
         stale_text=stale,
+        last_week_text=last_week_text,
     )
 
 

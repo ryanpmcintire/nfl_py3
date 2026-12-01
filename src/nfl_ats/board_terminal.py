@@ -1866,6 +1866,11 @@ def _pool_outlook_section(content: BoardContent) -> str:
         return ""
     stale = f'<p class="policy-note">{escape(outlook.stale_text)}</p>' if outlook.stale_text else ""
     foot = outlook.scenario_text or outlook.range_text
+    rank_foot = " ".join(
+        text
+        for text in (f"{outlook.points_text}.", outlook.gap_text, outlook.last_week_text)
+        if text
+    )
     worked_out = (
         f"{outlook.assumption_text} {outlook.range_text}"
         if outlook.scenario_text
@@ -1878,7 +1883,7 @@ def _pool_outlook_section(content: BoardContent) -> str:
         '<div class="kpi-grid">'
         '<div class="kpi"><span class="label">Our rank</span>'
         f'<span class="value">{escape(outlook.rank_text)}</span>'
-        f'<span class="foot">{escape(outlook.points_text)}. {escape(outlook.gap_text)}</span></div>'
+        f'<span class="foot">{escape(rank_foot)}</span></div>'
         '<div class="kpi"><span class="label">Chance of finishing first</span>'
         f'<span class="value">{escape(outlook.chance_text)}</span>'
         f'<span class="foot">{escape(foot)}</span></div>'
