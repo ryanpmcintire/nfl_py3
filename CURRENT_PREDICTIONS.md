@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 12
 
-Published from the synchronized weak stack model, 2026-11-30 17:21 UTC.
+Published from the synchronized weak stack model, 2026-12-01 19:50 UTC.
 
-<!-- publication: model_id=33a4b9ea9a027075 published_at_utc=2026-11-30T17:21:21.857347+00:00 -->
+<!-- publication: model_id=875a31226dc75f15 published_at_utc=2026-12-01T19:50:25.461612+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -31,7 +31,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Sun, Nov 29 | WAS at ARI | ARI +7.5         | 57.4%          |
 | Mon, Nov 30 | CAR at TB  | CAR +2.5         | 51.5%          |
 
-**Tiebreaker (last game, CAR at TB):** TB 22 - CAR 20, total 42 (market total 43.5) -- consistent with the CAR +2.5 pick.
+**Tiebreaker (last game, CAR at TB):** TB 23 - CAR 20, total 43 (market total 43.5) -- consistent with the TB -2.5 pick.
 
 **Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, inactives, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: none. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
 
