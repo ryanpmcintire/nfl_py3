@@ -15,22 +15,22 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** DEN -15.5 in MIA at DEN. The pool scores one Best Pick per regular-season week. This pick was provisionally chosen because it has the highest estimated chance to cover among eligible games. Its estimated lead over the other picks is uncertain.
+**Best Pick of the week (★):** DEN -15.5 in MIA at DEN. The pool scores one Best Pick per regular-season week. This pick was the Tuesday star, held until the Sunday-morning re-nomination moves it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 03 | KC at LA   | LA +2.5          | 50.9%          |
-| Sun, Dec 06 | BUF at NE  | BUF -9.5         | 56.3%          |
+| Thu, Dec 03 | KC at LA   | LA +2.5          | 51.0%          |
+| Sun, Dec 06 | BUF at NE  | BUF -9.5         | 56.6%          |
 | Sun, Dec 06 | CAR at MIN | MIN -6.5         | 53.4%          |
-| Sun, Dec 06 | CIN at CLE | CLE +7.5         | 52.9%          |
-| Sun, Dec 06 | DET at ATL | ATL +4.5         | 52.7%          |
-| Sun, Dec 06 | GB at NO   | GB -6.5          | 52.6%          |
+| Sun, Dec 06 | CIN at CLE | CLE +7.5         | 53.4%          |
+| Sun, Dec 06 | DET at ATL | ATL +4.5         | 52.5%          |
+| Sun, Dec 06 | GB at NO   | GB -6.5          | 52.1%          |
 | Sun, Dec 06 | HOU at PIT | HOU -2.5         | 55.7%          |
 | Sun, Dec 06 | JAX at CHI | CHI -3.5         | 51.6%          |
 | Sun, Dec 06 | LAC at TB  | TB -6.5          | 51.8%          |
-| Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 61.8%          |
-| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 53.2%          |
-| Sun, Dec 06 | SF at NYG  | SF -5.5          | 57.8%          |
+| Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 61.7%          |
+| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 53.0%          |
+| Sun, Dec 06 | SF at NYG  | SF -5.5          | 57.5%          |
 | Sun, Dec 06 | WAS at TEN | WAS -5.5         | 58.8%          |
 | Mon, Dec 07 | DAL at SEA | DAL +6.5         | 53.5%          |
 
@@ -45,7 +45,7 @@ close. A close-graded number alone is never grounds to reject a candidate
 (see `AGENTS.md`); it is reported below only as the secondary figure it is.
 
 <!-- ACTIVE_MODEL_STATE:START -->
-Active model: `market_residual` with `weak_stack` features (`6c512687bac8d7d0`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
+Active model: `market_residual` with `weak_stack` features (`f29eb1e5d5fee6a3`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
 
 - **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.36%** on **1,537 paired games**, week-blocked 95% interval [50.87%, 55.88%].
 - Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.09%** (1,174 of 2,254 non-push games), week-blocked 95% interval [49.98%, 54.15%].
