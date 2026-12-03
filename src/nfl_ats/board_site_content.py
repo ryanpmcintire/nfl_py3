@@ -445,6 +445,7 @@ class SeasonSoFar:
     leader_split_games: tuple[tuple[str, str, str, str, str], ...] = ()
     calibration_rows: tuple[tuple[str, int, str, str], ...] = ()
     side_type_rows: tuple[tuple[str, int, str, str, str], ...] = ()
+    team_rows: tuple[tuple[str, int, str, str, str], ...] = ()
 
     @property
     def has_rows(self) -> bool:
@@ -866,6 +867,46 @@ def _side_type_rows(
     return tuple(out)
 
 
+def _team_rows(
+    rows: Sequence[HistoryPickRow],
+) -> tuple[tuple[str, int, str, str, str], ...]:
+    tallies: dict[str, dict[str, list[int]]] = {}
+
+    def tally(team: str, kind: str, slot: int) -> None:
+        counts = tallies.setdefault(team, {"card": [0, 0, 0], "on": [0, 0, 0], "ats": [0, 0, 0]})
+        counts[kind][slot] += 1
+
+    for row in rows:
+        if row.pick_side not in {"HOME", "AWAY"}:
+            continue
+        picked = row.pick_team
+        other = row.away_team if row.pick_side == "HOME" else row.home_team
+        if row.status == "push":
+            for team in (picked, other):
+                tally(team, "card", 2)
+                tally(team, "ats", 2)
+            tally(picked, "on", 2)
+            continue
+        if row.status != "settled" or row.correct is None:
+            continue
+        card_slot = 0 if row.correct else 1
+        for team in (picked, other):
+            tally(team, "card", card_slot)
+        tally(picked, "on", card_slot)
+        tally(picked, "ats", card_slot)
+        tally(other, "ats", 1 - card_slot)
+    return tuple(
+        (
+            team,
+            sum(counts["card"]),
+            _plain_record(*counts["card"]),
+            _plain_record(*counts["on"]) if sum(counts["on"]) else "never picked",
+            _plain_record(*counts["ats"]),
+        )
+        for team, counts in sorted(tallies.items())
+    )
+
+
 def _build_season_so_far(
     picks: Sequence[HistoryPickRow],
     assessments: Sequence[ChallengerAssessment],
@@ -938,6 +979,7 @@ def _build_season_so_far(
         leader_split_games=leader_split[3],
         calibration_rows=_calibration_rows(season_rows),
         side_type_rows=_side_type_rows(season_rows),
+        team_rows=_team_rows(season_rows),
         tuesday_week_records=_week_records(
             [row for row in tuesday_picks if season is None or row.season == season],
             minimum_weeks=1,

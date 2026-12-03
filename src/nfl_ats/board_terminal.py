@@ -2762,6 +2762,36 @@ def _side_type_html(block: SeasonSoFar) -> str:
     )
 
 
+def _team_records_html(block: SeasonSoFar) -> str:
+    if not block.team_rows:
+        return ""
+    body = "".join(
+        "<tr>"
+        f'<td data-label="Team"><b>{escape(team)}</b></td>'
+        f'<td data-label="Games finished">{games}</td>'
+        f'<td data-label="Card in their games">{escape(in_games)}</td>'
+        f'<td data-label="Card picking them">{escape(on_team)}</td>'
+        f'<td data-label="Team against the line">{escape(ats)}</td>'
+        "</tr>"
+        for team, games, in_games, on_team, ats in block.team_rows
+    )
+    return (
+        '<details class="policy-note" open><summary class="micro" style="cursor:pointer;">'
+        "Every team: how the card did in their games, how it did picking them, and how "
+        "they did against the line</summary>"
+        "<p>Finished games this season, all graded at the pool&rsquo;s line. "
+        "<b>Card in their games</b> counts every game the team played, whichever side "
+        "the card took. <b>Card picking them</b> counts only the games where the card "
+        "took that team. <b>Team against the line</b> is the team&rsquo;s own cover "
+        "record, with the card left out. A handful of games per team is a small sample, "
+        "so one result moves a record a lot.</p>"
+        '<div class="board-scroll"><table class="board"><thead><tr>'
+        "<th>Team</th><th>Games finished</th><th>Card in their games</th>"
+        "<th>Card picking them</th><th>Team against the line</th>"
+        f"</tr></thead><tbody>{body}</tbody></table></div></details>"
+    )
+
+
 def _leader_split_html(block: SeasonSoFar) -> str:
     if not block.leader_split_text:
         return ""
@@ -2832,6 +2862,7 @@ def _season_so_far_section_html(block: SeasonSoFar | None) -> str:
         f'<p class="policy-note">{escape(block.tiebreaker_text)}</p>',
         _calibration_html(block),
         _side_type_html(block),
+        _team_records_html(block),
         _leader_split_html(block),
     ]
     if block.challengers:

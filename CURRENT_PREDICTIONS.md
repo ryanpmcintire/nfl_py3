@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 13
 
-Published from the synchronized weak stack model, 2026-12-03 02:06 UTC.
+Published from the synchronized weak stack model, 2026-12-03 18:59 UTC.
 
-<!-- publication: model_id=5a9e71db971d4731 published_at_utc=2026-12-03T02:06:00.859389+00:00 -->
+<!-- publication: model_id=f7c4d31d4f3464a3 published_at_utc=2026-12-03T18:59:25.243522+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -15,23 +15,23 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
 | Thu, Dec 03 | KC at LA   | LA +2.5          | 56.9%          |
-| Sun, Dec 06 | BUF at NE  | BUF -9.5         | 53.4%          |
-| Sun, Dec 06 | CAR at MIN | MIN -6.5         | 56.6%          |
-| Sun, Dec 06 | CIN at CLE | CLE +7.5         | 54.0%          |
-| Sun, Dec 06 | DET at ATL | ATL +4.5         | 55.7%          |
-| Sun, Dec 06 | GB at NO   | NO +6.5          | 56.6%          |
+| Sun, Dec 06 | BUF at NE  | BUF -9.5         | 53.5%          |
+| Sun, Dec 06 | CAR at MIN | MIN -6.5         | 56.7%          |
+| Sun, Dec 06 | CIN at CLE | CLE +7.5         | 54.2%          |
+| Sun, Dec 06 | DET at ATL | ATL +4.5         | 55.6%          |
+| Sun, Dec 06 | GB at NO   | NO +6.5          | 55.7%          |
 | Sun, Dec 06 | HOU at PIT | HOU -2.5         | 51.1%          |
-| Sun, Dec 06 | JAX at CHI | JAX +3.5         | 50.6%          |
-| Sun, Dec 06 | LAC at TB  | LAC +6.5         | 50.4%          |
-| Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 71.8%          |
-| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 52.5%          |
-| Sun, Dec 06 | SF at NYG  | SF -5.5          | 57.0%          |
+| Sun, Dec 06 | JAX at CHI | JAX +3.5         | 50.4%          |
+| Sun, Dec 06 | LAC at TB  | LAC +6.5         | 50.2%          |
+| Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 71.7%          |
+| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 52.8%          |
+| Sun, Dec 06 | SF at NYG  | SF -5.5          | 57.2%          |
 | Sun, Dec 06 | WAS at TEN | TEN +5.5         | 52.6%          |
 | Mon, Dec 07 | DAL at SEA | DAL +6.5         | 53.0%          |
 
 **Tiebreaker (last game, DAL at SEA):** SEA 28 - DAL 24, total 52 (market total 52) -- consistent with the DAL +6.5 pick.
 
-**Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: inactives. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
+**Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, projected lineups, referee assignments, player arrests, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: inactives. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
 
 `Cover chance` is the picked side's chance to cover. Cover chance is a fitted estimate, excluding ties. Across 1,503 past games with each season held out of fitting, strong estimates won 55% using only Tuesday's information and 59% once later line moves were known; slight estimates won 53% and 52%. These broad groups do not establish a large advantage for the single highest estimate.
 
