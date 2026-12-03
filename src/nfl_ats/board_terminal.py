@@ -939,6 +939,17 @@ def _default_game_id(content: BoardContent) -> str:
     return ""
 
 
+def _team_record_cell(game: GameRow) -> str:
+    if not game.team_record_lines:
+        return "&ndash;"
+    return "".join(
+        f'<span class="team-record-line"><b>{escape(team)}</b> '
+        f"in games {escape(games)} &middot; on them {escape(picked)} "
+        f"&middot; vs line {escape(line)}</span>"
+        for team, games, picked, line in game.team_record_lines
+    )
+
+
 def _market_now_html(game: GameRow, market_text: str, move_cls: str) -> str:
     if game.market_now is None:
         main = f'<span class="mn-line">{escape(market_text)}</span>'
@@ -1073,8 +1084,8 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
                 f'<td class="flipline" data-label="Flips at">{_flip_line_html(game)}</td>'
                 f'<td class="conf" data-label="Confidence">{conf_cell}</td>'
                 + (
-                    '<td class="team-record" data-label="Model on this team">'
-                    f"{escape(game.team_record_text) if game.team_record_text else '&ndash;'}</td>"
+                    '<td class="team-record" data-label="Team records">'
+                    f"{_team_record_cell(game)}</td>"
                     if show_team_record
                     else ""
                 )
@@ -1124,9 +1135,11 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
         "three-way split. The note below the table gives the exact cutoffs."
     )
     team_record_help = (
-        "Our record this season in games where we picked each team, before this week: "
-        "the team we picked first, then the other team. "
-        "In past seasons a team's record here did not predict the next pick: going "
+        "Three records for each team this season before this week, graded at the pool's "
+        "line, the team we picked first. In games: the card's record in every game the "
+        "team played, whichever side it took. On them: the card's record when it picked "
+        "that team. Vs line: the team's own cover record, with the card left out. "
+        "In past seasons the card's record on a team did not predict the next pick: going "
         "against the model on teams where it was below .500 would have done worse."
     )
     column_guide = (
@@ -1135,11 +1148,7 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
         f"<dt>Cover chance</dt><dd>{escape(probability_help)}</dd>"
         f"<dt>Flips at</dt><dd>{escape(flip_help)}</dd>"
         f"<dt>Confidence</dt><dd>{escape(confidence_help)}</dd>"
-        + (
-            f"<dt>Model on this team</dt><dd>{escape(team_record_help)}</dd>"
-            if show_team_record
-            else ""
-        )
+        + (f"<dt>Team records</dt><dd>{escape(team_record_help)}</dd>" if show_team_record else "")
         + "</dl></details>"
     )
     table = (
@@ -1151,7 +1160,7 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
         "Flips at</abbr></th>"
         f'<th><abbr title="{escape(confidence_help)}">Confidence</abbr></th>'
         + (
-            f'<th><abbr title="{escape(team_record_help)}">Model on this team</abbr></th>'
+            f'<th><abbr title="{escape(team_record_help)}">Team records</abbr></th>'
             if show_team_record
             else ""
         )

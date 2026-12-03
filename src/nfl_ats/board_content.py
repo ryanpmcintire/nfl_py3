@@ -243,6 +243,7 @@ class GameRow:
     forecast_text: str = ""
     schedule_text: str = ""
     team_record_text: str = ""
+    team_record_lines: tuple[tuple[str, str, str, str], ...] = ()
 
     @property
     def pool_edge_text(self) -> str:
@@ -2876,12 +2877,12 @@ def _with_team_records(
 ) -> list[GameRow]:
     from dataclasses import replace
 
-    from nfl_ats.board_team_record import build_team_records
+    from nfl_ats.board_team_record import build_team_record_lines, team_record_text
 
     if season is None or week is None:
         return games
     try:
-        records = build_team_records(
+        records = build_team_record_lines(
             Path(artifacts_root),
             decisions,
             outcomes,
@@ -2898,7 +2899,13 @@ def _with_team_records(
     except Exception:
         return games
     return [
-        replace(game, team_record_text=records[game.game_id]) if game.game_id in records else game
+        replace(
+            game,
+            team_record_text=team_record_text(records[game.game_id]),
+            team_record_lines=records[game.game_id],
+        )
+        if game.game_id in records
+        else game
         for game in games
     ]
 
