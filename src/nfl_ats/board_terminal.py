@@ -941,13 +941,17 @@ def _default_game_id(content: BoardContent) -> str:
 
 def _team_record_cell(game: GameRow) -> str:
     if not game.team_record_lines:
-        return "&ndash;"
-    return "".join(
-        f'<span class="team-record-line"><b>{escape(team)}</b> '
-        f"in games {escape(games)} &middot; on them {escape(picked)} "
-        f"&middot; vs line {escape(line)}</span>"
+        return ""
+    head = (
+        '<span class="tr-head"></span><span class="tr-head">In games</span>'
+        '<span class="tr-head">On them</span><span class="tr-head">Vs line</span>'
+    )
+    lines = "".join(
+        f"<b>{escape(team)}</b><span>{escape(games)}</span>"
+        f"<span>{escape(picked)}</span><span>{escape(line)}</span>"
         for team, games, picked, line in game.team_record_lines
     )
+    return f'<span class="team-records">{head}{lines}</span>'
 
 
 def _market_now_html(game: GameRow, market_text: str, move_cls: str) -> str:
@@ -998,7 +1002,7 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
 
     default_game_id = _default_game_id(content)
     show_team_record = not archived
-    column_count = 8 if show_team_record else 7
+    column_count = 7
     rows: list[str] = []
     for day, day_games in groupby(content.games, key=lambda game: game.kickoff_group_label):
         rows.append(f'<tr class="grp"><td colspan="{column_count}">{escape(day)}</td></tr>')
@@ -1054,6 +1058,7 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
                 f'data-game-id="{escape(game.game_id)}" '
                 f'aria-label="Inspect {escape(game.away)} at {escape(game.home)}">'
                 f"{escape(game.away)} at <b>{escape(game.home)}</b></a>"
+                + (_team_record_cell(game) if show_team_record else "")
             )
             kickoff_attrs = (
                 f' data-lock-deadline="{escape(game.lock_deadline_utc)}"'
@@ -1083,13 +1088,7 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
                 f"{escape(game.probability_text)}</td>"
                 f'<td class="flipline" data-label="Flips at">{_flip_line_html(game)}</td>'
                 f'<td class="conf" data-label="Confidence">{conf_cell}</td>'
-                + (
-                    '<td class="team-record" data-label="Team records">'
-                    f"{_team_record_cell(game)}</td>"
-                    if show_team_record
-                    else ""
-                )
-                + "</tr>"
+                "</tr>"
             )
 
     market_help = (
@@ -1135,10 +1134,10 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
         "three-way split. The note below the table gives the exact cutoffs."
     )
     team_record_help = (
-        "Three records for each team this season before this week, graded at the pool's "
-        "line, the team we picked first. In games: the card's record in every game the "
-        "team played, whichever side it took. On them: the card's record when it picked "
-        "that team. Vs line: the team's own cover record, with the card left out. "
+        "Under each matchup, three records for each team this season before this week, "
+        "graded at the pool's line, the team we picked first. In games: the card's record "
+        "in every game the team played, whichever side it took. On them: the card's record "
+        "when it picked that team. Vs line: the team's own cover record, with the card left out. "
         "In past seasons the card's record on a team did not predict the next pick: going "
         "against the model on teams where it was below .500 would have done worse."
     )
@@ -1159,14 +1158,7 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
         f'<th><abbr title="{escape(flip_help)}">'
         "Flips at</abbr></th>"
         f'<th><abbr title="{escape(confidence_help)}">Confidence</abbr></th>'
-        + (
-            f'<th><abbr title="{escape(team_record_help)}">Team records</abbr></th>'
-            if show_team_record
-            else ""
-        )
-        + "</tr></thead><tbody>"
-        + "".join(rows)
-        + "</tbody></table>"
+        "</tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
     )
     details = (
         f"{_best_pick_note_html(content)}"

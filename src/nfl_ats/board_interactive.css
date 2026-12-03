@@ -252,7 +252,7 @@ table.board .pick .star+*{margin-top:0}
 .wk-chip .wk-note{white-space:normal;overflow-wrap:anywhere}
 .wk-chip{min-width:96px}
 #week-current:disabled{display:none}
-@media(max-width:680px){
+@media(max-width:760px){
 table.board td.pick{flex-wrap:wrap;align-items:center;row-gap:4px}
 table.board td.pick .best-flag{margin:0 0 0 auto;max-width:none;text-align:right}
 table.board td.pick .flip-pill{flex-basis:100%}
@@ -264,7 +264,7 @@ table.board td.market-now .mn-sub{flex-basis:100%;text-align:right;margin-top:2p
 table.board td.market-now .market-source,table.board td.market-now .market-move{display:inline;margin-left:6px}
 table.board td.kickoff .lock{display:inline;margin:0 0 0 8px}
 }
-@media(max-width:680px){
+@media(max-width:760px){
 table.board td{height:auto!important}
 table.board tr.game{overflow:hidden}
 }
@@ -274,15 +274,15 @@ table.board td .game-sub:empty{display:none}
 .wk-chip .wk-name{font-size:10.5px;letter-spacing:.04em}
 details.policy-note>summary{cursor:pointer;font-size:12px;color:var(--text)}
 details.policy-note .policy-note{border:0;background:none;padding:0;margin:10px 0 0}
-@media(max-width:680px){
+@media(max-width:760px){
 table.board td.kickoff .lock-countdown{display:inline;margin:0 0 0 8px}
 }
 body[data-interactive-page=findings] main{max-width:1260px;margin:0 auto;box-sizing:border-box}
-@media(max-width:680px){
+@media(max-width:760px){
 .wk-chip .wk-name{white-space:normal;overflow-wrap:anywhere}
 .wk-chip{min-width:0}
 }
-@media(max-width:680px){
+@media(max-width:760px){
 .reader-page table.board{min-width:0!important;width:100%}
 .reader-page table.board td{max-width:none;overflow-wrap:anywhere;min-width:0}
 }
