@@ -189,7 +189,13 @@ _SORT_SCRIPT = """
       games.sort(function (a, b) {
         return parseFloat(b.dataset.prob) - parseFloat(a.dataset.prob);
       });
-      games.forEach(function (row) { tbody.appendChild(row); });
+      games.forEach(function (row) {
+        tbody.appendChild(row);
+        var records = tbody.querySelector(
+          'tr.team-records-row[data-records-for="' + row.dataset.gameId + '"]'
+        );
+        if (records) tbody.appendChild(records);
+      });
     }
     toggle.querySelectorAll('.sort-btn').forEach(function (button) {
       button.addEventListener('click', function () {
@@ -939,19 +945,20 @@ def _default_game_id(content: BoardContent) -> str:
     return ""
 
 
-def _team_record_cell(game: GameRow) -> str:
+def _team_records_row(game: GameRow, column_count: int, *, best: bool) -> str:
     if not game.team_record_lines:
         return ""
-    head = (
-        '<span class="tr-head"></span><span class="tr-head">In games</span>'
-        '<span class="tr-head">On them</span><span class="tr-head">Vs line</span>'
-    )
-    lines = "".join(
-        f"<b>{escape(team)}</b><span>{escape(games)}</span>"
-        f"<span>{escape(picked)}</span><span>{escape(line)}</span>"
+    cells = "".join(
+        f"<span>Model in {escape(team)} games <b>{escape(games)}</b></span>"
+        f"<span>Model picking {escape(team)} <b>{escape(picked)}</b></span>"
+        f"<span>{escape(team)} against the spread <b>{escape(line)}</b></span>"
         for team, games, picked, line in game.team_record_lines
     )
-    return f'<span class="team-records">{head}{lines}</span>'
+    row_class = "team-records-row is-best" if best else "team-records-row"
+    return (
+        f'<tr class="{row_class}" data-records-for="{escape(game.game_id)}">'
+        f'<td colspan="{column_count}"><div class="team-records">{cells}</div></td></tr>'
+    )
 
 
 def _market_now_html(game: GameRow, market_text: str, move_cls: str) -> str:
@@ -1058,8 +1065,14 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
                 f'data-game-id="{escape(game.game_id)}" '
                 f'aria-label="Inspect {escape(game.away)} at {escape(game.home)}">'
                 f"{escape(game.away)} at <b>{escape(game.home)}</b></a>"
-                + (_team_record_cell(game) if show_team_record else "")
             )
+            records_row = (
+                _team_records_row(game, column_count, best="is-best" in row_classes)
+                if show_team_record
+                else ""
+            )
+            if records_row:
+                row_classes.append("has-records")
             kickoff_attrs = (
                 f' data-lock-deadline="{escape(game.lock_deadline_utc)}"'
                 if game.lock_deadline_utc
@@ -1088,7 +1101,7 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
                 f"{escape(game.probability_text)}</td>"
                 f'<td class="flipline" data-label="Flips at">{_flip_line_html(game)}</td>'
                 f'<td class="conf" data-label="Confidence">{conf_cell}</td>'
-                "</tr>"
+                "</tr>" + records_row
             )
 
     market_help = (
@@ -1134,11 +1147,11 @@ def _board_section(content: BoardContent, *, archived: bool = False) -> str:
         "three-way split. The note below the table gives the exact cutoffs."
     )
     team_record_help = (
-        "Under each matchup, three records for each team this season before this week, "
-        "graded at the pool's line, the team we picked first. In games: the card's record "
-        "in every game the team played, whichever side it took. On them: the card's record "
-        "when it picked that team. Vs line: the team's own cover record, with the card left out. "
-        "In past seasons the card's record on a team did not predict the next pick: going "
+        "The strip under each game, for both teams, this season before this week, graded at "
+        "the pool's line. Model in a team's games: the model's record in every game that "
+        "team played, whichever side it took. Model picking a team: its record only when it "
+        "took that team. Against the spread: the team's own cover record. "
+        "In past seasons the model's record on a team did not predict the next pick: going "
         "against the model on teams where it was below .500 would have done worse."
     )
     column_guide = (
@@ -2770,25 +2783,25 @@ def _team_records_html(block: SeasonSoFar) -> str:
         "<tr>"
         f'<td data-label="Team"><b>{escape(team)}</b></td>'
         f'<td data-label="Games finished">{games}</td>'
-        f'<td data-label="Card in their games">{escape(in_games)}</td>'
-        f'<td data-label="Card picking them">{escape(on_team)}</td>'
-        f'<td data-label="Team against the line">{escape(ats)}</td>'
+        f'<td data-label="Model in their games">{escape(in_games)}</td>'
+        f'<td data-label="Model picking this team">{escape(on_team)}</td>'
+        f'<td data-label="Team against the spread">{escape(ats)}</td>'
         "</tr>"
         for team, games, in_games, on_team, ats in block.team_rows
     )
     return (
         '<details class="policy-note" open><summary class="micro" style="cursor:pointer;">'
-        "Every team: how the card did in their games, how it did picking them, and how "
-        "they did against the line</summary>"
+        "Every team: the model in their games, the model picking them, and the team "
+        "against the spread</summary>"
         "<p>Finished games this season, all graded at the pool&rsquo;s line. "
-        "<b>Card in their games</b> counts every game the team played, whichever side "
-        "the card took. <b>Card picking them</b> counts only the games where the card "
-        "took that team. <b>Team against the line</b> is the team&rsquo;s own cover "
-        "record, with the card left out. A handful of games per team is a small sample, "
+        "<b>Model in their games</b> counts every game the team played, whichever side "
+        "the model took. <b>Model picking this team</b> counts only the games where the "
+        "model took that team. <b>Team against the spread</b> is the team&rsquo;s own "
+        "cover record. A handful of games per team is a small sample, "
         "so one result moves a record a lot.</p>"
         '<div class="board-scroll"><table class="board"><thead><tr>'
-        "<th>Team</th><th>Games finished</th><th>Card in their games</th>"
-        "<th>Card picking them</th><th>Team against the line</th>"
+        "<th>Team</th><th>Games finished</th><th>Model in their games</th>"
+        "<th>Model picking this team</th><th>Team against the spread</th>"
         f"</tr></thead><tbody>{body}</tbody></table></div></details>"
     )
 

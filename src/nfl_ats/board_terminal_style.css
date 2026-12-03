@@ -296,9 +296,11 @@ table.board td.kickoff .lock-countdown:empty{display:none}
   td.flipline .flip-none{ color:var(--text-faint); }
   td.conf{ min-width:150px; }
   td.team-record{ font-family:var(--font-mono); color:var(--text-dim); font-size:12px; }
-  td.matchup .team-records{ display:grid; grid-template-columns:auto repeat(3, auto); justify-content:start; align-items:end; gap:1px 6px; margin-top:6px; white-space:nowrap; font-size:11px; line-height:1.4; color:var(--text-dim); overflow-wrap:normal; }
-  td.matchup .team-records .tr-head{ white-space:normal; line-height:1.15; font-size:9px; letter-spacing:.04em; text-transform:uppercase; color:var(--text-faint); }
-  td.matchup .team-records b{ color:var(--text); font-weight:600; }
+  table.board tr.has-records td{ border-bottom:none; }
+  table.board tr.team-records-row td{ padding:0 12px 12px; white-space:normal; overflow-wrap:normal; }
+  .team-records{ display:grid; grid-template-columns:repeat(3, max-content); justify-content:start; gap:4px 28px; font-size:13px; line-height:1.45; color:var(--text-dim); }
+  .team-records span{ white-space:nowrap; }
+  .team-records b{ color:var(--text); font-family:var(--font-mono); font-weight:600; margin-left:5px; }
 
   .meter{ display:flex; align-items:center; gap:8px; }
   .meter .segs{ display:flex; gap:3px; }
@@ -437,6 +439,15 @@ table.board td.kickoff .lock-countdown:empty{display:none}
     }
     td.conf{ min-width:0; }
     .meter{ justify-content:flex-end; }
+    table.board tr.game.has-records{ margin-bottom:0; border-bottom:none; }
+    table.board tr.team-records-row{ border:1px solid var(--line); border-top:none; margin-bottom:10px; padding:0 12px 12px; background:var(--panel); }
+    table.board tr.team-records-row.is-best{ border-color:var(--amber-dim); }
+    table.board tr.team-records-row td{ display:block; padding:8px 0 0; border-top:1px solid var(--line-soft); }
+    table.board tr.team-records-row td::before{ content:none; }
+    .team-records{ grid-template-columns:1fr; gap:3px; font-size:13.5px; }
+  }
+  @media (min-width:761px) and (max-width:1150px){
+    .team-records{ gap:4px 16px; font-size:12.5px; }
   }
   @media (max-width:420px){
     .kpi .value{ font-size:28px; }
@@ -892,13 +903,13 @@ table.board td.kickoff .lock-countdown:empty{display:none}
     .board-col table.board{ table-layout:fixed; min-width:0; }
     .board-col table.board td{ white-space:normal; overflow-wrap:anywhere; min-width:0; }
     .board-col table.board th{ white-space:normal; }
-    .board-col table.board th:nth-child(1){ width:11%; }
-    .board-col table.board th:nth-child(2){ width:25%; }
-    .board-col table.board th:nth-child(3){ width:13%; }
-    .board-col table.board th:nth-child(4){ width:14%; }
-    .board-col table.board th:nth-child(5){ width:8%; }
-    .board-col table.board th:nth-child(6){ width:12%; }
-    .board-col table.board th:nth-child(7){ width:17%; }
+    .board-col table.board th:nth-child(1){ width:12%; }
+    .board-col table.board th:nth-child(2){ width:12%; }
+    .board-col table.board th:nth-child(3){ width:15%; }
+    .board-col table.board th:nth-child(4){ width:21%; }
+    .board-col table.board th:nth-child(5){ width:9%; }
+    .board-col table.board th:nth-child(6){ width:13%; }
+    .board-col table.board th:nth-child(7){ width:18%; }
     .board-col table.board td.kickoff, .board-col table.board td.kickoff .lock{ white-space:normal; }
     .board-col table.board td.market-now{ white-space:normal; overflow-wrap:normal; }
     .board-col table.board td.conf{ min-width:0; }
