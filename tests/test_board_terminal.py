@@ -363,8 +363,8 @@ def test_mobile_overflow_fix_attr_row_first_column_can_shrink() -> None:
 def test_mobile_overflow_fix_board_table_cells_wrap_onto_multiple_lines() -> None:
 
     css = board_terminal.TERMINAL_STYLE_CSS
-    mobile_blocks = re.findall(r"@media \(max-width:680px\)\{((?:[^{}]|\{[^{}]*\})*)\}", css)
-    assert mobile_blocks, "no max-width:680px mobile block found"
+    mobile_blocks = re.findall(r"@media \(max-width:760px\)\{((?:[^{}]|\{[^{}]*\})*)\}", css)
+    assert mobile_blocks, "no max-width:760px mobile block found"
     assert any(
         re.search(r"table\.board td\{[^}]*flex-wrap\s*:\s*wrap", block) for block in mobile_blocks
     ), "the mobile block's table.board td rule never gained flex-wrap:wrap"
@@ -454,7 +454,7 @@ def test_week_grid_css_is_two_columns_on_desktop_and_stacks_below_1100px() -> No
     css = board_terminal.TERMINAL_STYLE_CSS
     assert "main.week-page{ width:100%; max-width:1320px; margin:0 auto; }" in css
     assert "grid-template-columns:minmax(700px, 1.3fr) minmax(0, 1fr)" in css
-    assert ".board-col table.board{ table-layout:fixed; }" in css
+    assert ".board-col table.board{ table-layout:fixed; min-width:0; }" in css
     assert "@media (max-width:1100px){" in css
     stacked = css[css.index("@media (max-width:1100px){") :]
     assert ".week-grid{ grid-template-columns:1fr; }" in stacked
