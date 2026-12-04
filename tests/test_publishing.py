@@ -543,6 +543,7 @@ def test_production_refuses_a_schedule_manifest_hash_mismatch(tmp_path: Path) ->
     assert not destination.exists()
 
 
+@pytest.mark.usefixtures("arrests_member_serving")
 def test_production_stale_arrest_source_writes_neither_publication_file(
     tmp_path: Path,
 ) -> None:
@@ -569,6 +570,7 @@ def test_production_stale_arrest_source_writes_neither_publication_file(
     assert readme.read_text(encoding="utf-8") == original_readme
 
 
+@pytest.mark.usefixtures("arrests_member_serving")
 def test_paper_ledger_records_final_side_and_frozen_arrest_provenance(
     tmp_path: Path,
 ) -> None:

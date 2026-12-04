@@ -1,0 +1,173 @@
+{
+  "family": "w5_forward_terms_wk9_12",
+  "signals": {
+    "w5fwd_mod35_cold_exposure_wk9_12_pool_line": {
+      "category": "schedule",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "2026 Weeks 9-12 forward, frozen cold-exposure gap term on its stored base, records verified written before kickoff, graded at the Splash pool line, n 58 (7 with a nonzero term); decisive 2-1 (arm-base); accuracy +1.72 pts [-3.4,+8.6] P+ 0.60; within-week permutation percentile 15; detectable log-loss gain at 80% 0.0133, accuracy 8.4 pts; 6 looks family w5_forward_terms_wk9_12; no positive control",
+      "closing_ground": null,
+      "description": "W5 forward score of weekly-scoreable frozen terms, 2026 Weeks 9-12, 6 looks",
+      "effect": -0.0029050336890721435,
+      "effect_units": "log_loss_improvement",
+      "family": "w5_forward_terms_wk9_12",
+      "interval": [
+        -0.012737420813296324,
+        0.0060164135778159366
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": "Whether the frozen forward add-on terms and the mirrored-row model, logged before each 2026 Week 9-12 game, beat the probability they sit on at the pool line.",
+      "probability_positive": 0.2725,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/forward_ledger/w5_20261204/term_scores_wk9_12.json",
+      "standard_error": 0.004759892689952553
+    },
+    "w5fwd_mod41_avgwin_served_wk9_12_pool_line": {
+      "category": "schedule",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "2026 Weeks 9-12 forward, frozen windows 2-5 averaged load term on the Tuesday card probability, records verified written before kickoff, graded at the Splash pool line, n 58 (58 with a nonzero term); decisive 6-8 (arm-base); accuracy -3.45 pts [-15.5,+8.6] P+ 0.25; within-week permutation percentile 77; detectable log-loss gain at 80% 0.0286, accuracy 18.0 pts; 6 looks family w5_forward_terms_wk9_12; no positive control",
+      "closing_ground": null,
+      "description": "W5 forward score of weekly-scoreable frozen terms, 2026 Weeks 9-12, 6 looks",
+      "effect": 0.0007515152775018275,
+      "effect_units": "log_loss_improvement",
+      "family": "w5_forward_terms_wk9_12",
+      "interval": [
+        -0.0199959557928788,
+        0.02038732862801026
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": "Whether the frozen forward add-on terms and the mirrored-row model, logged before each 2026 Week 9-12 game, beat the probability they sit on at the pool line.",
+      "probability_positive": 0.5342,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/forward_ledger/w5_20261204/term_scores_wk9_12.json",
+      "standard_error": 0.010222006337747088
+    },
+    "w5fwd_mod41_residual_load_served_wk9_12_pool_line": {
+      "category": "schedule",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "2026 Weeks 9-12 forward, frozen served-scale residual load term on the Tuesday card probability, records verified written before kickoff, graded at the Splash pool line, n 58 (58 with a nonzero term); decisive 8-9 (arm-base); accuracy -1.72 pts [-15.5,+12.1] P+ 0.35; within-week permutation percentile 78; detectable log-loss gain at 80% 0.0456, accuracy 19.8 pts; 6 looks family w5_forward_terms_wk9_12; no positive control",
+      "closing_ground": null,
+      "description": "W5 forward score of weekly-scoreable frozen terms, 2026 Weeks 9-12, 6 looks",
+      "effect": -0.0030276701238134028,
+      "effect_units": "log_loss_improvement",
+      "family": "w5_forward_terms_wk9_12",
+      "interval": [
+        -0.03559409751340021,
+        0.028075778837693608
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": "Whether the frozen forward add-on terms and the mirrored-row model, logged before each 2026 Week 9-12 game, beat the probability they sit on at the pool line.",
+      "probability_positive": 0.4242,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/forward_ledger/w5_20261204/term_scores_wk9_12.json",
+      "standard_error": 0.016273676999860022
+    },
+    "w5fwd_mod41_residual_load_wk9_12_pool_line": {
+      "category": "schedule",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "2026 Weeks 9-12 forward, frozen raw-scale residual load term on its stored raw base, records verified written before kickoff, graded at the Splash pool line, n 58 (58 with a nonzero term); decisive 9-8 (arm-base); accuracy +1.72 pts [-12.1,+15.5] P+ 0.55; within-week permutation percentile 79; detectable log-loss gain at 80% 0.0467, accuracy 20.0 pts; 6 looks family w5_forward_terms_wk9_12; no positive control",
+      "closing_ground": null,
+      "description": "W5 forward score of weekly-scoreable frozen terms, 2026 Weeks 9-12, 6 looks",
+      "effect": -0.0032673128910492002,
+      "effect_units": "log_loss_improvement",
+      "family": "w5_forward_terms_wk9_12",
+      "interval": [
+        -0.037241246514343726,
+        0.02858834846779166
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": "Whether the frozen forward add-on terms and the mirrored-row model, logged before each 2026 Week 9-12 game, beat the probability they sit on at the pool line.",
+      "probability_positive": 0.4203,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/forward_ledger/w5_20261204/term_scores_wk9_12.json",
+      "standard_error": 0.01669271082736107
+    },
+    "w5fwd_mod54_mirrored_vs_card_wk9_12_pool_line": {
+      "category": "schedule",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "2026 Weeks 9-12 forward, mirrored-row base model vs the played card probability, records verified written before kickoff, graded at the Splash pool line, n 58 (58 with a nonzero term); decisive 14-11 (arm-base); accuracy +5.17 pts [-12.1,+22.4] P+ 0.69; within-week permutation percentile 84; detectable log-loss gain at 80% 0.0669, accuracy 24.1 pts; 6 looks family w5_forward_terms_wk9_12; no positive control",
+      "closing_ground": null,
+      "description": "W5 forward score of weekly-scoreable frozen terms, 2026 Weeks 9-12, 6 looks",
+      "effect": -0.0014901686597225473,
+      "effect_units": "log_loss_improvement",
+      "family": "w5_forward_terms_wk9_12",
+      "interval": [
+        -0.049456446132891664,
+        0.04530044378765499
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": "Whether the frozen forward add-on terms and the mirrored-row model, logged before each 2026 Week 9-12 game, beat the probability they sit on at the pool line.",
+      "probability_positive": 0.4749,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/forward_ledger/w5_20261204/term_scores_wk9_12.json",
+      "standard_error": 0.02388779026613117
+    },
+    "w5fwd_mod54_mirrored_vs_unmirrored_wk9_12_pool_line": {
+      "category": "schedule",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "2026 Weeks 9-12 forward, mirrored-row base model vs the unmirrored alpha 10 base logged beside it, records verified written before kickoff, graded at the Splash pool line, n 58 (58 with a nonzero term); decisive 3-7 (arm-base); accuracy -6.90 pts [-17.2,+3.4] P+ 0.07; within-week permutation percentile 41; detectable log-loss gain at 80% 0.0252, accuracy 15.0 pts; 6 looks family w5_forward_terms_wk9_12; no positive control",
+      "closing_ground": null,
+      "description": "W5 forward score of weekly-scoreable frozen terms, 2026 Weeks 9-12, 6 looks",
+      "effect": -0.005709794883952288,
+      "effect_units": "log_loss_improvement",
+      "family": "w5_forward_terms_wk9_12",
+      "interval": [
+        -0.022583016731780908,
+        0.012433897063411395
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": "Whether the frozen forward add-on terms and the mirrored-row model, logged before each 2026 Week 9-12 game, beat the probability they sit on at the pool line.",
+      "probability_positive": 0.2643,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/forward_ledger/w5_20261204/term_scores_wk9_12.json",
+      "standard_error": 0.009011672172710856
+    }
+  }
+}

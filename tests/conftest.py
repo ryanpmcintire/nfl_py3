@@ -509,3 +509,16 @@ def model_frame() -> pd.DataFrame:
     frame["ats_margin"] = np.where(frame["home_cover"].eq(1), 3.0, -3.0)
     frame["result"] = frame["spread_line"] + frame["ats_margin"]
     return frame
+
+
+@pytest.fixture
+def arrests_member_serving(monkeypatch: pytest.MonkeyPatch) -> None:
+    from nfl_ats import card_view, pick_probability
+
+    serving = frozenset(
+        member
+        for member in four_overlay_composition.OWNER_HELD_MEMBERS
+        if member != four_overlay_composition.PLAYER_ARRESTS_BACK_SIDE_POLICY
+    )
+    for module in (four_overlay_composition, card_view, pick_probability):
+        monkeypatch.setattr(module, "OWNER_HELD_MEMBERS", serving)

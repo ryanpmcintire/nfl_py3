@@ -150,6 +150,66 @@ def ci(a):
     return [float(lo), float(hi)]
 
 
+KEY_NUMBER = 3.0
+
+
+def week_resample(weeks, rng):
+    return np.concatenate(
+        [rng.choice(np.flatnonzero(weeks == w), int((weeks == w).sum())) for w in np.unique(weeks)]
+    )
+
+
+def finite(a):
+    return a[np.isfinite(a)]
+
+
+def key_contrast(market, x, y, weeks, rng):
+    on = np.isclose(np.abs(market), KEY_NUMBER).astype(float)
+    off = on == 0
+    xo, yo, wo = x[off], y[off], weeks[off]
+    diff = within_slope(on, y, weeks)
+    off_slope = within_slope(xo, yo, wo)
+    draws = np.empty(BOOT_DRAWS)
+    off_draws = np.empty(BOOT_DRAWS)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        for d in range(BOOT_DRAWS):
+            i = week_resample(weeks, rng)
+            draws[d] = within_slope(on[i], y[i], weeks[i])
+            j = week_resample(wo, rng)
+            off_draws[d] = within_slope(xo[j], yo[j], wo[j])
+        null = np.empty(PERM_DRAWS)
+        off_null = np.empty(PERM_DRAWS)
+        for k in range(PERM_DRAWS):
+            op = on.copy()
+            xp = xo.copy()
+            for w in np.unique(weeks):
+                m = weeks == w
+                op[m] = rng.permutation(on[m])
+                mo = wo == w
+                xp[mo] = rng.permutation(xo[mo])
+            null[k] = within_slope(op, y, weeks)
+            off_null[k] = within_slope(xp, yo, wo)
+    draws, off_draws, null, off_null = map(finite, (draws, off_draws, null, off_null))
+    return {
+        "key_number": KEY_NUMBER,
+        "games_on_key": int(on.sum()),
+        "games_off_key": int(off.sum()),
+        "raw_mean_overpick_on_key_pp": float(y[on > 0].mean()),
+        "raw_mean_overpick_off_key_pp": float(y[off].mean()),
+        "within_week_difference_on_minus_off_pp": diff,
+        "difference_ci_week_stratified_game_bootstrap": ci(draws),
+        "difference_prob_positive": probability_positive_from_draws(draws),
+        "difference_perm_two_sided_p": float((np.abs(null) >= abs(diff)).mean()),
+        "difference_perm_null_ci": ci(null),
+        "off_key_within_week_slope": off_slope,
+        "off_key_slope_ci_week_stratified_game_bootstrap": ci(off_draws),
+        "off_key_slope_prob_positive": probability_positive_from_draws(off_draws),
+        "off_key_slope_perm_two_sided_p": float((np.abs(off_null) >= abs(off_slope)).mean()),
+        "off_key_push_mass_pp_range": [float(xo.min()), float(xo.max())],
+        "looks": 2,
+    }
+
+
 def main():
     args = parse_args()
     rng = np.random.default_rng(SEED)
@@ -215,6 +275,10 @@ def main():
     within_boot = np.array(
         [within_slope(x[i], y[i], weeks[i]) for i in rng.integers(0, n, (BOOT_DRAWS, n))]
     )
+    if args.covariate == "push_mass":
+        extra["key_number_contrast"] = key_contrast(
+            hk["market"].to_numpy(dtype=float), x, y, weeks, rng
+        )
     out = {
         "family": FAMILY,
         "covariate": args.covariate,

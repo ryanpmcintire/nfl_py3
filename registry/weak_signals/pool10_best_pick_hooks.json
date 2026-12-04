@@ -4,57 +4,57 @@
     "pool10_best_pick_hook_game_share": {
       "category": "market",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w12-leftovers-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing. Pool-field context, not a pick input: one fitted cover probability selects every side.",
       "closing_ground": null,
-      "description": "Field Best Pick share on hook games (either side) minus pick share, Weeks 1-10 (39.9% v 38.1%, 57 hook games, 2431 Best Picks), week-cluster bootstrap, 6 of 10 weeks positive",
-      "effect": 1.873497,
+      "description": "Field Best Pick share on hook games (either side) minus pick share, Weeks 1-12 (39.8% v 36.4%, 65 hook games, 2907 Best Picks), week-cluster bootstrap, 8 of 12 weeks positive",
+      "effect": 3.3991,
       "effect_units": "rate_pp",
       "family": "pool10_best_pick_hooks",
       "interval": [
-        -0.162862,
-        4.254119
+        0.5589,
+        7.0566
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10: scripts/pool10_best_pick_hooks.py --last-week 10 --subset 1-9 --subset 10-10. Family looks 18.",
-      "plain_summary": "Games where the pool's line sits half a point off the market draw slightly more of the pool's Best Picks than of its ordinary picks.",
-      "probability_positive": 0.963,
-      "recorded_at": "2026-11-21",
+      "notes": "scripts/pool10_best_pick_hooks.py --last-week 12 --subset 1-11 --subset 12-12 --out artifacts/pool_rank_replay/pool10_best_pick_hooks_w12_matched.json; existing specs, subsets, placement and outcome reproduce the pre-edit w12 artifact exactly. Family looks 19. Decisive first: hook-side Best Picks won 352/739 (47.6%) v 1039/2168 (47.9%), within-week permutation p 0.97.",
+      "plain_summary": "Games where the pool's line sits half a point off the market draw more of the pool's Best Picks than of its ordinary picks.",
+      "probability_positive": 0.9955,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": null,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w10.json",
+      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w12_matched.json",
       "standard_error": null
     },
     "pool10_best_pick_hook_side_share": {
       "category": "market",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w12-leftovers-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing. Pool-field context, not a pick input: one fitted cover probability selects every side.",
       "closing_ground": null,
-      "description": "Field Best Pick share on the half-point side minus pick share, Weeks 1-10 (24.3% v 21.3%, 57 hook games, 2431 Best Picks), week-cluster bootstrap, 7 of 10 weeks positive",
-      "effect": 3.008922,
+      "description": "Field Best Pick share on the half-point side minus pick share, Weeks 1-12 (25.4% v 20.7%, 65 hook games, 2907 Best Picks), week-cluster bootstrap, 9 of 12 weeks positive",
+      "effect": 4.7456,
       "effect_units": "rate_pp",
       "family": "pool10_best_pick_hooks",
       "interval": [
-        -0.299318,
-        6.370653
+        1.0514,
+        8.6979
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10: scripts/pool10_best_pick_hooks.py --last-week 10 --subset 1-9 --subset 10-10. Family looks 18.",
-      "plain_summary": "Through nine weeks the pool put about a quarter of its Best Picks on the side the half point helps, roughly 3.5 points more than its share of ordinary picks there.",
-      "probability_positive": 0.96425,
-      "recorded_at": "2026-11-21",
+      "notes": "scripts/pool10_best_pick_hooks.py --last-week 12 --subset 1-11 --subset 12-12 --out artifacts/pool_rank_replay/pool10_best_pick_hooks_w12_matched.json; existing specs, subsets, placement and outcome reproduce the pre-edit w12 artifact exactly. Family looks 19. Decisive first: hook-side Best Picks won 352/739 (47.6%) v 1039/2168 (47.9%), within-week permutation p 0.97.",
+      "plain_summary": "The side the pool's half point helps draws more of the field's Best Picks than of its ordinary picks.",
+      "probability_positive": 0.99475,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": null,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w10.json",
+      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w12_matched.json",
       "standard_error": null
     },
     "pool10_best_pick_hook_side_share_w01_08": {
@@ -116,57 +116,57 @@
     "pool10_best_pick_other_side_of_hook_game_share": {
       "category": "market",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w12-leftovers-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing. Pool-field context, not a pick input: one fitted cover probability selects every side.",
       "closing_ground": null,
-      "description": "Field Best Pick share on the side the half point hurts minus pick share, Weeks 1-10 (15.6% v 16.8%, 57 hook games, 2431 Best Picks), week-cluster bootstrap, 3 of 10 weeks positive",
-      "effect": -1.135425,
+      "description": "Field Best Pick share on the side the half point hurts minus pick share, Weeks 1-12 (14.4% v 15.7%, 65 hook games, 2907 Best Picks), week-cluster bootstrap, 3 of 12 weeks positive",
+      "effect": -1.3464,
       "effect_units": "rate_pp",
       "family": "pool10_best_pick_hooks",
       "interval": [
-        -2.917007,
-        0.895529
+        -2.9163,
+        0.418
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10: scripts/pool10_best_pick_hooks.py --last-week 10 --subset 1-9 --subset 10-10. Family looks 18.",
-      "plain_summary": "The pool places slightly fewer Best Picks on the side the half point hurts than its ordinary picks there would suggest.",
-      "probability_positive": 0.13075,
-      "recorded_at": "2026-11-21",
+      "notes": "scripts/pool10_best_pick_hooks.py --last-week 12 --subset 1-11 --subset 12-12 --out artifacts/pool_rank_replay/pool10_best_pick_hooks_w12_matched.json; existing specs, subsets, placement and outcome reproduce the pre-edit w12 artifact exactly. Family looks 19. Decisive first: hook-side Best Picks won 352/739 (47.6%) v 1039/2168 (47.9%), within-week permutation p 0.97.",
+      "plain_summary": "The side the pool's half point hurts draws slightly fewer of the field's Best Picks than of its ordinary picks.",
+      "probability_positive": 0.05825,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": null,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w10.json",
+      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w12_matched.json",
       "standard_error": null
     },
     "pool10_hook_coefficient_favourite_adjusted": {
       "category": "market",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Half-point-side coefficient in the field Best Pick share model (favourite_line; week fixed effects, offset log picks), 150 games Weeks 1-10, 57 hook games, game bootstrap within week",
-      "effect": 0.211917,
+      "description": "Half-point-side coefficient on Best Pick rate, favourite and points adjusted, week fixed effects, W1-12; week bootstrap [0.124, 0.453]; within-week permutation p 0.003",
+      "effect": 0.2825,
       "effect_units": "logit_coefficient",
       "family": "pool10_best_pick_hooks",
       "interval": [
-        0.015714,
-        0.381506
+        0.0824,
+        0.4614
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10: scripts/pool10_best_pick_hooks.py --last-week 10 --subset 1-9 --subset 10-10. Family looks 18.",
-      "plain_summary": "Even after allowing for the pool's habit of making favourites its Best Pick, a pick on the side the half point helps is about 29 percent more likely to be made the Best Pick.",
-      "probability_positive": 0.998,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.9965,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": 179,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w10.json",
+      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w12.json",
       "standard_error": null
     },
     "pool10_hook_coefficient_favourite_adjusted_w01_08": {
@@ -223,6 +223,34 @@
         2026
       ],
       "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w10.json",
+      "standard_error": null
+    },
+    "pool10_hook_coefficient_favourite_adjusted_w01_11": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
+      "closing_ground": null,
+      "description": "Half-point-side coefficient, favourite adjusted, W1-11; permutation p 0.016",
+      "effect": 0.2287,
+      "effect_units": "logit_coefficient",
+      "family": "pool10_best_pick_hooks",
+      "interval": [
+        0.045,
+        0.3853
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.993,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 163,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w12.json",
       "standard_error": null
     },
     "pool10_hook_coefficient_favourite_adjusted_w03_08": {
@@ -309,32 +337,88 @@
       "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w10.json",
       "standard_error": null
     },
-    "pool10_hook_coefficient_favourite_only": {
+    "pool10_hook_coefficient_favourite_adjusted_w12": {
       "category": "market",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Half-point-side coefficient in the field Best Pick share model (favourite_only; week fixed effects, offset log picks), 150 games Weeks 1-10, 57 hook games, game bootstrap within week",
-      "effect": 0.207625,
+      "description": "Half-point-side coefficient, favourite adjusted, Week 12 alone (5 hook games)",
+      "effect": 0.8861,
       "effect_units": "logit_coefficient",
       "family": "pool10_best_pick_hooks",
       "interval": [
-        0.014184,
-        0.378746
+        -0.7206,
+        1.7654
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10: scripts/pool10_best_pick_hooks.py --last-week 10 --subset 1-9 --subset 10-10. Family looks 18.",
-      "plain_summary": "The pool's lean to make a half-point-side pick its Best Pick is the same size whether or not the size of the spread is taken into account.",
-      "probability_positive": 0.9965,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.8642,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": 16,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w10.json",
+      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w12.json",
+      "standard_error": null
+    },
+    "pool10_hook_coefficient_favourite_only": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
+      "closing_ground": null,
+      "description": "Half-point-side coefficient, favourite indicator only, W1-12",
+      "effect": 0.2824,
+      "effect_units": "logit_coefficient",
+      "family": "pool10_best_pick_hooks",
+      "interval": [
+        0.0875,
+        0.4639
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.9978,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 179,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w12.json",
+      "standard_error": null
+    },
+    "pool10_hook_coefficient_matched_line": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w12-leftovers-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing. Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "closing_ground": null,
+      "description": "Half-point-side coefficient on Best Pick rate with fixed effects for each side's signed pool line in place of the points term, week fixed effects, W1-12; 318 sides in 17 informative line cells hold all 65 hook sides; week bootstrap [0.157, 0.515]; within-week permutation p 0.001; leaving out one week 0.251 to 0.342",
+      "effect": 0.3132,
+      "effect_units": "logit_coefficient",
+      "family": "pool10_best_pick_hooks",
+      "interval": [
+        0.1278,
+        0.4986
+      ],
+      "league": "nfl",
+      "notes": "scripts/pool10_best_pick_hooks.py --last-week 12 --subset 1-11 --subset 12-12 --out artifacts/pool_rank_replay/pool10_best_pick_hooks_w12_matched.json; existing specs, subsets, placement and outcome reproduce the pre-edit w12 artifact exactly. Family looks 19. Decisive first: hook-side Best Picks won 352/739 (47.6%) v 1039/2168 (47.9%), within-week permutation p 0.97.",
+      "plain_summary": "Comparing sides that carry the same pool number, the side the pool's half point helps still draws more of the field's Best Picks.",
+      "probability_positive": 0.9995,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/pool_rank_replay/pool10_best_pick_hooks_w12_matched.json",
       "standard_error": null
     }
   }

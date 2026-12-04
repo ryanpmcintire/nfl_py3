@@ -56,6 +56,34 @@
       ],
       "source": "docs/lanes/lead-102-name-blinded-control-read.md",
       "standard_error": null
+    },
+    "lead102_w13_named_vs_blinded_read_correlation": {
+      "category": "control",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "13 games, third weekly look in one family; the named-minus-blinded mean logit gap -0.003 has bootstrap interval -0.019 to +0.012 with probability positive 0.385, not a resolved wrong sign; at this week measured read noise the game gaps exceed noise only modestly (matched-null percentile 0.897); no split-half reliability measured for the gap and no positive control proven.",
+      "closing_ground": null,
+      "description": "Correlation across 13 Week 13 games not yet kicked off at read time between the named LEAD-99 deadline read (mean of 4 reads) and the name-blinded read (mean of 3 reads), logit scale, frozen prompt and model; bootstrap 95 percent interval over games.",
+      "effect": 0.984,
+      "effect_units": "correlation",
+      "family": "lead102_name_blinded_control_read",
+      "interval": [
+        0.943,
+        0.997
+      ],
+      "league": "nfl",
+      "notes": "Week 13 deadline packet 2026-week-13-deadline-20261203T230159Z, reads 2026-12-04 17:02-17:05Z, KC_LA excluded (kicked off 12-03). Noise used: measured this week, pooled within-read SD 0.0325 logit (named 4 reads 0.039, blinded 3 reads 0.019), not the 0.052 constant. Named-minus-blinded mean -0.003 logit [-0.019, +0.012], probability positive 0.385; SD of game gaps 0.031 v noise SE 0.025, excess 0.018, matched-null percentile 0.897 (0.152 at 0.052); 1 of 13 games beyond two SE: BUF_NE -0.077 (z -3.1). Blinding 0 leaks, prompt hash frozen.",
+      "plain_summary": "Checks whether the written read of a game leans the same way once team and player names are hidden, to see how much of the read is reputation and how much is the facts.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 13,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "docs/lanes/w2-llm-read-week13-2026-12-04.md",
+      "standard_error": null
     }
   }
 }

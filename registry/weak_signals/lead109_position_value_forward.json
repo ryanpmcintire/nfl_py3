@@ -280,6 +280,286 @@
       ],
       "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10.json",
       "standard_error": null
+    },
+    "lead109_fwd_wk9_12_filed_value_weighted_gain_des": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Value-weighted read gain vs designation ladder, games whose injury status was filed before the read only",
+      "effect": 0.0531,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        0.0103,
+        0.1101
+      ],
+      "league": "nfl",
+      "notes": "1018 rows; difference from unweighted 0.0359 [0.0024, 0.0830] P+ 0.982, shuffle null one-sided p 0.0225; detectable size 0.070; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "With the games read before any tags were filed set aside, the value-weighted edge stays on the positive side; open.",
+      "probability_positive": 0.9985,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 100,
+      "sample_games": 50,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_filed_value_weighted_gain_desprac": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Value-weighted read gain vs designation-by-practice ladder, games whose injury status was filed before the read only",
+      "effect": 0.0415,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        0.0046,
+        0.0961
+      ],
+      "league": "nfl",
+      "notes": "1018 rows; difference from unweighted 0.0332 [0.0013, 0.0804] P+ 0.982, shuffle null one-sided p 0.0055; detectable size 0.067; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "With the games read before any tags were filed set aside, the value-weighted edge stays on the positive side; open.",
+      "probability_positive": 0.9865,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 100,
+      "sample_games": 50,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_ol_gain_des": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Read minus designation ladder log loss gain on P(plays), OL rows only",
+      "effect": -0.0098,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        -0.0117,
+        -0.0081
+      ],
+      "league": "nfl",
+      "notes": "48 rows; detectable size 0.003; designations {'Out': 48}, 0 played; no listed OL row played, so the cell is the read's floor against the ladder's Out rate, not a position-value test; listed in the lane for adjudication, not closed; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "Listed linemen were almost all ruled out and sat, so the read had little to add; this cell cannot answer the question yet.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 37,
+      "sample_games": 29,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_ol_gain_desprac": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Read minus designation-by-practice ladder log loss gain on P(plays), OL rows only",
+      "effect": -0.0082,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        -0.0103,
+        -0.006
+      ],
+      "league": "nfl",
+      "notes": "48 rows; detectable size 0.003; designations {'Out': 48}, 0 played; no listed OL row played, so the cell is the read's floor against the ladder's Out rate, not a position-value test; listed in the lane for adjudication, not closed; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "Listed linemen were almost all ruled out and sat, so the read had little to add; this cell cannot answer the question yet.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 37,
+      "sample_games": 29,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_qb_gain_des": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Read minus designation ladder log loss gain on P(plays), QB rows only",
+      "effect": 0.1654,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        0.0238,
+        0.3552
+      ],
+      "league": "nfl",
+      "notes": "50 rows; detectable size 0.243; designations {'none': 35, 'Out': 10, 'Questionable': 5}, 30 played; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "At quarterback the wording read beats the tags so far, on few rows; open.",
+      "probability_positive": 0.9965,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 41,
+      "sample_games": 30,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_qb_gain_desprac": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Read minus designation-by-practice ladder log loss gain on P(plays), QB rows only",
+      "effect": 0.1324,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        0.0115,
+        0.3056
+      ],
+      "league": "nfl",
+      "notes": "50 rows; detectable size 0.212; designations {'none': 35, 'Out': 10, 'Questionable': 5}, 30 played; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "At quarterback the wording read beats the tags so far, on few rows; open.",
+      "probability_positive": 0.987,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 41,
+      "sample_games": 30,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_value_weighted_gain_des": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Read minus designation ladder log loss gain on P(plays), weighted by absolute position spread value",
+      "effect": 0.0793,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        0.0241,
+        0.1468
+      ],
+      "league": "nfl",
+      "notes": "1110 rows; unweighted 0.0359; detectable size 0.089; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "Reading injury-report wording beat the official tags at guessing who plays, more so when big-value positions are counted heavier; four weeks, still open.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": 54,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_value_weighted_gain_desprac": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Read minus designation-by-practice ladder log loss gain on P(plays), weighted by absolute position spread value",
+      "effect": 0.0525,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        0.0074,
+        0.109
+      ],
+      "league": "nfl",
+      "notes": "1110 rows; unweighted 0.0135; detectable size 0.073; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "Reading injury-report wording beat the official tags at guessing who plays, more so when big-value positions are counted heavier; four weeks, still open.",
+      "probability_positive": 0.9925,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": 54,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_weighted_minus_unweighted_des": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Value-weighted minus unweighted read gain vs designation ladder (does the gain concentrate in high-value positions)",
+      "effect": 0.0434,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        0.0005,
+        0.0955
+      ],
+      "league": "nfl",
+      "notes": "1110 rows; within-designation value-shuffle null mean 0.0051, one-sided p 0.0200, two-sided 0.0200; detectable size 0.068; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "The wording read's edge leans toward high-value positions such as quarterback; four weeks, carried by few players, still open.",
+      "probability_positive": 0.9765,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": 54,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
+    },
+    "lead109_fwd_wk9_12_weighted_minus_unweighted_desprac": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows, 108 team-week clusters, 4 forward weeks; 30 declared looks in family lead109_position_value_forward; no positive control; group weights fitted leave-one-week-out do not beat the grand mean; QB carried by few rows; OL cells below zero only through the read floor on Out rows that sat, not a resolved wrong sign of position value",
+      "closing_ground": null,
+      "description": "Value-weighted minus unweighted read gain vs designation-by-practice ladder (does the gain concentrate in high-value positions)",
+      "effect": 0.039,
+      "effect_units": "log_loss_improvement",
+      "family": "lead109_position_value_forward",
+      "interval": [
+        0.0047,
+        0.0874
+      ],
+      "league": "nfl",
+      "notes": "1110 rows; within-designation value-shuffle null mean 0.0034, one-sided p 0.0025, two-sided 0.0025; detectable size 0.059; LEAD-106 forward reads 2026 Weeks 9-12, every id-verified listed player (full population, all QB and OL rows), ladders fit on prior weeks only, position values from LEAD-110 2011-2025 OLS; scored 2026-12-04 by scripts/lead109_position_weights.py --forward-weeks 9 10 11 12, no model calls; team-week bootstrap 2000; one of 30 declared looks, family lead109_position_value_forward",
+      "plain_summary": "The wording read's edge leans toward high-value positions such as quarterback; four weeks, carried by few players, still open.",
+      "probability_positive": 0.993,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": 54,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead109_position_weights/forward_report_weeks_9_10_11_12.json",
+      "standard_error": null
     }
   }
 }

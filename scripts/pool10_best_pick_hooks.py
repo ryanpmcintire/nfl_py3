@@ -26,6 +26,7 @@ SPECS = {
     "favourite_only": ("favourite",),
 }
 PRIMARY = "favourite_line"
+MATCHED = "matched_line"
 PLACEMENT_LOOKS = 11
 OUTCOME_LOOKS = 1
 
@@ -93,9 +94,16 @@ def adjusted(frame, spec, rng, permute):
     off = np.log(f["picks"].to_numpy().astype(float))
     game_hook = f["hook_home"].to_numpy()[1::2]
     game_week = wk[1::2]
-    names = [*SPECS[spec], "hook_side"]
+    terms = SPECS.get(spec, ())
     cols = [(wk == w).astype(float) for w in weeks]
-    cols += [f[c].to_numpy().astype(float) for c in SPECS[spec]]
+    cols += [f[c].to_numpy().astype(float) for c in terms]
+    names = [*terms]
+    line = f["line"].to_numpy()
+    if spec == MATCHED:
+        levels = np.unique(line)
+        cols += [(line == v).astype(float) for v in levels[1:]]
+        names += [f"line_{v:+.1f}" for v in levels[1:]]
+    names.append("hook_side")
     X = np.column_stack([*cols, side_flags(game_hook)])
     start = np.zeros(X.shape[1])
     for i, w in enumerate(weeks):
@@ -134,6 +142,15 @@ def adjusted(frame, spec, rng, permute):
         "hook_probability_positive": float(probability_positive_from_draws(game_draws[ok, -1])),
         "failed_game_draws": int((~ok).sum()),
     }
+    if spec == MATCHED:
+        hs = X[:, -1] > 0
+        mixed = [
+            float(v) for v in np.unique(line) if hs[line == v].any() and not hs[line == v].all()
+        ]
+        inside = np.isin(line, mixed)
+        out["informative_line_levels"] = mixed
+        out["sides_in_informative_line_cells"] = int(inside.sum())
+        out["hook_sides_in_informative_line_cells"] = int((hs & inside).sum())
     if k > 1:
         out["hook_interval_week_bootstrap"] = pct(week_draws[okw, -1])
         out["hook_probability_positive_weeks"] = float(
@@ -289,6 +306,7 @@ def main():
         if lo < hi:
             cell["hook_side_excess"] = cluster(sub, lambda f: f["hook_side"], rng)
         subsets.append(cell)
+    matched = adjusted(raw, MATCHED, rng, True)
     result = {
         "family": FAMILY,
         "last_week": args.last_week,
@@ -296,7 +314,7 @@ def main():
         "games": int(raw["game_id"].nunique()),
         "hook_games": int(raw.loc[raw["hook_game"], "game_id"].nunique()),
         "total_best_picks": int(raw["best_picks"].sum()),
-        "looks": PLACEMENT_LOOKS + OUTCOME_LOOKS + len(SPECS) + 2 * len(subsets),
+        "looks": PLACEMENT_LOOKS + OUTCOME_LOOKS + len(SPECS) + 2 * len(subsets) + 1,
         "placement": record(raw),
         "outcome": outcome(raw),
         "favourite_adjusted_model": {
@@ -305,6 +323,7 @@ def main():
             "primary": PRIMARY,
             "specs": fitted,
             "subsets": subsets,
+            "matched_line": matched,
         },
         "ours": ours(raw),
     }

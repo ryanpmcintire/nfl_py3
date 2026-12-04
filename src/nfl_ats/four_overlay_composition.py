@@ -42,6 +42,7 @@ from nfl_ats.player_arrests_back_side_overlay import (
     apply_player_arrests_back_side_overlay,
     load_latest_complete_arrest_snapshot,
 )
+from nfl_ats.provenance import sha256_file
 from nfl_ats.tank_zone_fade_tilt_overlay import (
     OVERLAY_WEEK_MAX as TANK_ZONE_WEEK_MAX,
 )
@@ -83,7 +84,15 @@ INPUT_UNAVAILABLE_STATUS = "disabled_input_unavailable"
 
 OWNER_HOLD_STATUS = "disabled_owner_hold"
 
-OWNER_HELD_MEMBERS: frozenset[str] = frozenset({INTERIM_HC_FIRST_GAME_TILT, PRECIP_HIGH_TOTAL_TILT})
+OWNER_HELD_MEMBERS: frozenset[str] = frozenset(
+    {INTERIM_HC_FIRST_GAME_TILT, PLAYER_ARRESTS_BACK_SIDE_POLICY, PRECIP_HIGH_TOTAL_TILT}
+)
+
+
+def arrest_member_held() -> bool:
+
+    return PLAYER_ARRESTS_BACK_SIDE_POLICY in OWNER_HELD_MEMBERS
+
 
 FAIL_CLOSED_MEMBERS: frozenset[str] = frozenset(
     {COACH_FADE, DIVISION_REVENGE_TILT, PLAYER_ARRESTS_BACK_SIDE_POLICY}
@@ -275,9 +284,10 @@ class FourOverlayCompositionResult:
     games: tuple[GameProvenance, ...]
     union_flipped_game_ids: tuple[str, ...]
     overlapping_game_ids: tuple[str, ...]
-    arrest_snapshot_id: str
-    arrest_snapshot_fetched_at_utc: pd.Timestamp
-    arrest_safe_index_sha256: str
+    arrest_snapshot_id: str | None
+    arrest_snapshot_fetched_at_utc: pd.Timestamp | None
+    arrest_safe_index_sha256: str | None
+    arrest_member_held: bool = False
 
     @property
     def flip_count(self) -> int:
@@ -365,6 +375,18 @@ class _DisabledMemberResult:
     enabled: bool
 
 
+def _owner_held_member(member_id: str, order: int, raw: pd.DataFrame) -> MemberProvenance:
+
+    return _member_provenance(
+        member_id,
+        order,
+        _DisabledMemberResult(raw.reset_index(drop=True).copy(), (), False),
+        raw,
+        status=OWNER_HOLD_STATUS,
+        detail=f"{member_id} is held off the served card by the owner and contributed no flips",
+    )
+
+
 def _guarded_member(
     member_id: str,
     order: int,
@@ -374,16 +396,9 @@ def _guarded_member(
     available: bool,
 ) -> MemberProvenance:
 
-    disabled = _DisabledMemberResult(raw.reset_index(drop=True).copy(), (), False)
     if member_id in OWNER_HELD_MEMBERS:
-        return _member_provenance(
-            member_id,
-            order,
-            disabled,
-            raw,
-            status=OWNER_HOLD_STATUS,
-            detail=f"{member_id} is held off the served card by the owner and contributed no flips",
-        )
+        return _owner_held_member(member_id, order, raw)
+    disabled = _DisabledMemberResult(raw.reset_index(drop=True).copy(), (), False)
     if not available:
         return _member_provenance(
             member_id,
@@ -412,7 +427,7 @@ def apply_four_overlay_composition(
     schedules: pd.DataFrame,
     incidents: pd.DataFrame,
     *,
-    arrest_snapshot: ArrestSnapshot,
+    arrest_snapshot: ArrestSnapshot | None,
     forecasts_tuesday_noon: pd.DataFrame | None = None,
     forecasts_kickoff_nearest: pd.DataFrame | None = None,
     protection_flags: pd.DataFrame | None = None,
@@ -466,8 +481,16 @@ def apply_four_overlay_composition(
     division = apply_division_revenge_tilt_overlay(raw, schedules, enabled=True)
     member_rows.append(_member_provenance(DIVISION_REVENGE_TILT, 1, division, raw))
 
-    arrests = apply_player_arrests_back_side_overlay(raw, incidents)
-    member_rows.append(_member_provenance(PLAYER_ARRESTS_BACK_SIDE_POLICY, 2, arrests, raw))
+    arrests_held = arrest_member_held()
+    if arrests_held:
+        member_rows.append(_owner_held_member(PLAYER_ARRESTS_BACK_SIDE_POLICY, 2, raw))
+    else:
+        if arrest_snapshot is None:
+            raise DataContractError(
+                "The player-arrest member requires a complete, fresh arrests snapshot"
+            )
+        arrests = apply_player_arrests_back_side_overlay(raw, incidents)
+        member_rows.append(_member_provenance(PLAYER_ARRESTS_BACK_SIDE_POLICY, 2, arrests, raw))
 
     member_rows.append(
         _guarded_member(
@@ -575,10 +598,75 @@ def apply_four_overlay_composition(
         games=game_rows,
         union_flipped_game_ids=union_ids,
         overlapping_game_ids=overlap_ids,
-        arrest_snapshot_id=arrest_snapshot.snapshot_id,
-        arrest_snapshot_fetched_at_utc=arrest_snapshot.fetched_at_utc,
-        arrest_safe_index_sha256=arrest_snapshot.safe_index_sha256,
+        arrest_snapshot_id=arrest_snapshot.snapshot_id if arrest_snapshot is not None else None,
+        arrest_snapshot_fetched_at_utc=(
+            arrest_snapshot.fetched_at_utc if arrest_snapshot is not None else None
+        ),
+        arrest_safe_index_sha256=(
+            arrest_snapshot.safe_index_sha256 if arrest_snapshot is not None else None
+        ),
+        arrest_member_held=arrests_held,
     )
+
+
+def _held_snapshot_candidate(directory: Path, recorded_at: pd.Timestamp) -> ArrestSnapshot | None:
+
+    manifest_path = directory / "manifest.json"
+    if not manifest_path.is_file():
+        return None
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(manifest, dict) or manifest.get("complete") is not True:
+        return None
+    if str(manifest.get("snapshot_id")) != directory.name:
+        return None
+    fetched_raw = manifest.get("fetched_at_utc")
+    if not isinstance(fetched_raw, str):
+        return None
+    fetched_at = pd.to_datetime(fetched_raw, utc=True, errors="coerce")
+    if pd.isna(fetched_at):
+        return None
+    policy = manifest.get("point_in_time_policy")
+    safe_name = str(policy.get("safe_index", "")) if isinstance(policy, dict) else ""
+    if not safe_name or Path(safe_name).name != safe_name:
+        return None
+    safe_index_path = directory / safe_name
+    files = manifest.get("files")
+    expected_hash = files.get(safe_name) if isinstance(files, dict) else None
+    if not safe_index_path.is_file() or not isinstance(expected_hash, str):
+        return None
+    observed_hash = sha256_file(safe_index_path)
+    if observed_hash != expected_hash:
+        return None
+    fetched = pd.Timestamp(fetched_at)
+    return ArrestSnapshot(
+        snapshot_id=directory.name,
+        directory=directory,
+        manifest_path=manifest_path,
+        safe_index_path=safe_index_path,
+        fetched_at_utc=fetched,
+        age_hours=(recorded_at - fetched).total_seconds() / 3600.0,
+        safe_index_sha256=observed_hash,
+        rows_cached=int(manifest.get("rows_cached", 0)),
+    )
+
+
+def newest_complete_arrest_snapshot_for_provenance(
+    data_root: Path, *, now: datetime | None = None
+) -> ArrestSnapshot | None:
+
+    root = data_root / "raw" / "player_arrests"
+    if not root.is_dir():
+        return None
+    instant = pd.Timestamp(now) if now is not None else pd.Timestamp.now(tz="UTC")
+    recorded_at = instant.tz_localize("UTC") if instant.tzinfo is None else instant
+    for directory in sorted((path for path in root.iterdir() if path.is_dir()), reverse=True):
+        candidate = _held_snapshot_candidate(directory, recorded_at)
+        if candidate is not None:
+            return candidate
+    return None
 
 
 def protection_flags_for_card(predictions: pd.DataFrame, data_root: Path) -> pd.DataFrame:
@@ -629,10 +717,15 @@ def apply_four_overlay_composition_for_publication(
     forecasts_kickoff_nearest: pd.DataFrame | None = None,
 ) -> FourOverlayCompositionResult:
 
-    snapshot = load_latest_complete_arrest_snapshot(data_root, now=now)
-    incidents = pd.read_parquet(
-        snapshot.safe_index_path, columns=["record_id", "incident_date", "team"]
-    )
+    snapshot: ArrestSnapshot | None
+    if arrest_member_held():
+        snapshot = newest_complete_arrest_snapshot_for_provenance(data_root, now=now)
+        incidents = pd.DataFrame(columns=["record_id", "incident_date", "team"])
+    else:
+        snapshot = load_latest_complete_arrest_snapshot(data_root, now=now)
+        incidents = pd.read_parquet(
+            snapshot.safe_index_path, columns=["record_id", "incident_date", "team"]
+        )
     root = repo_root if repo_root is not None else data_root.resolve().parent
     if forecasts_tuesday_noon is None or forecasts_kickoff_nearest is None:
         fetched_tuesday, fetched_kickoff = forecasts_for_card(
@@ -662,6 +755,8 @@ __all__ = [
     "FORECAST_COLD_VISITOR_TILT",
     "INCUMBENT_CHALLENGER_ID",
     "INTERIM_HC_FIRST_GAME_TILT",
+    "OWNER_HELD_MEMBERS",
+    "OWNER_HOLD_STATUS",
     "PBP08_PROTECTION_MISMATCH_TILT",
     "PLAYER_ARRESTS_BACK_SIDE_POLICY",
     "POLICY_FINGERPRINT",
@@ -675,7 +770,9 @@ __all__ = [
     "MemberProvenance",
     "apply_four_overlay_composition",
     "apply_four_overlay_composition_for_publication",
+    "arrest_member_held",
     "forecasts_for_card",
+    "newest_complete_arrest_snapshot_for_provenance",
     "policy_definition",
     "protection_flags_for_card",
 ]

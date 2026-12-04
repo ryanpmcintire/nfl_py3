@@ -4,24 +4,24 @@
     "lead104_earliest_changed_first_vs_half_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 15 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 21 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view against a constant 0.5 on games where the two views pick different sides, paired log-loss improvement; Weeks 7, 8, 9, 10, 15 games; game bootstrap; graded at the pool's Tuesday line, record 9-6; within-week permutation p 0.506 upper, 0.497 lower (null mean +0.0075); one of 58 outcome looks in this run",
-      "effect": 0.0069,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view against a constant 0.5 on games where the two views pick different sides, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 21 games; game bootstrap; graded at the pool's Tuesday line, record 12-9; within-week permutation p 0.652 upper, 0.348 lower (null mean +0.0052); one of 66 outcome looks in this run",
+      "effect": -0.0004,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0265,
-        0.0432
+        -0.0289,
+        0.0291
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the AI read's first look beat a coin flip in games where it later switched sides, on 15 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.6463,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the AI read's first look beat a coin flip in games where it later switched sides, on 21 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.4871,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 15,
+      "sample_blocks": 6,
+      "sample_games": 21,
       "seasons": [
         2026,
         2026
@@ -32,24 +32,24 @@
     "lead104_earliest_changed_last_vs_first_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 15 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 21 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: last view against the first view on games where the two views pick different sides, paired log-loss improvement; Weeks 7, 8, 9, 10, 15 games; game bootstrap; graded at the pool's Tuesday line, record 6-9; within-week permutation p 0.752 upper, 0.254 lower (null mean -0.0150); one of 58 outcome looks in this run",
-      "effect": -0.0333,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: last view against the first view on games where the two views pick different sides, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 21 games; game bootstrap; graded at the pool's Tuesday line, record 9-12; within-week permutation p 0.333 upper, 0.668 lower (null mean -0.0175); one of 66 outcome looks in this run",
+      "effect": -0.0014,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0947,
-        0.0285
+        -0.0647,
+        0.0641
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the AI read's last look beat its first look in games where it switched sides, on 15 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.144,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the AI read's last look beat its first look in games where it switched sides, on 21 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.476,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 15,
+      "sample_blocks": 6,
+      "sample_games": 21,
       "seasons": [
         2026,
         2026
@@ -60,24 +60,24 @@
     "lead104_earliest_changed_last_vs_half_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 15 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 21 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: last view against a constant 0.5 on games where the two views pick different sides, paired log-loss improvement; Weeks 7, 8, 9, 10, 15 games; game bootstrap; graded at the pool's Tuesday line, record 6-9; within-week permutation p 0.867 upper, 0.136 lower (null mean -0.0075); one of 58 outcome looks in this run",
-      "effect": -0.0264,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: last view against a constant 0.5 on games where the two views pick different sides, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 21 games; game bootstrap; graded at the pool's Tuesday line, record 9-12; within-week permutation p 0.344 upper, 0.656 lower (null mean -0.0125); one of 66 outcome looks in this run",
+      "effect": -0.0018,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0603,
-        0.0056
+        -0.0399,
+        0.0422
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the AI read's last look beat a coin flip in games where it had switched sides, on 15 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.0548,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the AI read's last look beat a coin flip in games where it had switched sides, on 21 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.4538,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 15,
+      "sample_blocks": 6,
+      "sample_games": 21,
       "seasons": [
         2026,
         2026
@@ -88,24 +88,24 @@
     "lead104_earliest_changed_revision_direction_accuracy": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 15 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 21 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: last view's side (the direction of the revision) against the cover side on games where the two views pick different sides, accuracy over 50 percent; Weeks 7, 8, 9, 10, 15 games; game bootstrap; graded at the pool's Tuesday line, record 6-9; within-week permutation p 0.792 upper, 0.600 lower (null mean -6.6773); one of 58 outcome looks in this run",
-      "effect": -10.0,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: last view's side (the direction of the revision) against the cover side on games where the two views pick different sides, accuracy over 50 percent; Weeks 7, 8, 9, 10, 11, 12, 21 games; game bootstrap; graded at the pool's Tuesday line, record 9-12; within-week permutation p 0.755 upper, 0.575 lower (null mean -4.6000); one of 66 outcome looks in this run",
+      "effect": -7.1429,
       "effect_units": "accuracy_points",
       "family": "lead104_revision_path",
       "interval": [
-        -36.6667,
+        -26.1905,
         16.6667
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures how often the AI read's later pick covered when it had switched sides during the week, on 15 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.2126,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures how often the AI read's later pick covered when it had switched sides during the week, on 21 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.2511,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 15,
+      "sample_blocks": 6,
+      "sample_games": 21,
       "seasons": [
         2026,
         2026
@@ -116,24 +116,24 @@
     "lead104_earliest_first_plus_drift_vs_first_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 55 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 81 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view plus the fitted intercept of revision on move (the read's average drift toward the home team between views) against the first view alone, paired log-loss improvement; Weeks 7, 8, 9, 10, 55 games; game bootstrap; graded at the pool's Tuesday line, record 30-25; within-week permutation p 1.000 upper, 1.000 lower (null mean -0.0084); one of 58 outcome looks in this run",
-      "effect": -0.0084,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view plus the fitted intercept of revision on move (the read's average drift toward the home team between views) against the first view alone, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 81 games; game bootstrap; graded at the pool's Tuesday line, record 43-38; within-week permutation p 1.000 upper, 1.000 lower (null mean -0.0029); one of 66 outcome looks in this run",
+      "effect": -0.0029,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0145,
-        -0.0021
+        -0.0069,
+        0.0012
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the AI read's general drift toward home teams between its first and last look improved on its first look, on 55 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.0035,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the AI read's general drift toward home teams between its first and last look improved on its first look, on 81 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.0799,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 55,
+      "sample_blocks": 6,
+      "sample_games": 81,
       "seasons": [
         2026,
         2026
@@ -144,24 +144,24 @@
     "lead104_earliest_first_plus_move_part_vs_first_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 55 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 81 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view plus the fitted slope times the line move between the views (no intercept) against the first view alone, paired log-loss improvement; Weeks 7, 8, 9, 10, 55 games; game bootstrap; graded at the pool's Tuesday line, record 28-27; within-week permutation p 0.701 upper, 0.362 lower (null mean +0.0025); one of 58 outcome looks in this run",
-      "effect": -0.0004,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view plus the fitted slope times the line move between the views (no intercept) against the first view alone, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 81 games; game bootstrap; graded at the pool's Tuesday line, record 41-40; within-week permutation p 0.316 upper, 0.722 lower (null mean -0.0004); one of 66 outcome looks in this run",
+      "effect": 0.0046,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0164,
-        0.0159
+        -0.0133,
+        0.0234
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether shifting the AI read's first look by the betting line's later move improved on it, on 55 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.4784,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether shifting the AI read's first look by the betting line's later move improved on it, on 81 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.6881,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 55,
+      "sample_blocks": 6,
+      "sample_games": 81,
       "seasons": [
         2026,
         2026
@@ -172,24 +172,24 @@
     "lead104_earliest_first_plus_residual_vs_first_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 55 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 81 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view plus the revision net of the line move against the first view alone, paired log-loss improvement; Weeks 7, 8, 9, 10, 55 games; game bootstrap; graded at the pool's Tuesday line, record 29-26; within-week permutation p 0.505 upper, 0.495 lower (null mean -0.0015); one of 58 outcome looks in this run",
-      "effect": -0.0019,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view plus the revision net of the line move against the first view alone, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 81 games; game bootstrap; graded at the pool's Tuesday line, record 43-38; within-week permutation p 0.420 upper, 0.580 lower (null mean -0.0024); one of 66 outcome looks in this run",
+      "effect": -0.0015,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0168,
-        0.0118
+        -0.0134,
+        0.0094
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the part of the AI read's change that the betting line's move does not explain improved on its first look, on 55 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.4104,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the part of the AI read's change that the betting line's move does not explain improved on its first look, on 81 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.4004,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 55,
+      "sample_blocks": 6,
+      "sample_games": 81,
       "seasons": [
         2026,
         2026
@@ -200,24 +200,24 @@
     "lead104_earliest_first_plus_tracking_vs_first_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 55 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 81 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view plus the part of the revision fitted by the line move against the first view alone, paired log-loss improvement; Weeks 7, 8, 9, 10, 55 games; game bootstrap; graded at the pool's Tuesday line, record 28-27; within-week permutation p 0.702 upper, 0.358 lower (null mean -0.0059); one of 58 outcome looks in this run",
-      "effect": -0.0088,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: first view plus the part of the revision fitted by the line move against the first view alone, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 81 games; game bootstrap; graded at the pool's Tuesday line, record 41-40; within-week permutation p 0.314 upper, 0.723 lower (null mean -0.0031); one of 66 outcome looks in this run",
+      "effect": 0.0019,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0262,
-        0.0087
+        -0.0165,
+        0.0208
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the part of the AI read's change that follows the betting line improved on its first look, on 55 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.156,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the part of the AI read's change that follows the betting line improved on its first look, on 81 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.572,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 55,
+      "sample_blocks": 6,
+      "sample_games": 81,
       "seasons": [
         2026,
         2026
@@ -228,24 +228,24 @@
     "lead104_earliest_last_vs_first_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 57 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 86 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: last view against the first view, paired log-loss improvement; Weeks 7, 8, 9, 10, 57 games; game bootstrap; graded at the pool's Tuesday line, record 31-26; within-week permutation p 0.589 upper, 0.411 lower (null mean -0.0072); one of 58 outcome looks in this run",
-      "effect": -0.0093,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: last view against the first view, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 86 games; game bootstrap; graded at the pool's Tuesday line, record 43-43; within-week permutation p 0.288 upper, 0.713 lower (null mean -0.0047); one of 66 outcome looks in this run",
+      "effect": 0.001,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0315,
-        0.0117
+        -0.0191,
+        0.0213
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the AI read's last look at a game beat its first look, on 57 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.1983,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the AI read's last look at a game beat its first look, on 86 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.5327,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 57,
+      "sample_blocks": 6,
+      "sample_games": 86,
       "seasons": [
         2026,
         2026
@@ -256,24 +256,24 @@
     "lead104_earliest_move_direction_accuracy": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 28 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 49 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: direction of the market line move between the two views against the cover side on games whose line moved, accuracy over 50 percent; Weeks 7, 8, 9, 10, 28 games; game bootstrap; graded at the pool's Tuesday line, record 13-15; within-week permutation p 0.740 upper, 0.612 lower (null mean -2.1996); one of 58 outcome looks in this run",
-      "effect": -3.5714,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: direction of the market line move between the two views against the cover side on games whose line moved, accuracy over 50 percent; Weeks 7, 8, 9, 10, 11, 12, 49 games; game bootstrap; graded at the pool's Tuesday line, record 24-25; within-week permutation p 0.796 upper, 0.482 lower (null mean +1.2712); one of 66 outcome looks in this run",
+      "effect": -1.0204,
       "effect_units": "accuracy_points",
       "family": "lead104_revision_path",
       "interval": [
-        -21.4286,
-        14.2857
+        -15.3061,
+        13.2653
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures how often the side the betting line moved toward between the two looks covered the pool's Tuesday number, on 28 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.3523,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures how often the side the betting line moved toward between the two looks covered the pool's Tuesday number, on 49 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.4359,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 28,
+      "sample_blocks": 6,
+      "sample_games": 49,
       "seasons": [
         2026,
         2026
@@ -284,24 +284,24 @@
     "lead104_earliest_residual_alone_vs_half_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 55 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 81 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: the revision net of the line move as a probability against a constant 0.5, paired log-loss improvement; Weeks 7, 8, 9, 10, 55 games; game bootstrap; graded at the pool's Tuesday line, record 29-26; within-week permutation p 0.507 upper, 0.493 lower (null mean -0.0034); one of 58 outcome looks in this run",
-      "effect": -0.0038,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: the revision net of the line move as a probability against a constant 0.5, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 81 games; game bootstrap; graded at the pool's Tuesday line, record 38-43; within-week permutation p 0.419 upper, 0.581 lower (null mean -0.0043); one of 66 outcome looks in this run",
+      "effect": -0.0034,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0204,
-        0.0108
+        -0.0158,
+        0.0079
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the part of the AI read's change that the betting line's move does not explain pointed at the side that covered, weighted by its size, on 55 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.3231,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the part of the AI read's change that the betting line's move does not explain pointed at the side that covered, weighted by its size, on 81 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.2944,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 55,
+      "sample_blocks": 6,
+      "sample_games": 81,
       "seasons": [
         2026,
         2026
@@ -312,24 +312,24 @@
     "lead104_earliest_residual_direction_accuracy": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 55 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 81 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: direction of the revision net of the line move (residual of revision on move, slope fitted without outcomes) against the cover side, accuracy over 50 percent; Weeks 7, 8, 9, 10, 55 games; game bootstrap; graded at the pool's Tuesday line, record 29-26; within-week permutation p 0.602 upper, 0.670 lower (null mean +2.2962); one of 58 outcome looks in this run",
-      "effect": 2.7273,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: direction of the revision net of the line move (residual of revision on move, slope fitted without outcomes) against the cover side, accuracy over 50 percent; Weeks 7, 8, 9, 10, 11, 12, 81 games; game bootstrap; graded at the pool's Tuesday line, record 38-43; within-week permutation p 0.472 upper, 0.721 lower (null mean -4.6888); one of 66 outcome looks in this run",
+      "effect": -3.0864,
       "effect_units": "accuracy_points",
       "family": "lead104_revision_path",
       "interval": [
-        -10.0,
-        15.4545
+        -14.1975,
+        8.0247
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures how often the part of the AI read's change that the betting line's move does not explain pointed at the side that covered, on 55 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.6612,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures how often the part of the AI read's change that the betting line's move does not explain pointed at the side that covered, on 81 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.2985,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 55,
+      "sample_blocks": 6,
+      "sample_games": 81,
       "seasons": [
         2026,
         2026
@@ -340,24 +340,24 @@
     "lead104_earliest_revision_alone_vs_half_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 49 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 73 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: the revision alone as a probability (logistic of last minus first) against a constant 0.5 on games whose read changed, paired log-loss improvement; Weeks 7, 8, 9, 10, 49 games; game bootstrap; graded at the pool's Tuesday line, record 19-30; within-week permutation p 0.628 upper, 0.372 lower (null mean -0.0090); one of 58 outcome looks in this run",
-      "effect": -0.0124,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: the revision alone as a probability (logistic of last minus first) against a constant 0.5 on games whose read changed, paired log-loss improvement; Weeks 7, 8, 9, 10, 11, 12, 73 games; game bootstrap; graded at the pool's Tuesday line, record 32-41; within-week permutation p 0.331 upper, 0.669 lower (null mean -0.0054); one of 66 outcome looks in this run",
+      "effect": -0.0003,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0397,
-        0.014
+        -0.0245,
+        0.024
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the direction and size of the AI read's change of mind pointed at the side that covered, on 49 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.18,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the direction and size of the AI read's change of mind pointed at the side that covered, on 73 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.489,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 49,
+      "sample_blocks": 6,
+      "sample_games": 73,
       "seasons": [
         2026,
         2026
@@ -368,24 +368,24 @@
     "lead104_earliest_revision_direction_accuracy": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 49 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 73 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: direction of the revision against the cover side on games whose read changed, accuracy over 50 percent; Weeks 7, 8, 9, 10, 49 games; game bootstrap; graded at the pool's Tuesday line, record 19-30; within-week permutation p 0.758 upper, 0.525 lower (null mean -9.6553); one of 58 outcome looks in this run",
-      "effect": -11.2245,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: direction of the revision against the cover side on games whose read changed, accuracy over 50 percent; Weeks 7, 8, 9, 10, 11, 12, 73 games; game bootstrap; graded at the pool's Tuesday line, record 32-41; within-week permutation p 0.850 upper, 0.340 lower (null mean -2.9918); one of 66 outcome looks in this run",
+      "effect": -6.1644,
       "effect_units": "accuracy_points",
       "family": "lead104_revision_path",
       "interval": [
-        -25.5102,
-        3.0612
+        -17.1233,
+        4.7945
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures how often the AI read moved toward the side that went on to cover, on 49 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.0546,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures how often the AI read moved toward the side that went on to cover, on 73 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.1446,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 49,
+      "sample_blocks": 6,
+      "sample_games": 73,
       "seasons": [
         2026,
         2026
@@ -396,24 +396,24 @@
     "lead104_earliest_revision_vs_move_correlation": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 55 games in 4 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 81 games in 6 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, earliest view to the last view before each pick deadline: correlation of the read's revision (last view minus first view, logit of the home cover probability) with the market line move toward the home team between the views; Weeks 7, 8, 9, 10, 55 games; game bootstrap; no outcomes used",
-      "effect": 0.7519,
+      "description": "LEAD-104, earliest view to the last view before each pick deadline: correlation of the read's revision (last view minus first view, logit of the home cover probability) with the market line move toward the home team between the views; Weeks 7, 8, 9, 10, 11, 12, 81 games; game bootstrap; no outcomes used",
+      "effect": 0.8616,
       "effect_units": "correlation",
       "family": "lead104_revision_path",
       "interval": [
-        0.5451,
-        0.8878
+        0.7335,
+        0.9303
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures how closely the change in an AI model's read of a game during the week tracked the betting line's move, on 55 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "plain_summary": "Research only: this measures how closely the change in an AI model's read of a game during the week tracked the betting line's move, on 81 finished games. That is too few to tell luck from skill, so it changes no pick.",
       "probability_positive": 1.0,
-      "recorded_at": "2026-11-21",
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 4,
-      "sample_games": 55,
+      "sample_blocks": 6,
+      "sample_games": 81,
       "seasons": [
         2026,
         2026
@@ -424,24 +424,24 @@
     "lead104_tuesday_last_vs_first_ll": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 43 games in 3 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 72 games in 5 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, Tuesday view to the last view before each pick deadline: last view against the first view, paired log-loss improvement; Weeks 7, 9, 10, 43 games; game bootstrap; graded at the pool's Tuesday line, record 23-20; within-week permutation p 0.440 upper, 0.560 lower (null mean -0.0132); one of 58 outcome looks in this run",
-      "effect": -0.0112,
+      "description": "LEAD-104, Tuesday view to the last view before each pick deadline: last view against the first view, paired log-loss improvement; Weeks 7, 9, 10, 11, 12, 72 games; game bootstrap; graded at the pool's Tuesday line, record 35-37; within-week permutation p 0.201 upper, 0.799 lower (null mean -0.0077); one of 66 outcome looks in this run",
+      "effect": 0.0019,
       "effect_units": "log_loss_improvement",
       "family": "lead104_revision_path",
       "interval": [
-        -0.0368,
-        0.0146
+        -0.0204,
+        0.0256
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures whether the AI read's last look at a game beat its first look, on 43 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.1988,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures whether the AI read's last look at a game beat its first look, on 72 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.5613,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 3,
-      "sample_games": 43,
+      "sample_blocks": 5,
+      "sample_games": 72,
       "seasons": [
         2026,
         2026
@@ -452,24 +452,24 @@
     "lead104_tuesday_residual_direction_accuracy": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 42 games in 3 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 68 games in 5 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, Tuesday view to the last view before each pick deadline: direction of the revision net of the line move (residual of revision on move, slope fitted without outcomes) against the cover side, accuracy over 50 percent; Weeks 7, 9, 10, 42 games; game bootstrap; graded at the pool's Tuesday line, record 24-18; within-week permutation p 0.593 upper, 0.714 lower (null mean +6.2533); one of 58 outcome looks in this run",
-      "effect": 7.1429,
+      "description": "LEAD-104, Tuesday view to the last view before each pick deadline: direction of the revision net of the line move (residual of revision on move, slope fitted without outcomes) against the cover side, accuracy over 50 percent; Weeks 7, 9, 10, 11, 12, 68 games; game bootstrap; graded at the pool's Tuesday line, record 36-32; within-week permutation p 0.612 upper, 0.618 lower (null mean +2.9593); one of 66 outcome looks in this run",
+      "effect": 2.9412,
       "effect_units": "accuracy_points",
       "family": "lead104_revision_path",
       "interval": [
-        -7.1429,
-        21.4286
+        -8.8235,
+        14.7059
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures how often the part of the AI read's change that the betting line's move does not explain pointed at the side that covered, on 42 finished games. That is too few to tell luck from skill, so it changes no pick.",
-      "probability_positive": 0.8265,
-      "recorded_at": "2026-11-21",
+      "plain_summary": "Research only: this measures how often the part of the AI read's change that the betting line's move does not explain pointed at the side that covered, on 68 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "probability_positive": 0.6862,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 3,
-      "sample_games": 42,
+      "sample_blocks": 5,
+      "sample_games": 68,
       "seasons": [
         2026,
         2026
@@ -480,24 +480,24 @@
     "lead104_tuesday_revision_vs_move_correlation": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Forward log only, 42 games in 3 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
+      "classification_evidence": "Forward log only, 68 games in 5 weeks; interval and probability_positive from a game bootstrap; the mechanism is not refuted, no split-half reliability of zero and no positive control bound exists for it, so no admissible closing ground applies and the cell stays unresolved.",
       "closing_ground": null,
-      "description": "LEAD-104, Tuesday view to the last view before each pick deadline: correlation of the read's revision (last view minus first view, logit of the home cover probability) with the market line move toward the home team between the views; Weeks 7, 9, 10, 42 games; game bootstrap; no outcomes used",
-      "effect": 0.7283,
+      "description": "LEAD-104, Tuesday view to the last view before each pick deadline: correlation of the read's revision (last view minus first view, logit of the home cover probability) with the market line move toward the home team between the views; Weeks 7, 9, 10, 11, 12, 68 games; game bootstrap; no outcomes used",
+      "effect": 0.859,
       "effect_units": "correlation",
       "family": "lead104_revision_path",
       "interval": [
-        0.4761,
-        0.8874
+        0.7199,
+        0.933
       ],
       "league": "nfl",
       "notes": "",
-      "plain_summary": "Research only: this measures how closely the change in an AI model's read of a game during the week tracked the betting line's move, on 42 finished games. That is too few to tell luck from skill, so it changes no pick.",
+      "plain_summary": "Research only: this measures how closely the change in an AI model's read of a game during the week tracked the betting line's move, on 68 finished games. That is too few to tell luck from skill, so it changes no pick.",
       "probability_positive": 1.0,
-      "recorded_at": "2026-11-21",
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 3,
-      "sample_games": 42,
+      "sample_blocks": 5,
+      "sample_games": 68,
       "seasons": [
         2026,
         2026

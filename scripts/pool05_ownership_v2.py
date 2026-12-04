@@ -9,6 +9,7 @@ from scipy.optimize import minimize
 from scipy.special import expit
 
 from nfl_ats.evidence_conventions import probability_positive_from_draws
+from nfl_ats.pool_hook import POOL_OFFSET, is_whole, tuesday_market_lines
 
 FAMILY = "pool05_ownership_v2"
 FIELD_DIR = Path("data/splash/field")
@@ -28,7 +29,10 @@ MODELS = {
     "M2_team": {"slot": False, "team": True, "curve": False},
     "M3_slot_team": {"slot": True, "team": True, "curve": False},
     "M4_slot_team_curve": {"slot": True, "team": True, "curve": True},
+    "M5_home_curve_hook": {"slot": False, "team": False, "curve": True, "hook": True},
 }
+SEASON = 2026
+DATA_ROOT = Path("data")
 PRIMARY = "M3_slot_team"
 SLOT_EARLY_END_HOUR = 15
 SLOT_LATE_END_HOUR = 19
@@ -79,7 +83,16 @@ def load_games(last_week):
                 "slot": slot_of(kicks[gid]),
             }
         )
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    market = {}
+    for w in sorted(df["week"].unique()):
+        ids = df.loc[df["week"] == w, "game_id"].tolist()
+        market.update(tuesday_market_lines(DATA_ROOT, SEASON, int(w), ids))
+    anchor = df["game_id"].map(market)
+    off = df["x_home"] - anchor
+    whole = anchor.map(lambda v: isinstance(v, float) and is_whole(v))
+    df["hook_home"] = np.where(whole & np.isclose(off.abs(), POOL_OFFSET), -np.sign(off), 0.0)
+    return df
 
 
 def design(df, spec, teams, slots):
@@ -89,6 +102,9 @@ def design(df, spec, teams, slots):
     if spec["curve"]:
         cols.append(x * np.abs(x))
         names.append("spread_curve")
+    if spec.get("hook", False):
+        cols.append(df["hook_home"].to_numpy().astype(float))
+        names.append("hook_side_home")
     n_base = len(cols)
     if spec["slot"]:
         for s in slots:

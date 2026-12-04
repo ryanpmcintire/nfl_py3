@@ -29,6 +29,34 @@
       "source": "docs/lanes/pool-02-pool02-entrant-skill.md",
       "standard_error": null
     },
+    "pool02_oddeven_sb_w12": {
+      "category": "modeling",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w12-leftovers-2026-12-04): Spearman-Brown interval spans both signs widely, so zero split-half reliability is not resolved and no positive control bounds it; an interval crossing zero closes nothing.",
+      "closing_ground": null,
+      "description": "Entrant accuracy odd v even weeks Spearman-Brown, Weeks 1-12, 250 entrants; raw r 0.059 [-0.152, 0.256]; coin-flipper null P(null >= obs) 0.18, market-week 0.18, within-entrant shuffle 0.04 (biased negative, not a clean null)",
+      "effect": 0.1122,
+      "effect_units": "correlation",
+      "family": "pool02_entrant_skill",
+      "interval": [
+        -0.3579,
+        0.4081
+      ],
+      "league": "nfl",
+      "notes": "scripts/pool02_entrant_skill.py --last-week 12 (4000 draws, seed 20261103; --last-week 8 reproduces the 2026-11-03 cells 0.0768 and 0.0289). 250 entrants by rank, games per week from the best-picks parquet 16,16,16,16,15,14,14,14,15,14,13,16 (pushes not observable). Entrant-rate variance 0.001492 v binomial 0.001388. 3 looks: odd v even, W1-6 v W7-12, W1-8 v W9-12 (declared rerun). No entrant-weighted term.",
+      "plain_summary": "Over 12 weeks, pool entrants' odd-week and even-week records agree only slightly.",
+      "probability_positive": 0.6835,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/pool_rank_replay/pool02_entrant_skill_w12.json",
+      "standard_error": null
+    },
     "pool02_our_skill_posterior": {
       "category": "modeling",
       "classification": "unresolved_below_power",
@@ -83,6 +111,62 @@
         2026
       ],
       "source": "docs/lanes/pool-02-pool02-entrant-skill.md",
+      "standard_error": null
+    },
+    "pool02_w16_v_w712_sb": {
+      "category": "modeling",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w12-leftovers-2026-12-04): Spearman-Brown interval spans both signs widely, so zero split-half reliability is not resolved and no positive control bounds it; an interval crossing zero closes nothing.",
+      "closing_ground": null,
+      "description": "Entrant accuracy Weeks 1-6 v Weeks 7-12 Spearman-Brown, 250 entrants; raw r -0.072 [-0.249, 0.099]; coin-flipper null P(null >= obs) 0.87, market-week 0.87",
+      "effect": -0.156,
+      "effect_units": "correlation",
+      "family": "pool02_entrant_skill",
+      "interval": [
+        -0.6616,
+        0.1797
+      ],
+      "league": "nfl",
+      "notes": "scripts/pool02_entrant_skill.py --last-week 12 (4000 draws, seed 20261103; --last-week 8 reproduces the 2026-11-03 cells 0.0768 and 0.0289). 250 entrants by rank, games per week from the best-picks parquet 16,16,16,16,15,14,14,14,15,14,13,16 (pushes not observable). Entrant-rate variance 0.001492 v binomial 0.001388. 3 looks: odd v even, W1-6 v W7-12, W1-8 v W9-12 (declared rerun). No entrant-weighted term.",
+      "plain_summary": "Pool entrants' first-half and second-half records show no measurable carry-over.",
+      "probability_positive": 0.1995,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/pool_rank_replay/pool02_entrant_skill_w12.json",
+      "standard_error": null
+    },
+    "pool02_w18_v_w912_sb": {
+      "category": "modeling",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w12-leftovers-2026-12-04): Spearman-Brown interval spans both signs widely, so zero split-half reliability is not resolved and no positive control bounds it; an interval crossing zero closes nothing.",
+      "closing_ground": null,
+      "description": "Entrant accuracy Weeks 1-8 v Weeks 9-12 Spearman-Brown (declared out-of-sample rerun), 250 entrants; raw r -0.022 [-0.221, 0.158]; coin-flipper null mean -0.009 P(null >= obs) 0.62, market-week null 0.64",
+      "effect": -0.0454,
+      "effect_units": "correlation",
+      "family": "pool02_entrant_skill",
+      "interval": [
+        -0.5672,
+        0.273
+      ],
+      "league": "nfl",
+      "notes": "scripts/pool02_entrant_skill.py --last-week 12 (4000 draws, seed 20261103; --last-week 8 reproduces the 2026-11-03 cells 0.0768 and 0.0289). 250 entrants by rank, games per week from the best-picks parquet 16,16,16,16,15,14,14,14,15,14,13,16 (pushes not observable). Entrant-rate variance 0.001492 v binomial 0.001388. 3 looks: odd v even, W1-6 v W7-12, W1-8 v W9-12 (declared rerun). No entrant-weighted term.",
+      "plain_summary": "Pool entrants who did well in Weeks 1-8 did not measurably keep doing well in Weeks 9-12.",
+      "probability_positive": 0.3828,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/pool_rank_replay/pool02_entrant_skill_w12.json",
       "standard_error": null
     }
   }

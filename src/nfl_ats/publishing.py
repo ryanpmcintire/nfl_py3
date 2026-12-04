@@ -11,7 +11,9 @@ import pandas as pd
 from nfl_ats.active_model import active_artifact_path, load_active_ats_model
 from nfl_ats.artifact_contracts import KIND_CARD, check_compatible, stamp
 from nfl_ats.best_pick_nomination import nominate_v2_small_spread
+from nfl_ats.board_content import card_status_lines
 from nfl_ats.card_explanation import (
+    MEMBER_LABELS,
     OverlayFiring,
     RefreshChangeInput,
     explain_card,
@@ -32,7 +34,7 @@ from nfl_ats.displayed_confidence import (
     DISPLAYED_PICK_PROBABILITY_COLUMN,
     attach_displayed_confidence,
 )
-from nfl_ats.four_overlay_composition import FourOverlayCompositionResult
+from nfl_ats.four_overlay_composition import OWNER_HOLD_STATUS, FourOverlayCompositionResult
 from nfl_ats.io import atomic_json, atomic_text
 from nfl_ats.key_line_pick_read import key_line_touched_games
 from nfl_ats.lineage import (
@@ -267,13 +269,35 @@ def _arrest_overlay_note(overlay: ArrestOverlayResult) -> str:
     return f"{note}\n\n" if note else ""
 
 
+def _plain_list(labels: list[str]) -> str:
+    if len(labels) <= 2:
+        return " and ".join(labels)
+    return ", ".join(labels[:-1]) + f", and {labels[-1]}"
+
+
 def _composition_note(composition: FourOverlayCompositionResult) -> str:
-    members = ", ".join(humanize_identifier(member.member_id) for member in composition.members)
+    serving = [m for m in composition.members if m.status != OWNER_HOLD_STATUS]
+    paused = [m for m in composition.members if m.status == OWNER_HOLD_STATUS]
+    members = ", ".join(humanize_identifier(member.member_id) for member in serving)
+    serving_text = _plain_list(
+        [MEMBER_LABELS.get(m.member_id, humanize_identifier(m.member_id)) for m in serving]
+    )
+    paused_text = (
+        "Paused for now: "
+        + _plain_list(
+            [MEMBER_LABELS.get(m.member_id, humanize_identifier(m.member_id)) for m in paused]
+        )
+        + ". "
+        if paused
+        else ""
+    )
     plural = "" if composition.flip_count == 1 else "s"
+    rule_count = len(serving)
     return (
-        "**Production policy active:** three situational rules run independently against "
-        "the computer's first pick and flip it once when any one of them fires: coach fade, "
-        "division revenge, and player arrests. "
+        f"**Production policy active:** {rule_count} situational "
+        f"rule{'' if rule_count == 1 else 's'} run independently against "
+        "the computer's first pick and flip it once when any one of them fires: "
+        f"{serving_text}. {paused_text}"
         f"This week they changed {composition.flip_count} pick{plural}. "
         "The spread-only threshold adjustment is retired because it has no explained "
         "mechanism. Its archive comparison reuses 127 similar combinations scored on "
@@ -342,6 +366,19 @@ def _tiebreaker_card_line(guess: TiebreakerReport) -> str:
     if guess.consistency_note:
         line += f" -- {guess.consistency_note}"
     return line + ".\n\n"
+
+
+def _status_card_text(predictions: pd.DataFrame, lines: Mapping[str, str]) -> str:
+    if not lines:
+        return ""
+    ordered = predictions.assign(
+        _gameday=pd.to_datetime(predictions["gameday"], errors="raise")
+    ).sort_values(["_gameday", "game_id"], kind="stable")
+    return "".join(
+        f"**{row['away_team']} at {row['home_team']}:** {lines[str(row['game_id'])]}\n\n"
+        for _, row in ordered.iterrows()
+        if str(row["game_id"]) in lines
+    )
 
 
 def _publication_header(
@@ -538,6 +575,18 @@ def publish_active_predictions(
         pick_probability,
     )
     table = card.to_markdown(index=False)
+    status_text = _status_card_text(
+        raw_predictions,
+        card_status_lines(
+            artifacts_root,
+            raw_predictions,
+            active=active,
+            season=int(metadata["season"]),
+            week=int(metadata["week"]),
+            now=publish_instant,
+            pick_probability=pick_probability,
+        ),
+    )
     heading = f"## Current ATS forecast: {metadata['season']} Week {metadata['week']}\n\n"
     published_at_text = publish_instant.astimezone(UTC).strftime("%Y-%m-%d %H:%M UTC")
     detail = (
@@ -550,6 +599,7 @@ def publish_active_predictions(
         + header.removeprefix(heading)
         + table
         + "\n\n"
+        + status_text
         + tiebreaker_card_line
         + source_report.summary_line()
         + "\n\n"

@@ -435,6 +435,28 @@
         "never_refetch_cached_response"
       ]
     },
+    "open_meteo_historical_archive": {
+      "risk": "yellow",
+      "terms_url": "https://open-meteo.com/en/terms",
+      "terms_reviewed_on": "2026-12-04",
+      "acquisition_allowed": true,
+      "raw_retention": "private_local_only",
+      "raw_redistribution": "license_conditions_apply",
+      "derived_publication": "allowed_with_attribution",
+      "conditions": [
+        "cc_by_4_attribution",
+        "free_non_commercial_api_under_10000_calls_per_day_5000_per_hour_600_per_minute",
+        "api_host_robots_txt_disallows_crawlers_documented_api_use_only_no_crawl",
+        "covers_archive_api_era5_reanalysis_past_game_weather_only",
+        "post_game_observed_weather_used_only_for_games_strictly_before_the_prediction_week",
+        "batched_by_venue_and_date_window_at_most_14_days_per_call",
+        "minimum_delay_seconds_1",
+        "stop_on_http_429_and_resume_from_cache",
+        "generic_user_agent_no_personal_details",
+        "cache_under_data_raw_open_meteo_cfb_never_data_market_raw",
+        "never_refetch_cached_response"
+      ]
+    },
     "fivethirtyeight_nfl_elo": {
       "risk": "green",
       "terms_url": "https://github.com/fivethirtyeight/data/blob/master/LICENSE",

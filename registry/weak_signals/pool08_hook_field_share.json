@@ -4,169 +4,169 @@
     "pool08_hook_coefficient": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Hook-side coefficient in the home-share logit (intercept, pool line, hook side), full fit on 150 games Weeks 1-10, game bootstrap, multi-book Tuesday anchor; about 5.7 share points at an even split",
-      "effect": 0.228923,
+      "description": "Hook-side term in the home-share logit, served anchor, W1-12",
+      "effect": 0.235,
       "effect_units": "logit_coefficient",
       "family": "pool08_hook_field_share",
       "interval": [
-        0.057057,
-        0.406698
+        0.0839,
+        0.3993
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10. scripts/pool08_hook_field_share.py --last-week 10 --subset 1-9 --subset 10-10 --anchor served. Looks this rerun: 2 anchors x (pooled, 2 subsets, log loss, coefficient, cover) = 12.",
-      "plain_summary": "In the model of how the pool splits each game, the half-point side gets about 7 extra points of the picks.",
-      "probability_positive": 0.9945,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.999,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": 179,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10.json",
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12.json",
       "standard_error": null
     },
     "pool08_hook_coefficient_first_snapshot_anchor": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Hook-side coefficient in the home-share logit (intercept, pool line, hook side), full fit on 150 games Weeks 1-10, game bootstrap, first-snapshot anchor; about 6.4 share points at an even split",
-      "effect": 0.255798,
+      "description": "Hook-side term in the home-share logit, first-snapshot anchor, W1-12",
+      "effect": 0.2637,
       "effect_units": "logit_coefficient",
       "family": "pool08_hook_field_share",
       "interval": [
-        0.079707,
-        0.43685
+        0.1036,
+        0.4276
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10. scripts/pool08_hook_field_share.py --last-week 10 --subset 1-9 --subset 10-10 --anchor first_snapshot. Looks this rerun: 2 anchors x (pooled, 2 subsets, log loss, coefficient, cover) = 12.",
-      "plain_summary": "Measured the original way, the half-point side gets about 6 extra points of the picks.",
-      "probability_positive": 0.99775,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.9998,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": 179,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10_first_snapshot.json",
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12_first_snapshot.json",
       "standard_error": null
     },
     "pool08_hook_side_cover_vs_model_p": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Hook side decisive record 32-25 minus its mean model probability 0.509, 57 hook games Weeks 1-10, multi-book Tuesday anchor; simulated null two-sided p 0.50",
-      "effect": 5.250299,
+      "description": "Hook side covered 36 of 65 v mean model probability 0.510, served anchor, W1-12",
+      "effect": 4.42,
       "effect_units": "rate_pp",
       "family": "pool08_hook_field_share",
       "interval": [
-        -7.240862,
-        17.974158
+        -7.34,
+        16.12
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10. scripts/pool08_hook_field_share.py --last-week 10 --subset 1-9 --subset 10-10 --anchor served. Looks this rerun: 2 anchors x (pooled, 2 subsets, log loss, coefficient, cover) = 12.",
-      "plain_summary": "The half-point side covered 30 of 52 against 51 percent expected; that gap is within what luck produces.",
-      "probability_positive": 0.792,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.7652,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 57,
+      "sample_blocks": null,
+      "sample_games": 65,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10.json",
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12.json",
       "standard_error": null
     },
     "pool08_hook_side_cover_vs_model_p_first_snapshot_anchor": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Hook side decisive record 32-21 minus its mean model probability 0.511, 53 hook games Weeks 1-10, first-snapshot anchor; simulated null two-sided p 0.21",
-      "effect": 9.243245,
+      "description": "Hook side covered 36 of 61 v mean model probability 0.511, first-snapshot anchor, W1-12",
+      "effect": 7.87,
       "effect_units": "rate_pp",
       "family": "pool08_hook_field_share",
       "interval": [
-        -3.552504,
-        22.696615
+        -4.47,
+        20.3
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10. scripts/pool08_hook_field_share.py --last-week 10 --subset 1-9 --subset 10-10 --anchor first_snapshot. Looks this rerun: 2 anchors x (pooled, 2 subsets, log loss, coefficient, cover) = 12.",
-      "plain_summary": "Measured the original way, the half-point side covered 32 of 53 against 51 percent expected; that gap is within what luck produces.",
-      "probability_positive": 0.91825,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.8922,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 53,
+      "sample_blocks": null,
+      "sample_games": 61,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10_first_snapshot.json",
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12_first_snapshot.json",
       "standard_error": null
     },
     "pool08_hook_side_share_residual": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Field share on the half-point side minus leave-one-week-out line proxy, 57 hook games Weeks 1-10, multi-book Tuesday anchor; within-week permutation two-sided p 0.078",
-      "effect": 5.48928,
+      "description": "Field share on the pool half-point side minus leave-one-week-out line proxy, served anchor, W1-12; within-week permutation p 0.040",
+      "effect": 5.6394,
       "effect_units": "rate_pp",
       "family": "pool08_hook_field_share",
       "interval": [
-        1.360351,
-        9.353828
+        2.0419,
+        9.4423
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10. scripts/pool08_hook_field_share.py --last-week 10 --subset 1-9 --subset 10-10 --anchor served. Looks this rerun: 2 anchors x (pooled, 2 subsets, log loss, coefficient, cover) = 12.",
-      "plain_summary": "Through nine weeks, pool players took the side the pool's half point helps about 6.5 points more often than the line alone predicts.",
-      "probability_positive": 0.99475,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.998,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 57,
+      "sample_blocks": null,
+      "sample_games": 65,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10.json",
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12.json",
       "standard_error": null
     },
     "pool08_hook_side_share_residual_first_snapshot_anchor": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Field share on the half-point side minus leave-one-week-out line proxy, 53 hook games Weeks 1-10, first-snapshot anchor; within-week permutation two-sided p 0.058",
-      "effect": 6.201209,
+      "description": "Hook-side share minus line proxy, first-snapshot anchor, W1-12 (no W10 hook games); permutation p 0.027",
+      "effect": 6.3986,
       "effect_units": "rate_pp",
       "family": "pool08_hook_field_share",
       "interval": [
-        2.087023,
-        10.344363
+        2.5441,
+        10.2965
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10. scripts/pool08_hook_field_share.py --last-week 10 --subset 1-9 --subset 10-10 --anchor first_snapshot. Looks this rerun: 2 anchors x (pooled, 2 subsets, log loss, coefficient, cover) = 12.",
-      "plain_summary": "Measured the original way, pool players took the half-point side about 6 points more often than the line alone predicts through nine weeks.",
-      "probability_positive": 0.99775,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.9998,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 53,
+      "sample_blocks": null,
+      "sample_games": 61,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10_first_snapshot.json",
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12_first_snapshot.json",
       "standard_error": null
     },
     "pool08_hook_side_share_residual_w01_08": {
@@ -251,6 +251,34 @@
         2026
       ],
       "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10.json",
+      "standard_error": null
+    },
+    "pool08_hook_side_share_residual_w01_11": {
+      "category": "modeling",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
+      "closing_ground": null,
+      "description": "Hook-side share minus line proxy, served anchor, W1-11 inside the W1-12 fit; permutation p 0.080",
+      "effect": 5.1932,
+      "effect_units": "rate_pp",
+      "family": "pool08_hook_field_share",
+      "interval": [
+        1.3003,
+        8.9776
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.997,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 60,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12.json",
       "standard_error": null
     },
     "pool08_hook_side_share_residual_w03_08": {
@@ -393,60 +421,88 @@
       "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10.json",
       "standard_error": null
     },
-    "pool08_hook_term_logloss": {
+    "pool08_hook_side_share_residual_w12": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Ownership proxy with a hook-side term vs line proxy, leave-one-week-out, entry-weighted log loss, 150 games Weeks 1-10 (57 hook), multi-book Tuesday anchor",
-      "effect": 0.001364,
-      "effect_units": "log_loss_improvement",
+      "description": "Hook-side share minus line proxy, served anchor, Week 12 alone",
+      "effect": 10.9932,
+      "effect_units": "rate_pp",
       "family": "pool08_hook_field_share",
       "interval": [
-        -0.002527,
-        0.005058
+        -2.1332,
+        24.5878
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10. scripts/pool08_hook_field_share.py --last-week 10 --subset 1-9 --subset 10-10 --anchor served. Looks this rerun: 2 anchors x (pooled, 2 subsets, log loss, coefficient, cover) = 12.",
-      "plain_summary": "Knowing which side the half point helps makes the forecast of how the pool splits each game slightly better.",
-      "probability_positive": 0.7535,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.9473,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": 5,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10.json",
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12.json",
+      "standard_error": null
+    },
+    "pool08_hook_term_logloss": {
+      "category": "modeling",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
+      "closing_ground": null,
+      "description": "Held-out log loss gain from the hook term, all games, served anchor, W1-12",
+      "effect": 0.0017,
+      "effect_units": "log_loss_improvement",
+      "family": "pool08_hook_field_share",
+      "interval": [
+        -0.0015,
+        0.0049
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.8568,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 179,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12.json",
       "standard_error": null
     },
     "pool08_hook_term_logloss_first_snapshot_anchor": {
       "category": "modeling",
       "classification": "unresolved_below_power",
-      "classification_evidence": "Ten weeks of one season; no closing ground applies (no interval wholly on the wrong side, split-half not zero). Pool-field context, not a pick input: one fitted cover probability selects every side.",
+      "classification_evidence": "Week 12 rerun 2026-12-04 (lane w4-pool-field-week12-2026-12-04): no refuted mechanism and no positive control; an interval crossing zero closes nothing",
       "closing_ground": null,
-      "description": "Ownership proxy with a hook-side term vs line proxy, leave-one-week-out, entry-weighted log loss, 150 games Weeks 1-10 (53 hook), first-snapshot anchor",
-      "effect": 0.001808,
+      "description": "Held-out log loss gain from the hook term, first-snapshot anchor, W1-12",
+      "effect": 0.0021,
       "effect_units": "log_loss_improvement",
       "family": "pool08_hook_field_share",
       "interval": [
-        -0.002552,
-        0.005587
+        -0.0015,
+        0.0055
       ],
       "league": "nfl",
-      "notes": "Rerun 2026-11-21 with Week 10. scripts/pool08_hook_field_share.py --last-week 10 --subset 1-9 --subset 10-10 --anchor first_snapshot. Looks this rerun: 2 anchors x (pooled, 2 subsets, log loss, coefficient, cover) = 12.",
-      "plain_summary": "Measured the original way, knowing the half-point side still makes the forecast of how the pool splits each game slightly better.",
-      "probability_positive": 0.805,
-      "recorded_at": "2026-11-21",
+      "notes": "",
+      "plain_summary": null,
+      "probability_positive": 0.8768,
+      "recorded_at": "2026-12-04",
       "reliability": null,
-      "sample_blocks": 10,
-      "sample_games": 150,
+      "sample_blocks": null,
+      "sample_games": 179,
       "seasons": [
         2026,
         2026
       ],
-      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w10_first_snapshot.json",
+      "source": "artifacts/pool_rank_replay/pool08_hook_field_share_w12_first_snapshot.json",
       "standard_error": null
     }
   }

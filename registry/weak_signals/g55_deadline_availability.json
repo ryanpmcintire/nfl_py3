@@ -168,6 +168,118 @@
       ],
       "source": "artifacts/g55_u5b/results.json",
       "standard_error": null
+    },
+    "g55_x2_s_all_v3_all_accuracy_points": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Declared grade; no refuted mechanism and no positive-control bound, so the result is recorded below power with probability_positive and the matched-null percentile.",
+      "closing_ground": null,
+      "description": "Servable deadline availability arm S_ALL_v3 (U1 gameday actives O1, X2 v3 pregame one-score snap-share forecast with depth-chart rank O2, projected QB inactive O3; Sunday-night and Monday team-games priced by the designation habit) minus served base, all games, model alone at the Tuesday opener, season-block bootstrap; record 803-700 v base 802-701 v S_ALL_v2 812-691 (v S_ALL_v2 -0.60 pts, P+ 0.082); matched null wins percentile 87.0 over 50 within-season shuffles",
+      "effect": 0.0665335994677312,
+      "effect_units": "accuracy_points",
+      "family": "g55_deadline_availability",
+      "interval": [
+        -0.47748976807639837,
+        0.5169726485242875
+      ],
+      "league": "nfl",
+      "notes": "G55-X2 declared look family (all primary, quiet, moved, unknown-deadline = 4 looks); declaration in docs/lanes/g55-x2-usage-v3-2026-12-04.md section G55-X2 grade declaration; recorded deviation: unknown-row redistributed input is the v1 value (zero), not the declared baseline fill; serving candidate failed",
+      "plain_summary": "Gives the model the gameday inactive list, a pregame forecast of each player's playing time in close games that also reads the depth chart, an estimate of who plays in Sunday-night and Monday games whose inactive lists come after picks lock, and whether the expected quarterback is inactive, using only what is posted before picks lock.",
+      "probability_positive": 0.55825,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 1503,
+      "seasons": [
+        2020,
+        2025
+      ],
+      "source": "artifacts/g55_x2/grade/results.json",
+      "standard_error": null
+    },
+    "g55_x2_s_all_v3_moved_accuracy_points": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Root 2026-12-04: reclassified from refuted_mechanism. The interval v base is wholly negative (-2.14 [-3.56, -0.93]) but the matched null on the same games puts the arm at the 26th percentile: 50 within-season shuffles of the same three terms average 352 wins v arm 349 v base 363, so the shortfall is the cost of adding terms on moved games, not a sign the mechanism carries. Same reading as the MKT-23 null-18 cell (2026-11-21). No closing ground.",
+      "closing_ground": null,
+      "description": "Servable deadline availability arm S_ALL_v3 (U1 gameday actives O1, X2 v3 pregame one-score snap-share forecast with depth-chart rank O2, projected QB inactive O3; Sunday-night and Monday team-games priced by the designation habit) minus served base, moved games, model alone at the Tuesday opener, season-block bootstrap; record 349-304 v base 363-290 v S_ALL_v2 357-296 (v S_ALL_v2 -1.23 pts, P+ 0.000); matched null wins percentile 26.0 over 50 within-season shuffles",
+      "effect": -2.1439509954058193,
+      "effect_units": "accuracy_points",
+      "family": "g55_deadline_availability",
+      "interval": [
+        -3.5608308605341246,
+        -0.9259259259259258
+      ],
+      "league": "nfl",
+      "notes": "G55-X2 declared look family (all primary, quiet, moved, unknown-deadline = 4 looks); declaration in docs/lanes/g55-x2-usage-v3-2026-12-04.md section G55-X2 grade declaration; recorded deviation: unknown-row redistributed input is the v1 value (zero), not the declared baseline fill; serving candidate failed",
+      "plain_summary": "Gives the model the gameday inactive list, a pregame forecast of each player's playing time in close games that also reads the depth chart, an estimate of who plays in Sunday-night and Monday games whose inactive lists come after picks lock, and whether the expected quarterback is inactive, using only what is posted before picks lock.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 653,
+      "seasons": [
+        2020,
+        2025
+      ],
+      "source": "artifacts/g55_x2/grade/results.json",
+      "standard_error": null
+    },
+    "g55_x2_s_all_v3_quiet_accuracy_points": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Declared grade; no refuted mechanism and no positive-control bound, so the result is recorded below power with probability_positive and the matched-null percentile.",
+      "closing_ground": null,
+      "description": "Servable deadline availability arm S_ALL_v3 (U1 gameday actives O1, X2 v3 pregame one-score snap-share forecast with depth-chart rank O2, projected QB inactive O3; Sunday-night and Monday team-games priced by the designation habit) minus served base, quiet games, model alone at the Tuesday opener, season-block bootstrap; record 450-387 v base 435-402 v S_ALL_v2 451-386 (v S_ALL_v2 -0.12 pts, P+ 0.444); matched null wins percentile 92.0 over 50 within-season shuffles",
+      "effect": 1.7921146953405016,
+      "effect_units": "accuracy_points",
+      "family": "g55_deadline_availability",
+      "interval": [
+        0.3468208092485549,
+        3.125
+      ],
+      "league": "nfl",
+      "notes": "G55-X2 declared look family (all primary, quiet, moved, unknown-deadline = 4 looks); declaration in docs/lanes/g55-x2-usage-v3-2026-12-04.md section G55-X2 grade declaration; recorded deviation: unknown-row redistributed input is the v1 value (zero), not the declared baseline fill; serving candidate failed",
+      "plain_summary": "Gives the model the gameday inactive list, a pregame forecast of each player's playing time in close games that also reads the depth chart, an estimate of who plays in Sunday-night and Monday games whose inactive lists come after picks lock, and whether the expected quarterback is inactive, using only what is posted before picks lock.",
+      "probability_positive": 0.99175,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 837,
+      "seasons": [
+        2020,
+        2025
+      ],
+      "source": "artifacts/g55_x2/grade/results.json",
+      "standard_error": null
+    },
+    "g55_x2_s_all_v3_unknown_accuracy_points": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Declared grade; no refuted mechanism and no positive-control bound, so the result is recorded below power with probability_positive and the matched-null percentile.",
+      "closing_ground": null,
+      "description": "Servable deadline availability arm S_ALL_v3 (U1 gameday actives O1, X2 v3 pregame one-score snap-share forecast with depth-chart rank O2, projected QB inactive O3; Sunday-night and Monday team-games priced by the designation habit) minus served base, unknown games, model alone at the Tuesday opener, season-block bootstrap; record 117-96 v base 117-96 v S_ALL_v2 125-88 (v S_ALL_v2 -3.76 pts, P+ 0.003); matched null wins percentile 43.0 over 50 within-season shuffles",
+      "effect": 0.0,
+      "effect_units": "accuracy_points",
+      "family": "g55_deadline_availability",
+      "interval": [
+        -1.9230769230769231,
+        2.4390243902439024
+      ],
+      "league": "nfl",
+      "notes": "G55-X2 declared look family (all primary, quiet, moved, unknown-deadline = 4 looks); declaration in docs/lanes/g55-x2-usage-v3-2026-12-04.md section G55-X2 grade declaration; recorded deviation: unknown-row redistributed input is the v1 value (zero), not the declared baseline fill; serving candidate failed",
+      "plain_summary": "Gives the model the gameday inactive list, a pregame forecast of each player's playing time in close games that also reads the depth chart, an estimate of who plays in Sunday-night and Monday games whose inactive lists come after picks lock, and whether the expected quarterback is inactive, using only what is posted before picks lock.",
+      "probability_positive": 0.39125,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 213,
+      "seasons": [
+        2020,
+        2025
+      ],
+      "source": "artifacts/g55_x2/grade/results.json",
+      "standard_error": null
     }
   }
 }

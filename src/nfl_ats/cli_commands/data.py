@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
+from pathlib import Path
 
 from nfl_ats.cli_common import (
     _add_features_arg,
@@ -38,7 +40,9 @@ def _cmd_ingest_player_arrests(args: argparse.Namespace) -> None:
         raise ValueError("--max-pages must be >= 1")
     if delay < 0:
         raise ValueError("--delay-seconds must be >= 0")
-    snapshot_dir = new_snapshot_dir(_data_root() / "raw" / "player_arrests", args.snapshot)
+    snapshot_root = _data_root() / "raw" / "player_arrests"
+    existing = {path.name for path in snapshot_root.iterdir()} if snapshot_root.is_dir() else set()
+    snapshot_dir = new_snapshot_dir(snapshot_root, args.snapshot)
     try:
         manifest = ingest(
             snapshot_dir,
@@ -46,8 +50,41 @@ def _cmd_ingest_player_arrests(args: argparse.Namespace) -> None:
             delay_seconds=delay,
         )
     except PlayerArrestsIngestError as error:
-        raise ValueError(str(error)) from error
+        _reuse_fresh_arrest_snapshot(snapshot_dir, existing, error)
+        return
     _print_json(manifest)
+
+
+def _reuse_fresh_arrest_snapshot(snapshot_dir: Path, existing: set[str], error: Exception) -> None:
+    import pandas as pd
+
+    from nfl_ats.data import DataContractError
+    from nfl_ats.four_overlay_composition import arrest_member_held
+    from nfl_ats.player_arrests_back_side_overlay import (
+        MAX_SNAPSHOT_AGE,
+        load_latest_complete_arrest_snapshot,
+    )
+
+    own_empty_attempt = (
+        snapshot_dir.name not in existing
+        and not (snapshot_dir / "manifest.json").exists()
+        and not any((snapshot_dir / "pages").glob("page-*.json"))
+    )
+    if own_empty_attempt:
+        shutil.rmtree(snapshot_dir)
+    if arrest_member_held():
+        print("player-arrest member is owner-held; source refused; continuing")
+        return
+    try:
+        reused = load_latest_complete_arrest_snapshot(_data_root())
+    except (FileNotFoundError, DataContractError) as gate_error:
+        raise ValueError(f"{error}; no fallback: {gate_error}") from error
+    gate_hours = MAX_SNAPSHOT_AGE / pd.Timedelta(hours=1)
+    print(
+        f"Scripted arrests fetch failed ({error}); reusing complete snapshot "
+        f"{reused.snapshot_id}, {reused.age_hours:.1f} h old, inside the {gate_hours:g} h "
+        "overlay gate"
+    )
 
 
 def _cmd_ingest(args: argparse.Namespace) -> None:

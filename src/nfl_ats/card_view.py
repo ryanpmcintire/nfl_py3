@@ -27,8 +27,10 @@ from nfl_ats.data import DataContractError
 from nfl_ats.displayed_confidence import StrengthBands, attach_displayed_confidence
 from nfl_ats.four_overlay_composition import (
     FAIL_CLOSED_MEMBERS,
+    OWNER_HELD_MEMBERS,
     FourOverlayCompositionResult,
     apply_four_overlay_composition_for_publication,
+    arrest_member_held,
     forecasts_for_card,
     protection_flags_for_card,
 )
@@ -91,6 +93,8 @@ def resolve_player_arrests_overlay(
     require_fresh: bool = False,
 ) -> ArrestOverlayResult:
 
+    if arrest_member_held():
+        return _disabled_arrest_overlay(predictions)
     if data_root is None:
         if require_fresh:
             raise FileNotFoundError("Player-arrests production overlay requires a data root")
@@ -423,6 +427,8 @@ class CardView:
 
 def _arrest_incidents(data_root: Path, now: datetime | None) -> pd.DataFrame:
 
+    if arrest_member_held():
+        return pd.DataFrame(columns=["record_id", "incident_date", "team"])
     try:
         snapshot = load_latest_complete_arrest_snapshot(data_root, now=now)
         return pd.read_parquet(
@@ -501,6 +507,7 @@ def resolve_card_probabilities(
                 member.member_id
                 for member in production_overlay.members
                 if member.member_id in FAIL_CLOSED_MEMBERS
+                and member.member_id not in OWNER_HELD_MEMBERS
                 and (member.status != "applied" or not member.enabled)
             ]
             if disabled:

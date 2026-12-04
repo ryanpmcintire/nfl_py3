@@ -168,6 +168,174 @@
       ],
       "source": "docs/lanes/lead-103-read-block-ablation.md",
       "standard_error": null
+    },
+    "lead103_w13_drop_beat_posts_read_correlation": {
+      "category": "control",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "13 games, 6 block looks this week in one family (third weekly look after Weeks 9 and 11); a full-versus-ablated agreement has no wrong-sign direction to resolve and no positive control or split-half reliability is measured for the block effect, so nothing closes.",
+      "closing_ground": null,
+      "description": "Correlation across 13 Week 13 games not yet kicked off between the full LEAD-99 deadline read (mean of 4 reads) and the read with the beat_posts block removed (mean of 3 reads), logit scale, frozen prompt and model; bootstrap 95 percent interval over games. Lower means the block moves the read more.",
+      "effect": 0.993,
+      "effect_units": "correlation",
+      "family": "lead103_read_block_ablation",
+      "interval": [
+        0.981,
+        0.998
+      ],
+      "league": "nfl",
+      "notes": "Week 13 deadline packet, 13 games, KC_LA excluded. Noise: measured pooled within-read SD 0.038 logit. mean|d| 0.019 [0.012, 0.027]; ratio 0.83 [0.53, 1.16] at measured noise (0.60 at 0.052), matched-null percentile 0.211; signed -0.004 [-0.017, +0.008] probability positive 0.241 (Week 11 was +0.030, probability positive 0.999); 0 side changes.",
+      "plain_summary": "Reruns the written game read with one kind of information left out, to see which kind actually moves the read and could become a cheaper measured input.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 13,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "docs/lanes/w2-llm-read-week13-2026-12-04.md",
+      "standard_error": null
+    },
+    "lead103_w13_drop_injuries_read_correlation": {
+      "category": "control",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "13 games, 6 block looks this week in one family (third weekly look after Weeks 9 and 11); a full-versus-ablated agreement has no wrong-sign direction to resolve and no positive control or split-half reliability is measured for the block effect, so nothing closes.",
+      "closing_ground": null,
+      "description": "Correlation across 13 Week 13 games not yet kicked off between the full LEAD-99 deadline read (mean of 4 reads) and the read with the injuries block removed (mean of 3 reads), logit scale, frozen prompt and model; bootstrap 95 percent interval over games. Lower means the block moves the read more.",
+      "effect": 0.962,
+      "effect_units": "correlation",
+      "family": "lead103_read_block_ablation",
+      "interval": [
+        0.862,
+        0.996
+      ],
+      "league": "nfl",
+      "notes": "Week 13 deadline packet, 13 games, KC_LA excluded. Noise: measured pooled within-read SD 0.053 logit. mean|d| 0.031 [0.015, 0.053]; ratio 0.95 [0.48, 1.66] at measured noise (0.97 at 0.052), matched-null percentile 0.430; signed +0.017 [-0.003, +0.044] probability positive 0.939; largest JAX_CHI +0.137; one near-zero sign change (HOU_PIT +0.030 to -0.000).",
+      "plain_summary": "Reruns the written game read with one kind of information left out, to see which kind actually moves the read and could become a cheaper measured input.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 13,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "docs/lanes/w2-llm-read-week13-2026-12-04.md",
+      "standard_error": null
+    },
+    "lead103_w13_drop_injury_headlines_read_correlation": {
+      "category": "control",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "13 games, 6 block looks this week in one family (third weekly look after Weeks 9 and 11); a full-versus-ablated agreement has no wrong-sign direction to resolve and no positive control or split-half reliability is measured for the block effect, so nothing closes.",
+      "closing_ground": null,
+      "description": "Correlation across 13 Week 13 games not yet kicked off between the full LEAD-99 deadline read (mean of 4 reads) and the read with the injury_headlines block removed (mean of 3 reads), logit scale, frozen prompt and model; bootstrap 95 percent interval over games. Lower means the block moves the read more.",
+      "effect": 0.983,
+      "effect_units": "correlation",
+      "family": "lead103_read_block_ablation",
+      "interval": [
+        0.968,
+        0.995
+      ],
+      "league": "nfl",
+      "notes": "Week 13 deadline packet, 13 games, KC_LA excluded. Noise: measured pooled within-read SD 0.041 logit. mean|d| 0.023 [0.013, 0.035]; ratio 0.92 [0.52, 1.39] at measured noise (0.73 at 0.052), matched-null percentile 0.365; signed +0.005 [-0.011, +0.023] probability positive 0.723; largest WAS_TEN +0.083; one near-zero sign change (HOU_PIT).",
+      "plain_summary": "Reruns the written game read with one kind of information left out, to see which kind actually moves the read and could become a cheaper measured input.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 13,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "docs/lanes/w2-llm-read-week13-2026-12-04.md",
+      "standard_error": null
+    },
+    "lead103_w13_drop_market_read_correlation": {
+      "category": "control",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "13 games, 6 block looks this week in one family (third weekly look after Weeks 9 and 11); a full-versus-ablated agreement has no wrong-sign direction to resolve and no positive control or split-half reliability is measured for the block effect, so nothing closes.",
+      "closing_ground": null,
+      "description": "Correlation across 13 Week 13 games not yet kicked off between the full LEAD-99 deadline read (mean of 4 reads) and the read with the market block removed (mean of 3 reads), logit scale, frozen prompt and model; bootstrap 95 percent interval over games. Lower means the block moves the read more.",
+      "effect": 0.262,
+      "effect_units": "correlation",
+      "family": "lead103_read_block_ablation",
+      "interval": [
+        -0.386,
+        0.764
+      ],
+      "league": "nfl",
+      "notes": "Week 13 deadline packet 2026-week-13-deadline-20261203T230159Z, reads 2026-12-04 17:02-17:21Z, KC_LA excluded. Noise: measured pooled within-read SD 0.053 logit (full 4 reads 0.039); 0.052 constant shown for comparison. mean|d| 0.131 [0.075, 0.190]; ratio to null 4.03 [2.31, 5.86] at measured noise (4.12 at 0.052), matched-null percentile 1.000; signed -0.026 [-0.117, +0.065] probability positive 0.283; 4 side flips (GB_NO, HOU_PIT, JAX_CHI, MIA_DEN); largest MIA_DEN -0.318, JAX_CHI +0.298, GB_NO -0.234.",
+      "plain_summary": "Reruns the written game read with one kind of information left out, to see which kind actually moves the read and could become a cheaper measured input.",
+      "probability_positive": 0.82,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 13,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "docs/lanes/w2-llm-read-week13-2026-12-04.md",
+      "standard_error": null
+    },
+    "lead103_w13_drop_rest_read_correlation": {
+      "category": "control",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "13 games, 6 block looks this week in one family (third weekly look after Weeks 9 and 11); a full-versus-ablated agreement has no wrong-sign direction to resolve and no positive control or split-half reliability is measured for the block effect, so nothing closes.",
+      "closing_ground": null,
+      "description": "Correlation across 13 Week 13 games not yet kicked off between the full LEAD-99 deadline read (mean of 4 reads) and the read with the rest block removed (mean of 3 reads), logit scale, frozen prompt and model; bootstrap 95 percent interval over games. Lower means the block moves the read more.",
+      "effect": 0.995,
+      "effect_units": "correlation",
+      "family": "lead103_read_block_ablation",
+      "interval": [
+        0.981,
+        0.999
+      ],
+      "league": "nfl",
+      "notes": "Week 13 deadline packet, 13 games, KC_LA excluded. Noise: measured pooled within-read SD 0.036 logit. mean|d| 0.017 [0.011, 0.025]; ratio 0.80 [0.52, 1.13] at measured noise (0.55 at 0.052), matched-null percentile 0.174; signed +0.014 [+0.006, +0.023] probability positive 1.000 (dropping rest moves reads slightly toward home); one near-zero sign change (PHI_ARI).",
+      "plain_summary": "Reruns the written game read with one kind of information left out, to see which kind actually moves the read and could become a cheaper measured input.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 13,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "docs/lanes/w2-llm-read-week13-2026-12-04.md",
+      "standard_error": null
+    },
+    "lead103_w13_drop_weather_read_correlation": {
+      "category": "control",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "13 games, 6 block looks this week in one family (third weekly look after Weeks 9 and 11); a full-versus-ablated agreement has no wrong-sign direction to resolve and no positive control or split-half reliability is measured for the block effect, so nothing closes.",
+      "closing_ground": null,
+      "description": "Correlation across 13 Week 13 games not yet kicked off between the full LEAD-99 deadline read (mean of 4 reads) and the read with the weather block removed (mean of 3 reads), logit scale, frozen prompt and model; bootstrap 95 percent interval over games. Lower means the block moves the read more.",
+      "effect": 0.798,
+      "effect_units": "correlation",
+      "family": "lead103_read_block_ablation",
+      "interval": [
+        0.147,
+        0.999
+      ],
+      "league": "nfl",
+      "notes": "Week 13 deadline packet, 13 games, KC_LA excluded. Noise: measured pooled within-read SD 0.033 logit. mean|d| 0.041 [0.011, 0.097]; ratio 2.03 [0.53, 4.80] at measured noise (1.29 at 0.052), matched-null percentile 1.000 (0.911 at 0.052); signed +0.032 [-0.003, +0.091] probability positive 0.930; one game carries it: JAX_CHI +0.364 (-0.191 to +0.174, the only material side change).",
+      "plain_summary": "Reruns the written game read with one kind of information left out, to see which kind actually moves the read and could become a cheaper measured input.",
+      "probability_positive": 0.987,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": 13,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "docs/lanes/w2-llm-read-week13-2026-12-04.md",
+      "standard_error": null
     }
   }
 }

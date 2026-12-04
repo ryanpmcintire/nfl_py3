@@ -504,6 +504,34 @@
       ],
       "source": "artifacts/mkt26/unit3_result.json",
       "standard_error": 0.0031111093768155366
+    },
+    "mkt26u4_L2_2026_wk11_12_reserve_pool_line_graded": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "2026 Weeks 11-12 rows of the Weeks 1-12 live run (2026 move classes of earlier weeks in the pool, as unit 3), re-served lattice at deadline line, same move-class pool vs full pool, graded at the pool line; 2 looks family mkt26_move_dispersion unit 4; no positive control",
+      "closing_ground": null,
+      "description": "Unit 4: 2026 Weeks 11-12 increment of the unit 3 live re-served deadline lattice at the pool line",
+      "effect": 0.0005509159791445705,
+      "effect_units": "log_loss_improvement",
+      "family": "mkt26_move_dispersion",
+      "interval": [
+        -0.012045889492095164,
+        0.012689268955609595
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": "Whether reading the margin distribution from past games whose spread moved the same way (moved or unmoved) improves the cover probability re-served at the deadline line, checked on the live 2026 season at the pool line.",
+      "probability_positive": 0.536,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": null,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/mkt26/unit4/unit4_result.json",
+      "standard_error": 0.0064541838150763515
     }
   }
 }

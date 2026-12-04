@@ -435,6 +435,7 @@ def test_report_for_publication_uses_the_verified_arrest_instant(tmp_path: Path)
     assert unverified.state != BLOCKED
 
 
+@pytest.mark.usefixtures("arrests_member_serving")
 def test_published_card_metadata_and_markdown_carry_the_source_policy(tmp_path: Path) -> None:
     _, readme = _write_active_publication_fixture(tmp_path)
     destination = tmp_path / "CURRENT_PREDICTIONS.md"

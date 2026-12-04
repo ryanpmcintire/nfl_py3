@@ -29,6 +29,7 @@ from nfl_ats.displayed_confidence import (
 )
 from nfl_ats.four_overlay_composition import (
     COACH_FADE,
+    OWNER_HOLD_STATUS,
     PLAYER_ARRESTS_BACK_SIDE_POLICY,
     SPREAD_GAP_ZONE_FADE,
 )
@@ -43,6 +44,7 @@ from nfl_ats.pick_probability import (
     MARKET_LINE_PROBABILITY_COLUMN,
     MOVE_AVAILABLE_COLUMN,
     MOVE_COLUMN,
+    PickProbabilityModel,
     calibrated_discrete_sweep,
     landing_rate_sentence,
     rule_gate_sentence,
@@ -3624,15 +3626,26 @@ def _build_policy_note(view: Any, strong_count: int, n_games: int) -> tuple[Poli
         composition.append(
             f"{flip_count} pick{'s' if flip_count != 1 else ''} flipped by the fix-up rules"
         )
-        members_text = ", ".join(
-            MEMBER_LABELS.get(member, member.replace("_", " "))
-            for member in production_overlay.composition_order
+        held = {
+            member.member_id
+            for member in production_overlay.members
+            if member.status == OWNER_HOLD_STATUS
+        }
+        serving = [m for m in production_overlay.composition_order if m not in held]
+        paused = [m for m in production_overlay.composition_order if m in held]
+        members_text = ", ".join(MEMBER_LABELS.get(m, m.replace("_", " ")) for m in serving)
+        member_count = len(serving)
+        paused_text = (
+            " Paused for now: "
+            + ", ".join(MEMBER_LABELS.get(m, m.replace("_", " ")) for m in paused)
+            + "."
+            if paused
+            else ""
         )
-        member_count = len(production_overlay.composition_order)
         rich_narrative = (
             f"{member_count} situational adjustment{'s' if member_count != 1 else ''} "
             f"switched on: {members_text}. They changed {flip_count} of this week's "
-            f"{n_games} pick{'s' if n_games != 1 else ''}."
+            f"{n_games} pick{'s' if n_games != 1 else ''}.{paused_text}"
         )
         return (
             PolicyNote(
@@ -4024,6 +4037,81 @@ def _shown_status(
         and card.strength_word == word
     )
     return scenario if same_card else None
+
+
+def week_status_scenarios(
+    artifacts_root: Path,
+    *,
+    active: Mapping[str, Any],
+    forecast_artifact: str,
+    season: float | None,
+    week: float | None,
+    now: datetime,
+) -> tuple[dict[str, StatusScenario], dict[str, FrozenPick]]:
+    scenarios = _status_scenarios(
+        artifacts_root / STATUS_SCENARIO_DIRECTORY,
+        artifacts_root,
+        active=active,
+        forecast_artifact=forecast_artifact,
+        season=season,
+        week=week,
+    )
+    if not scenarios or season is None or week is None:
+        return {}, {}
+    open_cards = frozen_picks(
+        artifacts_root, now=now, season=int(season), week=int(week), include_open=True
+    )
+    return scenarios, open_cards
+
+
+def card_status_lines(
+    artifacts_root: Path,
+    predictions: pd.DataFrame,
+    *,
+    active: dict[str, Any],
+    season: int,
+    week: int,
+    now: datetime,
+    pick_probability: PickProbabilityModel | None,
+) -> dict[str, str]:
+    forecast_dir = active_artifact_path(artifacts_root, active, "weekly_forecast")
+    if forecast_dir is None:
+        return {}
+    scenarios, open_cards = week_status_scenarios(
+        artifacts_root,
+        active=active,
+        forecast_artifact=forecast_dir.relative_to(artifacts_root.resolve()).as_posix(),
+        season=season,
+        week=week,
+        now=now,
+    )
+    if not scenarios:
+        return {}
+    locked = frozen_picks(artifacts_root, now=now, season=season, week=week)
+    bands = (
+        StrengthBands(
+            lean_min=pick_probability.lean_minimum, strong_min=pick_probability.strong_minimum
+        )
+        if pick_probability is not None
+        else None
+    )
+    lines: dict[str, str] = {}
+    for _, row in predictions.iterrows():
+        game_id = str(row["game_id"])
+        if game_id in locked:
+            continue
+        team, probability = pick_side(row)
+        shown = _shown_status(
+            scenarios.get(game_id),
+            open_cards.get(game_id),
+            pick_team=team,
+            market_spread=float(row["spread_line"]),
+            probability=probability,
+            word=row_confidence_word(row, bands),
+        )
+        if shown is not None:
+            lines[game_id] = shown.line
+    return lines
 
 
 def _played_side_explanation(explanation: str, *, pick_team: str, model_team: str) -> str:
@@ -4587,24 +4675,13 @@ def load_board_content(
     )
     qb_notes = _quarterback_notes(artifacts_root, ordered)
     qb_practice_flags = _quarterback_practice_flags(artifacts_root, ordered)
-    status_scenarios = _status_scenarios(
-        artifacts_root / STATUS_SCENARIO_DIRECTORY,
+    status_scenarios, open_cards = week_status_scenarios(
         artifacts_root,
         active=artifacts.active,
         forecast_artifact=baseline_forecast_artifact,
         season=season_number,
         week=week_number,
-    )
-    open_cards = (
-        frozen_picks(
-            artifacts_root,
-            now=generated,
-            season=int(season_number) if season_number is not None else None,
-            week=int(week_number) if week_number is not None else None,
-            include_open=True,
-        )
-        if status_scenarios
-        else {}
+        now=generated,
     )
     best_pick_ranking, best_pick_ranking_as_of = load_best_pick_ranking(
         artifacts_root, season=season_number, week=week_number, now=generated

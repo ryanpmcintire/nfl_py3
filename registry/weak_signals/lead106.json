@@ -449,6 +449,902 @@
       "source": "artifacts/lead106_injury_language/forward_score/2026_week10.json",
       "standard_error": null
     },
+    "lead106_forward_wk11_brier_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation ladder fit on prior weeks, Brier score on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0028,
+      "effect_units": "brier_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0089,
+        0.0151
+      ],
+      "league": "nfl",
+      "notes": "273 rows in 26 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.673,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 26,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_brier_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation x practice ladder fit on prior weeks, Brier score on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0004,
+      "effect_units": "brier_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0086,
+        0.0098
+      ],
+      "league": "nfl",
+      "notes": "273 rows in 26 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.5345,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 26,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0052,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.028,
+        0.041
+      ],
+      "league": "nfl",
+      "notes": "273 rows in 26 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.602,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 26,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_des_doubtful": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Doubtful, id-joined verified outcomes",
+      "effect": -0.0772,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0947,
+        -0.0655
+      ],
+      "league": "nfl",
+      "notes": "5 rows in 4 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 4,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_des_none": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset none, id-joined verified outcomes",
+      "effect": 0.0219,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0054,
+        0.0553
+      ],
+      "league": "nfl",
+      "notes": "149 rows in 26 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9445,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 26,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_des_out": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Out, id-joined verified outcomes",
+      "effect": -0.0117,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0149,
+        -0.0093
+      ],
+      "league": "nfl",
+      "notes": "52 rows in 21 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 21,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_des_questionable": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Questionable, id-joined verified outcomes",
+      "effect": -0.0128,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.1297,
+        0.1142
+      ],
+      "league": "nfl",
+      "notes": "67 rows in 22 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.4365,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 22,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_des_status_filed_games": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset status_filed_games, id-joined verified outcomes",
+      "effect": 0.0111,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0244,
+        0.0483
+      ],
+      "league": "nfl",
+      "notes": "252 rows in 24 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.722,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 24,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": -0.0023,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0282,
+        0.0244
+      ],
+      "league": "nfl",
+      "notes": "273 rows in 26 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.417,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 26,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_desprac_doubtful": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Doubtful, id-joined verified outcomes",
+      "effect": -0.0558,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0742,
+        -0.0436
+      ],
+      "league": "nfl",
+      "notes": "5 rows in 4 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 4,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_desprac_none": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset none, id-joined verified outcomes",
+      "effect": 0.0083,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0142,
+        0.0277
+      ],
+      "league": "nfl",
+      "notes": "149 rows in 26 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.7835,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 26,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_desprac_out": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Out, id-joined verified outcomes",
+      "effect": -0.0073,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0099,
+        -0.0041
+      ],
+      "league": "nfl",
+      "notes": "52 rows in 21 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 21,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_desprac_questionable": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Questionable, id-joined verified outcomes",
+      "effect": -0.0178,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.1147,
+        0.0859
+      ],
+      "league": "nfl",
+      "notes": "67 rows in 22 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.378,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 22,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_ll_desprac_status_filed_games": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset status_filed_games, id-joined verified outcomes",
+      "effect": 0.0013,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0264,
+        0.0291
+      ],
+      "league": "nfl",
+      "notes": "252 rows in 24 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.555,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 24,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_mae_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation ladder fit on prior weeks, mean absolute error of snap share, subset all, id-joined verified outcomes",
+      "effect": 0.0089,
+      "effect_units": "mae_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0108,
+        0.031
+      ],
+      "league": "nfl",
+      "notes": "273 rows in 26 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted how much each player would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.81,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 26,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk11_mae_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 11 census: LLM wording read vs designation x practice ladder fit on prior weeks, mean absolute error of snap share, subset all, id-joined verified outcomes",
+      "effect": 0.0086,
+      "effect_units": "mae_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0092,
+        0.0288
+      ],
+      "league": "nfl",
+      "notes": "273 rows in 26 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted how much each player would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.8275,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 26,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_brier_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation ladder fit on prior weeks, Brier score on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0073,
+      "effect_units": "brier_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0099,
+        0.0246
+      ],
+      "league": "nfl",
+      "notes": "230 rows in 24 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.8,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 24,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_brier_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation x practice ladder fit on prior weeks, Brier score on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0013,
+      "effect_units": "brier_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0129,
+        0.0151
+      ],
+      "league": "nfl",
+      "notes": "230 rows in 24 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.5655,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 24,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0295,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0257,
+        0.0934
+      ],
+      "league": "nfl",
+      "notes": "230 rows in 24 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.8275,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 24,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_des_doubtful": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Doubtful, id-joined verified outcomes",
+      "effect": -0.1463,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.2679,
+        -0.0856
+      ],
+      "league": "nfl",
+      "notes": "3 rows in 2 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 2,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_des_none": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset none, id-joined verified outcomes",
+      "effect": 0.0856,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0143,
+        0.1646
+      ],
+      "league": "nfl",
+      "notes": "133 rows in 23 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.996,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 23,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_des_out": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Out, id-joined verified outcomes",
+      "effect": -0.0104,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0133,
+        -0.0075
+      ],
+      "league": "nfl",
+      "notes": "57 rows in 21 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 21,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_des_questionable": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Questionable, id-joined verified outcomes",
+      "effect": -0.0963,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.268,
+        0.0586
+      ],
+      "league": "nfl",
+      "notes": "37 rows in 15 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.137,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 15,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_des_status_filed_games": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset status_filed_games, id-joined verified outcomes",
+      "effect": 0.0046,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0456,
+        0.0509
+      ],
+      "league": "nfl",
+      "notes": "206 rows in 22 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.5735,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 22,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0084,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0407,
+        0.0609
+      ],
+      "league": "nfl",
+      "notes": "230 rows in 24 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.615,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 24,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_desprac_doubtful": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Doubtful, id-joined verified outcomes",
+      "effect": -0.046,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.069,
+        0.0
+      ],
+      "league": "nfl",
+      "notes": "3 rows in 2 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 2,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_desprac_none": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset none, id-joined verified outcomes",
+      "effect": 0.0471,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0136,
+        0.1165
+      ],
+      "league": "nfl",
+      "notes": "133 rows in 23 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.933,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 23,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_desprac_out": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Out, id-joined verified outcomes",
+      "effect": -0.0074,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0105,
+        -0.0045
+      ],
+      "league": "nfl",
+      "notes": "57 rows in 21 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 21,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_desprac_questionable": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Questionable, id-joined verified outcomes",
+      "effect": -0.1019,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.2505,
+        0.0059
+      ],
+      "league": "nfl",
+      "notes": "37 rows in 15 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0495,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 15,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_ll_desprac_status_filed_games": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset status_filed_games, id-joined verified outcomes",
+      "effect": 0.0015,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0442,
+        0.0471
+      ],
+      "league": "nfl",
+      "notes": "206 rows in 22 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.534,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 22,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_mae_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation ladder fit on prior weeks, mean absolute error of snap share, subset all, id-joined verified outcomes",
+      "effect": 0.0174,
+      "effect_units": "mae_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0035,
+        0.0313
+      ],
+      "league": "nfl",
+      "notes": "230 rows in 24 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted how much each player would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.993,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 24,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk12_mae_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Week 12 census: LLM wording read vs designation x practice ladder fit on prior weeks, mean absolute error of snap share, subset all, id-joined verified outcomes",
+      "effect": 0.0127,
+      "effect_units": "mae_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0007,
+        0.0247
+      ],
+      "league": "nfl",
+      "notes": "230 rows in 24 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted how much each player would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.983,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 24,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
     "lead106_forward_wk9_10_brier_des_all": {
       "category": "health",
       "classification": "unresolved_below_power",
@@ -895,6 +1791,902 @@
         2026
       ],
       "source": "artifacts/lead106_injury_language/forward_score/2026_week10.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_brier_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, Brier score on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0101,
+      "effect_units": "brier_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0016,
+        0.0193
+      ],
+      "league": "nfl",
+      "notes": "880 rows in 84 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9875,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 84,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_brier_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, Brier score on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0058,
+      "effect_units": "brier_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0005,
+        0.0126
+      ],
+      "league": "nfl",
+      "notes": "880 rows in 84 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9645,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 84,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0376,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0046,
+        0.0724
+      ],
+      "league": "nfl",
+      "notes": "880 rows in 84 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.992,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 84,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_des_doubtful": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Doubtful, id-joined verified outcomes",
+      "effect": -0.0935,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.123,
+        -0.0705
+      ],
+      "league": "nfl",
+      "notes": "17 rows in 12 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 12,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_des_none": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset none, id-joined verified outcomes",
+      "effect": 0.0849,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0378,
+        0.1416
+      ],
+      "league": "nfl",
+      "notes": "480 rows in 83 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 83,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_des_out": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Out, id-joined verified outcomes",
+      "effect": -0.0106,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0121,
+        -0.0092
+      ],
+      "league": "nfl",
+      "notes": "181 rows in 66 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 66,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_des_questionable": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Questionable, id-joined verified outcomes",
+      "effect": -0.0206,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0822,
+        0.0439
+      ],
+      "league": "nfl",
+      "notes": "202 rows in 69 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.27,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 69,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_des_status_filed_games": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset status_filed_games, id-joined verified outcomes",
+      "effect": 0.0204,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.004,
+        0.0469
+      ],
+      "league": "nfl",
+      "notes": "812 rows in 78 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9515,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 78,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0149,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0036,
+        0.0343
+      ],
+      "league": "nfl",
+      "notes": "880 rows in 84 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9465,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 84,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_desprac_doubtful": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Doubtful, id-joined verified outcomes",
+      "effect": -0.0716,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.1073,
+        -0.0453
+      ],
+      "league": "nfl",
+      "notes": "17 rows in 12 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 12,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_desprac_none": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset none, id-joined verified outcomes",
+      "effect": 0.0409,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0141,
+        0.0728
+      ],
+      "league": "nfl",
+      "notes": "480 rows in 83 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9985,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 83,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_desprac_out": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Out, id-joined verified outcomes",
+      "effect": -0.0073,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0091,
+        -0.0054
+      ],
+      "league": "nfl",
+      "notes": "181 rows in 66 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 66,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_desprac_questionable": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Questionable, id-joined verified outcomes",
+      "effect": -0.0199,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0613,
+        0.0223
+      ],
+      "league": "nfl",
+      "notes": "202 rows in 69 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.188,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 69,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_ll_desprac_status_filed_games": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset status_filed_games, id-joined verified outcomes",
+      "effect": 0.0099,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.006,
+        0.0267
+      ],
+      "league": "nfl",
+      "notes": "812 rows in 78 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.8945,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 78,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_mae_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, mean absolute error of snap share, subset all, id-joined verified outcomes",
+      "effect": 0.0137,
+      "effect_units": "mae_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0035,
+        0.0241
+      ],
+      "league": "nfl",
+      "notes": "880 rows in 84 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted how much each player would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9975,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 84,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_11_mae_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-11 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, mean absolute error of snap share, subset all, id-joined verified outcomes",
+      "effect": 0.014,
+      "effect_units": "mae_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0047,
+        0.0237
+      ],
+      "league": "nfl",
+      "notes": "880 rows in 84 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted how much each player would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.999,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 84,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_brier_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, Brier score on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0096,
+      "effect_units": "brier_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0018,
+        0.0178
+      ],
+      "league": "nfl",
+      "notes": "1110 rows in 108 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.994,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_brier_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, Brier score on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0049,
+      "effect_units": "brier_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0008,
+        0.0112
+      ],
+      "league": "nfl",
+      "notes": "1110 rows in 108 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9455,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0359,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0095,
+        0.0642
+      ],
+      "league": "nfl",
+      "notes": "1110 rows in 108 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9965,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_des_doubtful": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Doubtful, id-joined verified outcomes",
+      "effect": -0.1014,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.1333,
+        -0.0759
+      ],
+      "league": "nfl",
+      "notes": "20 rows in 14 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 14,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_des_none": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset none, id-joined verified outcomes",
+      "effect": 0.0851,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0442,
+        0.1292
+      ],
+      "league": "nfl",
+      "notes": "613 rows in 106 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 106,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_des_out": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Out, id-joined verified outcomes",
+      "effect": -0.0106,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0119,
+        -0.0092
+      ],
+      "league": "nfl",
+      "notes": "238 rows in 87 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 87,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_des_questionable": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset Questionable, id-joined verified outcomes",
+      "effect": -0.0323,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0945,
+        0.0302
+      ],
+      "league": "nfl",
+      "notes": "239 rows in 84 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.15,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 84,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_des_status_filed_games": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset status_filed_games, id-joined verified outcomes",
+      "effect": 0.0172,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0049,
+        0.0419
+      ],
+      "league": "nfl",
+      "notes": "1018 rows in 100 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9345,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 100,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0135,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0042,
+        0.0317
+      ],
+      "league": "nfl",
+      "notes": "1110 rows in 108 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9305,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_desprac_doubtful": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Doubtful, id-joined verified outcomes",
+      "effect": -0.0678,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0999,
+        -0.0441
+      ],
+      "league": "nfl",
+      "notes": "20 rows in 14 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 14,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_desprac_none": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset none, id-joined verified outcomes",
+      "effect": 0.0423,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0167,
+        0.0677
+      ],
+      "league": "nfl",
+      "notes": "613 rows in 106 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 106,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_desprac_out": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Out, id-joined verified outcomes",
+      "effect": -0.0073,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0088,
+        -0.0057
+      ],
+      "league": "nfl",
+      "notes": "238 rows in 87 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 87,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_desprac_questionable": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset Questionable, id-joined verified outcomes",
+      "effect": -0.0326,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0768,
+        0.0114
+      ],
+      "league": "nfl",
+      "notes": "239 rows in 84 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play worse than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.071,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 84,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_ll_desprac_status_filed_games": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset status_filed_games, id-joined verified outcomes",
+      "effect": 0.0082,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        -0.0078,
+        0.0253
+      ],
+      "league": "nfl",
+      "notes": "1018 rows in 100 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.86,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 100,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_mae_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation ladder fit on prior weeks, mean absolute error of snap share, subset all, id-joined verified outcomes",
+      "effect": 0.0145,
+      "effect_units": "mae_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0059,
+        0.0232
+      ],
+      "league": "nfl",
+      "notes": "1110 rows in 108 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted how much each player would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9995,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_forward_wk9_12_mae_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Forward 2026 Weeks 9-12 census, cumulative: LLM wording read vs designation x practice ladder fit on prior weeks, mean absolute error of snap share, subset all, id-joined verified outcomes",
+      "effect": 0.0138,
+      "effect_units": "mae_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0058,
+        0.022
+      ],
+      "league": "nfl",
+      "notes": "1110 rows in 108 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted how much each player would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9995,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 108,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
       "standard_error": null
     },
     "lead106_forward_wk9_brier_des_all": {
@@ -1455,6 +3247,118 @@
         2026
       ],
       "source": "artifacts/lead106_injury_language/forward_score/2026_week10.json",
+      "standard_error": null
+    },
+    "lead106_pooled_wk2_11_ll_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Pooled 2026 weeks 2-8 stratified sample (weighted to population) plus forward Weeks 9-11 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0565,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0198,
+        0.1033
+      ],
+      "league": "nfl",
+      "notes": "1174 rows in 227 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 1.0,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 227,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_pooled_wk2_11_ll_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "880 id-verified forward rows in 84 team-week clusters over 3 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Pooled 2026 weeks 2-8 stratified sample (weighted to population) plus forward Weeks 9-11 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0292,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0024,
+        0.0613
+      ],
+      "league": "nfl",
+      "notes": "1174 rows in 227 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 11; reads scored as frozen, no model calls; ladders expand over every prior week (2759 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.983,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 227,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week11.json",
+      "standard_error": null
+    },
+    "lead106_pooled_wk2_12_ll_des_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Pooled 2026 weeks 2-8 stratified sample (weighted to population) plus forward Weeks 9-12 census: LLM wording read vs designation ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0545,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0186,
+        0.0973
+      ],
+      "league": "nfl",
+      "notes": "1404 rows in 251 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official injury tag in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9995,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 251,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
+      "standard_error": null
+    },
+    "lead106_pooled_wk2_12_ll_desprac_all": {
+      "category": "health",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "1110 id-verified forward rows in 108 team-week clusters over 4 forward week(s); 102 looks this run in family lead106; no split-half reliability on forward weeks and no positive control; week, cumulative and pooled cells overlap and are not independent votes; sub-cells with the whole interval below zero are listed in the lane for adjudication, not closed here",
+      "closing_ground": null,
+      "description": "Pooled 2026 weeks 2-8 stratified sample (weighted to population) plus forward Weeks 9-12 census: LLM wording read vs designation x practice ladder fit on prior weeks, log loss on played or not, subset all, id-joined verified outcomes",
+      "effect": 0.0277,
+      "effect_units": "log_loss_improvement",
+      "family": "lead106",
+      "interval": [
+        0.0019,
+        0.0584
+      ],
+      "league": "nfl",
+      "notes": "1404 rows in 251 team-week clusters; scored 2026-12-04 by scripts/lead106_forward_score.py --week 12; reads scored as frozen, no model calls; ladders expand over every prior week (3032 rows); one of 102 looks this run, family lead106",
+      "plain_summary": "Reading the wording of injury reports predicted who would play better than the official tag plus practice participation in this sample. Too few weeks to settle it, so the question stays open.",
+      "probability_positive": 0.9845,
+      "recorded_at": "2026-12-04",
+      "reliability": null,
+      "sample_blocks": 251,
+      "sample_games": null,
+      "seasons": [
+        2026,
+        2026
+      ],
+      "source": "artifacts/lead106_injury_language/forward_score/2026_week12.json",
       "standard_error": null
     },
     "lead106_pooled_wk2_9_ll_des_all": {

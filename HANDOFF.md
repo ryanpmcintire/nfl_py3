@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-04T23:42:03.815129+00:00`
+Refreshed at: `2026-12-04T23:50:58.905234+00:00`
 
 ## Start here
 
@@ -21,29 +21,29 @@ Refreshed at: `2026-12-04T23:42:03.815129+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `161bc47db254` — Refresh handoff for the refit model with the player-arrest member held
-- Pending change set: 422 paths
-  - `M  CURRENT_PREDICTIONS.md`
+- Baseline commit: `f759855158b8` — Republish Week 13 under the refit model with the player-arrest member held
+- Pending change set: 423 paths
   - `M  HANDOFF.md`
-  - `M  README.md`
-  - ` M ROADMAP.md`
-  - ` M config/source_policies.json`
+  - ` M README.md`
+  - `M  ROADMAP.md`
+  - `M  config/source_policies.json`
   - `M  docs/findings.html`
-  - `M  docs/history.html`
-  - `M  docs/index.html`
-  - ` M docs/lanes/arrests-feed-401-2026-12-03.md`
-  - ` M docs/lanes/mkt-25-opener-revision-size.md`
-  - ` M docs/lanes/pool-02-pool02-entrant-skill.md`
-  - ` M docs/lanes/ui-33-pick-depends-on-status-2026-11-21.md`
-  - ` M docs/lead64_freshness_audit.md`
-  - `M  docs/model.html`
-  - `A  docs/move_reasons.json`
-  - ` M registry/weak_signals/g55_deadline_availability.json`
-  - ` M registry/weak_signals/lead102_name_blinded_control_read.json`
-  - ` M registry/weak_signals/lead103_read_block_ablation.json`
-  - ` M registry/weak_signals/lead104_revision_path.json`
-  - ` M registry/weak_signals/lead106.json`
-  - ...and 402 more
+  - `M  docs/lanes/arrests-feed-401-2026-12-03.md`
+  - `A  docs/lanes/backlog-all-2026-12-04.md`
+  - `A  docs/lanes/done/g55-x2-usage-v3-2026-12-04.md`
+  - `A  docs/lanes/done/g55-x3-weather-stripped-efficiency-2026-12-04.md`
+  - `A  docs/lanes/done/w1-roadmap-reconcile-2026-12-04.md`
+  - `A  docs/lanes/done/w12-leftovers-2026-12-04.md`
+  - `A  docs/lanes/done/w14-hold-arrests-member-2026-12-04.md`
+  - `A  docs/lanes/done/w17-splash-entrant-capture-2026-12-04.md`
+  - `A  docs/lanes/done/w19-roadmap-foldin-2026-12-04.md`
+  - `A  docs/lanes/done/w2-llm-read-week13-2026-12-04.md`
+  - `A  docs/lanes/done/w3-wording-read-week12-2026-12-04.md`
+  - `A  docs/lanes/done/w4-pool-field-week12-2026-12-04.md`
+  - `A  docs/lanes/done/w5-market-forward-week12-2026-12-04.md`
+  - `A  docs/lanes/done/w6-new-ideas-2026-12-04.md`
+  - `A  docs/lanes/done/w8-roadmap-foldin-2026-12-04.md`
+  - ...and 403 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
