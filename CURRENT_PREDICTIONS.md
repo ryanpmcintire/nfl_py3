@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 13
 
-Published from the synchronized weak stack model, 2026-12-03 18:59 UTC.
+Published from the synchronized weak stack model, 2026-12-04 23:38 UTC.
 
-<!-- publication: model_id=f7c4d31d4f3464a3 published_at_utc=2026-12-03T18:59:25.243522+00:00 -->
+<!-- publication: model_id=6e6534164112f7c9 published_at_utc=2026-12-04T23:38:03.574362+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -29,7 +29,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Sun, Dec 06 | WAS at TEN | TEN +5.5         | 53.1%          |
 | Mon, Dec 07 | DAL at SEA | DAL +6.5         | 52.8%          |
 
-**Tiebreaker (last game, DAL at SEA):** SEA 28 - DAL 24, total 52 (market total 52) -- consistent with the DAL +6.5 pick.
+**Tiebreaker (last game, DAL at SEA):** SEA 27 - DAL 23, total 50 (market total 51.5) -- consistent with the DAL +6.5 pick.
 
 **Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, inactives, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: none. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
 

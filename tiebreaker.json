@@ -6,7 +6,7 @@
   "current_median_total": 51.5,
   "forecast_artifact": "margin_predictions/2026-week-13-20261204T171504Z",
   "game_id": "2026_13_DAL_SEA",
-  "generated_at_utc": "2026-12-04T20:35:26.944260+00:00",
+  "generated_at_utc": "2026-12-04T23:38:03.574362+00:00",
   "guess_away": 23,
   "guess_home": 27,
   "home": "SEA",
@@ -31,7 +31,7 @@
   "total_move_baseline": {
     "blended_total": 50.46221353738773,
     "consistency_note": "consistent with the DAL +6.5 pick",
-    "generated_at_utc": "2026-12-04T20:35:26.944260+00:00",
+    "generated_at_utc": "2026-12-04T23:38:03.574362+00:00",
     "guess_away": 23,
     "guess_home": 27,
     "lattice_centre_margin": 4.561227219156195,
@@ -42,20 +42,9 @@
     "pick_spread_line": 6.5,
     "served_total": 50.46221353738773
   },
-  "total_move_deadline_utc": "2026-12-06T21:00:00+00:00",
-  "total_move_fit": {
-    "path": "artifacts\\tiebreaker_total_move\\fit.json",
-    "sha256": "05f969696ef8a6486c963f828bde358ed1513c639ca377d4c59d3098273f7ea4"
-  },
-  "total_move_quote": {
-    "books": 1,
-    "observed_at_utc": "2026-12-04T23:00:27.273757+00:00",
-    "path": "data\\market\\raw\\20261204T230027Z\\quotes.parquet",
-    "sha256": "45866f2d0dad6fd1203017f7f798c70f0b6ca2ebc4f2fbc4321cd6ea37d5ab99"
-  },
-  "total_move_refreshed_at_utc": "2026-12-04T23:29:16.677251+00:00",
-  "total_move_slope": 0.8,
-  "total_move_status": "zero_adjustment",
+  "total_move_fit": null,
+  "total_move_slope": null,
+  "total_move_status": "tuesday_baseline",
   "tuesday_total": 51.5,
   "week": 13
 }

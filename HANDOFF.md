@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-04T23:37:36.423372+00:00`
+Refreshed at: `2026-12-04T23:42:03.815129+00:00`
 
 ## Start here
 
@@ -21,29 +21,29 @@ Refreshed at: `2026-12-04T23:37:36.423372+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `3234f2749aaa` — Republish the site with the latest settled results
-- Pending change set: 415 paths
+- Baseline commit: `161bc47db254` — Refresh handoff for the refit model with the player-arrest member held
+- Pending change set: 422 paths
+  - `M  CURRENT_PREDICTIONS.md`
   - `M  HANDOFF.md`
+  - `M  README.md`
   - ` M ROADMAP.md`
   - ` M config/source_policies.json`
+  - `M  docs/findings.html`
+  - `M  docs/history.html`
+  - `M  docs/index.html`
   - ` M docs/lanes/arrests-feed-401-2026-12-03.md`
   - ` M docs/lanes/mkt-25-opener-revision-size.md`
   - ` M docs/lanes/pool-02-pool02-entrant-skill.md`
   - ` M docs/lanes/ui-33-pick-depends-on-status-2026-11-21.md`
   - ` M docs/lead64_freshness_audit.md`
+  - `M  docs/model.html`
+  - `A  docs/move_reasons.json`
   - ` M registry/weak_signals/g55_deadline_availability.json`
   - ` M registry/weak_signals/lead102_name_blinded_control_read.json`
   - ` M registry/weak_signals/lead103_read_block_ablation.json`
   - ` M registry/weak_signals/lead104_revision_path.json`
   - ` M registry/weak_signals/lead106.json`
-  - ` M registry/weak_signals/lead107_read_dispersion_weight.json`
-  - ` M registry/weak_signals/lead109_position_value_forward.json`
-  - ` M registry/weak_signals/lead110_market_absorption.json`
-  - ` M registry/weak_signals/mkt26_move_dispersion.json`
-  - ` M registry/weak_signals/pool02_entrant_skill.json`
-  - ` M registry/weak_signals/pool05_ownership_v2.json`
-  - ` M registry/weak_signals/pool08_hook_field_share.json`
-  - ...and 395 more
+  - ...and 402 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -63,7 +63,7 @@ The 52.09% figure is the distinct secondary close-grade historical classificatio
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 13** from model `f7c4d31d4f3464a3`, published `2026-12-03T18:59:25.243522+00:00`. It is an early, mutable research preview. **Warning:** the tracked publication does not match the local active model; run `nfl-ats publish-predictions` before publishing model claims.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 13** from model `6e6534164112f7c9`, published `2026-12-04T23:38:03.574362+00:00`. It is an early, mutable research preview.
 
 ## Local reproducibility inventory
 

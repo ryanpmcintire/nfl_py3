@@ -19,20 +19,20 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 03 | KC at LA   | LA +2.5          | 56.9%          |
-| Sun, Dec 06 | BUF at NE  | BUF -9.5         | 53.5%          |
+| Thu, Dec 03 | KC at LA   | LA +2.5          | 59.6%          |
+| Sun, Dec 06 | BUF at NE  | BUF -9.5         | 50.8%          |
 | Sun, Dec 06 | CAR at MIN | MIN -6.5         | 56.7%          |
-| Sun, Dec 06 | CIN at CLE | CLE +7.5         | 54.2%          |
-| Sun, Dec 06 | DET at ATL | ATL +4.5         | 55.6%          |
-| Sun, Dec 06 | GB at NO   | NO +6.5          | 55.7%          |
-| Sun, Dec 06 | HOU at PIT | HOU -2.5         | 51.1%          |
-| Sun, Dec 06 | JAX at CHI | JAX +3.5         | 50.4%          |
-| Sun, Dec 06 | LAC at TB  | LAC +6.5         | 50.2%          |
-| Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 71.7%          |
-| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 52.8%          |
-| Sun, Dec 06 | SF at NYG  | SF -5.5          | 57.2%          |
-| Sun, Dec 06 | WAS at TEN | TEN +5.5         | 52.6%          |
-| Mon, Dec 07 | DAL at SEA | DAL +6.5         | 53.0%          |
+| Sun, Dec 06 | CIN at CLE | CLE +7.5         | 54.5%          |
+| Sun, Dec 06 | DET at ATL | DET -4.5         | 52.6%          |
+| Sun, Dec 06 | GB at NO   | NO +6.5          | 55.6%          |
+| Sun, Dec 06 | HOU at PIT | PIT +2.5         | 50.0%          |
+| Sun, Dec 06 | JAX at CHI | JAX +3.5         | 50.0%          |
+| Sun, Dec 06 | LAC at TB  | LAC +6.5         | 52.8%          |
+| Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 74.1%          |
+| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 52.9%          |
+| Sun, Dec 06 | SF at NYG  | SF -5.5          | 59.3%          |
+| Sun, Dec 06 | WAS at TEN | TEN +5.5         | 53.1%          |
+| Mon, Dec 07 | DAL at SEA | DAL +6.5         | 52.8%          |
 
 [Open the standalone card](CURRENT_PREDICTIONS.md) for provenance and interpretation.
 <!-- CURRENT_PREDICTIONS:END -->
