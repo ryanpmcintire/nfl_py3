@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-03T20:04:40.593709+00:00`
+Refreshed at: `2026-12-04T23:37:12.626910+00:00`
 
 ## Start here
 
@@ -21,29 +21,29 @@ Refreshed at: `2026-12-03T20:04:40.593709+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `922b7fff10c0` — Refresh handoff
-- Pending change set: 364 paths
-  - `M  HANDOFF.md`
+- Baseline commit: `43766fc8bc41` — Give each game a readable team-records strip under its row
+- Pending change set: 420 paths
+  - `M  CURRENT_PREDICTIONS.md`
+  - ` M ROADMAP.md`
+  - ` M config/source_policies.json`
   - `M  docs/findings.html`
   - `M  docs/history.html`
   - `M  docs/index.html`
+  - ` M docs/lanes/arrests-feed-401-2026-12-03.md`
+  - ` M docs/lanes/mkt-25-opener-revision-size.md`
+  - ` M docs/lanes/pool-02-pool02-entrant-skill.md`
+  - ` M docs/lanes/ui-33-pick-depends-on-status-2026-11-21.md`
   - ` M docs/lead64_freshness_audit.md`
   - `M  docs/model.html`
-  - ` M scripts/armb_forward_log.py`
-  - ` M scripts/eng54_served_regrade.py`
-  - ` M scripts/futures_anchor.py`
-  - ` M scripts/lead102_blinded_read.py`
-  - ` M scripts/lead76_rule_prior.py`
-  - ` M scripts/lead89_stage_features.py`
-  - ` M scripts/mod23_unit10b.py`
-  - ` M scripts/mod23_unit10r_wide.py`
-  - ` M scripts/mod23_unit6b.py`
-  - ` M scripts/mod23_unit8.py`
-  - ` M scripts/mod23_unit8_span.py`
-  - ` M scripts/mod23_unit9b.py`
-  - ` M scripts/mod24_u1.py`
-  - ` M scripts/mod24_u2.py`
-  - ...and 344 more
+  - ` M registry/weak_signals/g55_deadline_availability.json`
+  - ` M registry/weak_signals/lead102_name_blinded_control_read.json`
+  - ` M registry/weak_signals/lead103_read_block_ablation.json`
+  - ` M registry/weak_signals/lead104_revision_path.json`
+  - ` M registry/weak_signals/lead106.json`
+  - ` M registry/weak_signals/lead107_read_dispersion_weight.json`
+  - ` M registry/weak_signals/lead109_position_value_forward.json`
+  - ` M registry/weak_signals/lead110_market_absorption.json`
+  - ...and 400 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -52,18 +52,18 @@ trust live Git output after checkout.
 ## Current model evidence
 
 - Status: **SYNCHRONIZED**; linked artifacts present: **true**
-- Model ID: `f7c4d31d4f3464a3`
+- Model ID: `6e6534164112f7c9`
 - Method/profile/regressor/alpha/calibration: `market_residual` / `weak_stack` / `ridge` / `10.0` / `none`
-- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.36%** on **1,537 games** (`opener_evaluation/20261203T185535Z`)
+- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.36%** on **1,537 games** (`opener_evaluation/20261204T203221Z`)
 - Promoted player-arrest policy component (opener-graded): **53.76%** versus **53.36%** on **1,503 games** (+0.399 accuracy points; `probability_positive=0.8562`); the live card combines this with the coach component in one fitted calibrated probability, while paired prospective tracking continues
 - Secondary close-grade historical classification: **1,174 / 2,254 (52.09%)**
-- Linked forecast: **2026 Week 13**, created `2026-12-03T17:17:07.438455+00:00`
+- Linked forecast: **2026 Week 13**, created `2026-12-04T17:15:04.293214+00:00`
 
 The 52.09% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 13** from model `f7c4d31d4f3464a3`, published `2026-12-03T18:59:25.243522+00:00`. It is an early, mutable research preview.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 13** from model `f7c4d31d4f3464a3`, published `2026-12-03T18:59:25.243522+00:00`. It is an early, mutable research preview. **Warning:** the tracked publication does not match the local active model; run `nfl-ats publish-predictions` before publishing model claims.
 
 ## Local reproducibility inventory
 

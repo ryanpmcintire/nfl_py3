@@ -14,36 +14,38 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 03 | KC at LA   | LA +2.5          | 56.9%          |
-| Sun, Dec 06 | BUF at NE  | BUF -9.5         | 53.5%          |
+| Thu, Dec 03 | KC at LA   | LA +2.5          | 59.6%          |
+| Sun, Dec 06 | BUF at NE  | BUF -9.5         | 50.8%          |
 | Sun, Dec 06 | CAR at MIN | MIN -6.5         | 56.7%          |
-| Sun, Dec 06 | CIN at CLE | CLE +7.5         | 54.2%          |
-| Sun, Dec 06 | DET at ATL | ATL +4.5         | 55.6%          |
-| Sun, Dec 06 | GB at NO   | NO +6.5          | 55.7%          |
-| Sun, Dec 06 | HOU at PIT | HOU -2.5         | 51.1%          |
-| Sun, Dec 06 | JAX at CHI | JAX +3.5         | 50.4%          |
-| Sun, Dec 06 | LAC at TB  | LAC +6.5         | 50.2%          |
-| Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 71.7%          |
-| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 52.8%          |
-| Sun, Dec 06 | SF at NYG  | SF -5.5          | 57.2%          |
-| Sun, Dec 06 | WAS at TEN | TEN +5.5         | 52.6%          |
-| Mon, Dec 07 | DAL at SEA | DAL +6.5         | 53.0%          |
+| Sun, Dec 06 | CIN at CLE | CLE +7.5         | 54.5%          |
+| Sun, Dec 06 | DET at ATL | DET -4.5         | 52.6%          |
+| Sun, Dec 06 | GB at NO   | NO +6.5          | 55.6%          |
+| Sun, Dec 06 | HOU at PIT | PIT +2.5         | 50.0%          |
+| Sun, Dec 06 | JAX at CHI | JAX +3.5         | 50.0%          |
+| Sun, Dec 06 | LAC at TB  | LAC +6.5         | 52.8%          |
+| Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 74.1%          |
+| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 52.9%          |
+| Sun, Dec 06 | SF at NYG  | SF -5.5          | 59.3%          |
+| Sun, Dec 06 | WAS at TEN | TEN +5.5         | 53.1%          |
+| Mon, Dec 07 | DAL at SEA | DAL +6.5         | 52.8%          |
 
 **Tiebreaker (last game, DAL at SEA):** SEA 28 - DAL 24, total 52 (market total 52) -- consistent with the DAL +6.5 pick.
 
-**Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, projected lineups, referee assignments, player arrests, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: inactives. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
+**Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, inactives, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: none. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
 
 `Cover chance` is the picked side's chance to cover. Cover chance is a fitted estimate, excluding ties. Across 1,503 past games with each season held out of fitting, strong estimates won 55% using only Tuesday's information and 59% once later line moves were known; slight estimates won 53% and 52%. These broad groups do not establish a large advantage for the single highest estimate.
 
 <!-- LATE_WEEK_REFRESH:START -->
 ## Late-week refresh
 
-4 picks changed since the Tuesday card. The new picks below replace the corresponding picks above; each keeps its original grading line. Cover chance uses the latest information available before the pick locked.
+6 picks changed since the Tuesday card. The new picks below replace the corresponding picks above; each keeps its original grading line. Cover chance uses the latest information available before the pick locked.
 
 | Matchup    | Previous pick   | New pick   | Cover chance   |
 |:-----------|:----------------|:-----------|:---------------|
-| GB at NO   | GB              | NO         | 56.6%          |
-| JAX at CHI | CHI             | JAX        | 50.6%          |
-| LAC at TB  | TB              | LAC        | 50.4%          |
-| WAS at TEN | WAS             | TEN        | 52.6%          |
+| DET at ATL | ATL             | DET        | 52.6%          |
+| GB at NO   | GB              | NO         | 55.6%          |
+| HOU at PIT | HOU             | PIT        | 50.0%          |
+| JAX at CHI | CHI             | JAX        | 50.0%          |
+| LAC at TB  | TB              | LAC        | 52.8%          |
+| WAS at TEN | WAS             | TEN        | 53.1%          |
 <!-- LATE_WEEK_REFRESH:END -->
