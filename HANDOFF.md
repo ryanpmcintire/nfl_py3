@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-04T23:37:12.626910+00:00`
+Refreshed at: `2026-12-04T23:37:36.423372+00:00`
 
 ## Start here
 
@@ -21,20 +21,16 @@ Refreshed at: `2026-12-04T23:37:12.626910+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `43766fc8bc41` — Give each game a readable team-records strip under its row
-- Pending change set: 420 paths
-  - `M  CURRENT_PREDICTIONS.md`
+- Baseline commit: `3234f2749aaa` — Republish the site with the latest settled results
+- Pending change set: 415 paths
+  - `M  HANDOFF.md`
   - ` M ROADMAP.md`
   - ` M config/source_policies.json`
-  - `M  docs/findings.html`
-  - `M  docs/history.html`
-  - `M  docs/index.html`
   - ` M docs/lanes/arrests-feed-401-2026-12-03.md`
   - ` M docs/lanes/mkt-25-opener-revision-size.md`
   - ` M docs/lanes/pool-02-pool02-entrant-skill.md`
   - ` M docs/lanes/ui-33-pick-depends-on-status-2026-11-21.md`
   - ` M docs/lead64_freshness_audit.md`
-  - `M  docs/model.html`
   - ` M registry/weak_signals/g55_deadline_availability.json`
   - ` M registry/weak_signals/lead102_name_blinded_control_read.json`
   - ` M registry/weak_signals/lead103_read_block_ablation.json`
@@ -43,7 +39,11 @@ Refreshed at: `2026-12-04T23:37:12.626910+00:00`
   - ` M registry/weak_signals/lead107_read_dispersion_weight.json`
   - ` M registry/weak_signals/lead109_position_value_forward.json`
   - ` M registry/weak_signals/lead110_market_absorption.json`
-  - ...and 400 more
+  - ` M registry/weak_signals/mkt26_move_dispersion.json`
+  - ` M registry/weak_signals/pool02_entrant_skill.json`
+  - ` M registry/weak_signals/pool05_ownership_v2.json`
+  - ` M registry/weak_signals/pool08_hook_field_share.json`
+  - ...and 395 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
