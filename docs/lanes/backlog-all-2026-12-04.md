@@ -49,8 +49,14 @@ Owner 2026-12-04: complete every backlog item that can move now, in parallel, an
 - W17: all 250 entries' picks and tiebreak guesses Weeks 1-12 captured (data/splash/field/2026_entrant_picks_w01-12.parquet, 44,750 rows; counts match the page every game; Weeks 8-11 not hash-checked); leader file w01-12. Open: weekly points do not equal correct picks + Best Pick on 86-157 entries a week (scoring rule unknown).
 - Code gates on touched files: ruff and mypy clean on src; scripts/pool_entrant_picks_parse.py lint being fixed by a sonnet unit; full pytest running.
 
-## Remaining root TODO
-1. Commit and push code + research after pytest. 2. Re-enroll independent validation (served composition changed; docs/lanes/independent-combination-validation.md). 3. MKT-25 Tuesday job + one daemon restart before Tue 12-08 18:30 ET. 4. Restore the arrests member when any source returns a fresh complete snapshot (owner chose hold until then). 5. Next units: POOL-02 line-following test and POOL-06 tiebreak field model from the new entrant parquet; MOD-61 needs historical inactives.
+## Closed out (19:00 ET)
+- Full pytest 1,645 passed after three publication tests were set to run with the arrests member serving (fixture arrests_member_serving in tests/conftest.py), so the stale-source fail-closed path stays covered. Validation v11 enrolled 23:49 UTC (Weeks 13-18, 92 games, registry/studies/combined_vs_raw_2026_v11.json); dry capture 13 games. Pushed f7598551 (card+site) and 4b15a479 (code, research, lanes, ROADMAP 146/237 done).
+- MKT-25 job mkt25_forward_tue (Tue 18:30, hourly retries) added to scripts/capture_scheduler.py; loads at the next daemon restart.
+
+## Next (fresh session)
+1. Before Tue 12-08 18:30 ET: restart the scheduler daemon once (check the process list first; scheduler-restart-race memory) so mkt25_forward_tue loads; commit capture_scheduler.py if not yet committed.
+2. Restore the player-arrest member (remove it from OWNER_HELD_MEMBERS in four_overlay_composition.py, refit pick probability, re-enroll validation) only when a source returns a fresh complete snapshot; lane arrests-feed-401-2026-12-03.md.
+3. Research next units: POOL-02 line-following and POOL-06 tiebreak field model from data/splash/field/2026_entrant_picks_w01-12.parquet; MOD-61 needs historical gameday inactives (2012-18); rerun the W2-W5 forward reads after Week 13 settles; MOD-64..69 unstarted.
 
 ## Tried
 - 2026-12-04 12:15 ET root Chrome read (view only): contests.app.splashsports.com/team-pickem/contests/contest_01KZKRMEGF4NNVRFG54TN5P5RH/standings > Picks by Week shows every entrant's side per game, Best Pick and a TIE DIFF (GUESS) column once games start (Week 13: only the played KC at LA game shown; field 112-124). So POOL-06's open question is answered (entrant tiebreak guesses are visible after the games) and POOL-02's per-entrant picks are readable. List is virtualised (about 25 rows rendered). Capture deferred to a wave-2 Chrome agent (root context too costly): all 250 entries Weeks 1-12, entrant handles never stored, rank index only.

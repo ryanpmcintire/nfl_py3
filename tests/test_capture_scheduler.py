@@ -780,6 +780,7 @@ def test_retry_is_opt_in_and_every_pre_existing_job_defaults_off() -> None:
         "publish_site_mon_0030",
         "publish_site_tue_0030",
         "publish_site_tue_1430",
+        "mkt25_forward_tue",
     }
     for job in capture_scheduler.SCHEDULE:
         if job.name in opted_in:

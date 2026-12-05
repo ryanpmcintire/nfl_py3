@@ -1085,6 +1085,28 @@ SCHEDULE: tuple[Job, ...] = (
         )
         for day, at, grace in (("tue", "14:00", 360), ("sun", "12:15", 30))
     ),
+    Job(
+        "mkt25_forward_tue",
+        "tue",
+        "18:30",
+        240,
+        [
+            str(UV),
+            "run",
+            "--no-sync",
+            "python",
+            str(REPO / "scripts" / "mkt25_forward_log.py"),
+            "--season",
+            "2026",
+        ],
+        True,
+        "MKT-25 forward log: opener-revision rows from the Tuesday Splash opener before "
+        "the week's first kickoff, declared for Weeks 14-18 on 2026-12-04; exits 2 until "
+        "the Tuesday board capture lands, so hourly retries carry it into Wednesday.",
+        added_on="2026-12-04",
+        retry_backoff_minutes=60,
+        max_retries=24,
+    ),
     *(
         Job(
             f"lead108_mixture_forward_{day}_{at.replace(':', '')}",
