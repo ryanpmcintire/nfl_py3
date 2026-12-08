@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 13
 
-Published from the synchronized weak stack model, 2026-12-04 23:38 UTC.
+Published from the synchronized weak stack model, 2026-12-08 19:51 UTC.
 
-<!-- publication: model_id=6e6534164112f7c9 published_at_utc=2026-12-04T23:38:03.574362+00:00 -->
+<!-- publication: model_id=ff565ae429e37f32 published_at_utc=2026-12-08T19:51:47.936546+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -10,7 +10,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** DEN -15.5 in MIA at DEN. The pool scores one Best Pick per regular-season week. This pick was the Tuesday star, held until the Sunday-morning re-nomination moves it.
+**Best Pick of the week (★):** DEN -15.5 in MIA at DEN. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
@@ -24,8 +24,8 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Sun, Dec 06 | JAX at CHI | JAX +3.5         | 50.0%          |
 | Sun, Dec 06 | LAC at TB  | LAC +6.5         | 52.8%          |
 | Sun, Dec 06 | MIA at DEN | ★ DEN -15.5      | 74.1%          |
-| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 52.9%          |
-| Sun, Dec 06 | SF at NYG  | SF -5.5          | 59.3%          |
+| Sun, Dec 06 | PHI at ARI | PHI -4.5         | 50.2%          |
+| Sun, Dec 06 | SF at NYG  | SF -5.5          | 56.6%          |
 | Sun, Dec 06 | WAS at TEN | TEN +5.5         | 53.1%          |
 | Mon, Dec 07 | DAL at SEA | DAL +6.5         | 52.8%          |
 
