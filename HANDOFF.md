@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-09T17:50:16.925428+00:00`
+Refreshed at: `2026-12-09T23:23:54.024663+00:00`
 
 ## Start here
 
@@ -21,15 +21,15 @@ Refreshed at: `2026-12-09T17:50:16.925428+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `2f18ccc9c003` — Clear stale restic locks before the off-site backup runs
+- Baseline commit: `cf86f7697908` — Close the backup item in the Week 14 lane
 - Pending change set: 407 paths
-  - ` M CURRENT_PREDICTIONS.md`
-  - ` M docs/findings.html`
-  - ` M docs/history.html`
-  - ` M docs/index.html`
-  - `M  docs/lanes/week14-wednesday-2026-12-09.md`
+  - `M  CURRENT_PREDICTIONS.md`
+  - `M  docs/findings.html`
+  - `M  docs/history.html`
+  - `M  docs/index.html`
   - ` M docs/lead64_freshness_audit.md`
-  - ` M docs/model.html`
+  - `M  docs/model.html`
+  - ` M docs/move_reasons.json`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
   - ` M scripts/lead102_blinded_read.py`

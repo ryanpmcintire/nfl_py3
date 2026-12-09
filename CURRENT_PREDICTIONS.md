@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 14
 
-Published from the synchronized weak stack model, 2026-12-09 14:28 UTC.
+Published from the synchronized weak stack model, 2026-12-09 17:20 UTC.
 
-<!-- publication: model_id=6dd005a2056fdc36 published_at_utc=2026-12-09T14:28:52.054283+00:00 -->
+<!-- publication: model_id=0235ca68f5d1b4b6 published_at_utc=2026-12-09T17:20:23.130779+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -14,21 +14,21 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 10 | MIN at NE  | MIN -5.5         | 52.1%          |
-| Sun, Dec 13 | ATL at CLE | ATL +4.5         | 52.2%          |
-| Sun, Dec 13 | BUF at GB  | BUF -2.5         | 56.1%          |
-| Sun, Dec 13 | CHI at MIA | CHI -17.5        | 57.2%          |
-| Sun, Dec 13 | DEN at NYJ | DEN -2.5         | 54.4%          |
-| Sun, Dec 13 | HOU at WAS | HOU -2.5         | 50.6%          |
-| Sun, Dec 13 | IND at PHI | IND +3.5         | 53.7%          |
-| Sun, Dec 13 | KC at CIN  | KC -2.5          | 54.1%          |
-| Sun, Dec 13 | LAC at LV  | LAC +3.5         | 57.8%          |
-| Sun, Dec 13 | LA at SF   | LA +6.5          | 51.6%          |
-| Sun, Dec 13 | NO at CAR  | ★ NO +5.5        | 61.3%          |
-| Sun, Dec 13 | NYG at SEA | SEA -7.5         | 55.1%          |
-| Sun, Dec 13 | TB at BAL  | TB +2.5          | 50.9%          |
-| Sun, Dec 13 | TEN at DET | TEN +8.5         | 50.6%          |
-| Mon, Dec 14 | PIT at JAX | JAX -6.5         | 51.0%          |
+| Thu, Dec 10 | MIN at NE  | NE +5.5          | 51.3%          |
+| Sun, Dec 13 | ATL at CLE | ATL +4.5         | 58.4%          |
+| Sun, Dec 13 | BUF at GB  | BUF -2.5         | 55.5%          |
+| Sun, Dec 13 | CHI at MIA | MIA +17.5        | 51.6%          |
+| Sun, Dec 13 | DEN at NYJ | DEN -2.5         | 53.8%          |
+| Sun, Dec 13 | HOU at WAS | HOU -2.5         | 52.7%          |
+| Sun, Dec 13 | IND at PHI | IND +3.5         | 55.8%          |
+| Sun, Dec 13 | KC at CIN  | KC -2.5          | 54.8%          |
+| Sun, Dec 13 | LAC at LV  | LAC +3.5         | 62.5%          |
+| Sun, Dec 13 | LA at SF   | LA +6.5          | 53.8%          |
+| Sun, Dec 13 | NO at CAR  | ★ NO +5.5        | 60.7%          |
+| Sun, Dec 13 | NYG at SEA | SEA -7.5         | 55.7%          |
+| Sun, Dec 13 | TB at BAL  | TB +2.5          | 50.3%          |
+| Sun, Dec 13 | TEN at DET | DET -8.5         | 54.1%          |
+| Mon, Dec 14 | PIT at JAX | JAX -6.5         | 51.6%          |
 
 **Tiebreaker (last game, PIT at JAX):** JAX 24 - PIT 15, total 39 (market total 39.5) -- consistent with the JAX -6.5 pick.
 
@@ -39,5 +39,11 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 <!-- LATE_WEEK_REFRESH:START -->
 ## Late-week refresh
 
-No pick changes since the Tuesday card.
+3 picks changed since the Tuesday card. The new picks below replace the corresponding picks above; each keeps its original grading line. Cover chance uses the latest information available before the pick locked.
+
+| Matchup    | Previous pick   | New pick   | Cover chance   |
+|:-----------|:----------------|:-----------|:---------------|
+| CHI at MIA | CHI             | MIA        | 51.6%          |
+| MIN at NE  | MIN             | NE         | 51.3%          |
+| TEN at DET | TEN             | DET        | 54.1%          |
 <!-- LATE_WEEK_REFRESH:END -->
