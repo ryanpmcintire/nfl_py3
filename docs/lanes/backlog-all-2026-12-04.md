@@ -53,6 +53,10 @@ Owner 2026-12-04: complete every backlog item that can move now, in parallel, an
 - Full pytest 1,645 passed after three publication tests were set to run with the arrests member serving (fixture arrests_member_serving in tests/conftest.py), so the stale-source fail-closed path stays covered. Validation v11 enrolled 23:49 UTC (Weeks 13-18, 92 games, registry/studies/combined_vs_raw_2026_v11.json); dry capture 13 games. Pushed f7598551 (card+site) and 4b15a479 (code, research, lanes, ROADMAP 146/237 done).
 - MKT-25 job mkt25_forward_tue (Tue 18:30, hourly retries) added to scripts/capture_scheduler.py; loads at the next daemon restart.
 
+## Owner-only blockers (checked 2026-12-04 against ROADMAP rows)
+- PER-03 needs a Sportradar API key or written NFL.com consent (credential/permission; ROADMAP.md:577, tracked RED source policy forbids NFL.com fetches without consent).
+- OPS-06 needs explicit external-deployment/live-sync approval and administrator-enabled lingering on the second host (permission and admin credential; ROADMAP.md:859). Everything else in OPS-06 is done.
+
 ## Next (fresh session)
 1. Before Tue 12-08 18:30 ET: restart the scheduler daemon once (check the process list first; scheduler-restart-race memory) so mkt25_forward_tue loads; commit capture_scheduler.py if not yet committed.
 2. Restore the player-arrest member (remove it from OWNER_HELD_MEMBERS in four_overlay_composition.py, refit pick probability, re-enroll validation) only when a source returns a fresh complete snapshot; lane arrests-feed-401-2026-12-03.md.

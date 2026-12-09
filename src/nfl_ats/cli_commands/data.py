@@ -73,17 +73,25 @@ def _reuse_fresh_arrest_snapshot(snapshot_dir: Path, existing: set[str], error: 
     if own_empty_attempt:
         shutil.rmtree(snapshot_dir)
     if arrest_member_held():
-        print("player-arrest member is owner-held; source refused; continuing")
+        _print_json(
+            {
+                "status": "source_refused_member_owner_held",
+                "source_error": str(error),
+            }
+        )
         return
     try:
         reused = load_latest_complete_arrest_snapshot(_data_root())
     except (FileNotFoundError, DataContractError) as gate_error:
         raise ValueError(f"{error}; no fallback: {gate_error}") from error
-    gate_hours = MAX_SNAPSHOT_AGE / pd.Timedelta(hours=1)
-    print(
-        f"Scripted arrests fetch failed ({error}); reusing complete snapshot "
-        f"{reused.snapshot_id}, {reused.age_hours:.1f} h old, inside the {gate_hours:g} h "
-        "overlay gate"
+    _print_json(
+        {
+            "status": "source_refused_reused_complete_snapshot",
+            "source_error": str(error),
+            "snapshot_id": reused.snapshot_id,
+            "age_hours": round(float(reused.age_hours), 1),
+            "gate_hours": float(MAX_SNAPSHOT_AGE / pd.Timedelta(hours=1)),
+        }
     )
 
 

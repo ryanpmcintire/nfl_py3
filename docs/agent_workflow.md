@@ -115,8 +115,12 @@ Run all four commands after code changes:
 .\.tools\uv.exe run --no-sync ruff format --check . 2>&1 | Select-Object -Last 5
 .\.tools\uv.exe run --no-sync ruff check . 2>&1 | Select-Object -Last 5
 .\.tools\uv.exe run --no-sync mypy src 2>&1 | Select-Object -Last 5
-.\.tools\uv.exe run --no-sync pytest -q 2>&1 | Select-Object -Last 15
+.\.tools\uv.exe run --no-sync pytest -q tests --ignore=tests/scratch 2>&1 | Select-Object -Last 15
 ```
+
+The pytest command names `tests` and ignores `tests/scratch`: scratch bundles
+hold copies of durable test modules, and collecting them fails the durable
+modules with an import file mismatch.
 
 The test moratorium in `AGENTS.md` still applies when a command exposes a
 failure: fix production code or adjust an existing test; add no test file or

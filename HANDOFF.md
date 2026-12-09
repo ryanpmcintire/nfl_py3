@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-08T20:02:14.082845+00:00`
+Refreshed at: `2026-12-09T13:46:58.482056+00:00`
 
 ## Start here
 
@@ -21,29 +21,29 @@ Refreshed at: `2026-12-08T20:02:14.082845+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `f30e6d9d7604` — Schedule the MKT-25 forward log for Tuesdays 18:30 ET with hourly retries
-- Pending change set: 395 paths
+- Baseline commit: `874588cb4116` — Republish the site with the latest settled results
+- Pending change set: 419 paths
   - `M  CURRENT_PREDICTIONS.md`
+  - `M  HANDOFF.md`
   - ` M README.md`
+  - `M  ROADMAP.md`
+  - `M  docs/agent_workflow.md`
   - `M  docs/findings.html`
   - `M  docs/history.html`
   - `M  docs/index.html`
-  - ` M docs/lanes/backlog-all-2026-12-04.md`
+  - `M  docs/lanes/README.md`
+  - `M  docs/lanes/armb-forward-log.md`
+  - `M  docs/lanes/backlog-all-2026-12-04.md`
+  - `R  docs/lanes/week13-tuesday-2026-12-01.md -> docs/lanes/done/week13-tuesday-2026-12-01.md`
+  - `A  docs/lanes/epa-rerelease-exposure-2026-12-09.md`
+  - `M  docs/lanes/mod23-unit10b-draft-capital-v2.md`
+  - `M  docs/lanes/pool-standing-refresh.md`
+  - `A  docs/lanes/week14-wednesday-2026-12-09.md`
   - ` M docs/lead64_freshness_audit.md`
   - `M  docs/model.html`
-  - ` M docs/move_reasons.json`
-  - ` M scripts/armb_forward_log.py`
-  - ` M scripts/eng54_served_regrade.py`
-  - ` M scripts/futures_anchor.py`
-  - ` M scripts/lead102_blinded_read.py`
-  - ` M scripts/lead76_rule_prior.py`
-  - ` M scripts/lead89_stage_features.py`
-  - ` M scripts/mod23_unit10b.py`
-  - ` M scripts/mod23_unit10r_wide.py`
-  - ` M scripts/mod23_unit6b.py`
-  - ` M scripts/mod23_unit8.py`
-  - ` M scripts/mod23_unit8_span.py`
-  - ...and 375 more
+  - `M  docs/move_reasons.json`
+  - `A  registry/studies/combined_vs_raw_2026_v12.json`
+  - ...and 399 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -52,18 +52,18 @@ trust live Git output after checkout.
 ## Current model evidence
 
 - Status: **SYNCHRONIZED**; linked artifacts present: **true**
-- Model ID: `ff565ae429e37f32`
+- Model ID: `383cbf21eceb876a`
 - Method/profile/regressor/alpha/calibration: `market_residual` / `weak_stack` / `ridge` / `10.0` / `none`
-- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.36%** on **1,537 games** (`opener_evaluation/20261208T194607Z`)
+- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.36%** on **1,537 games** (`opener_evaluation/20261209T125750Z`)
 - Promoted player-arrest policy component (opener-graded): **53.76%** versus **53.36%** on **1,503 games** (+0.399 accuracy points; `probability_positive=0.8562`); the live card combines this with the coach component in one fitted calibrated probability, while paired prospective tracking continues
-- Secondary close-grade historical classification: **1,174 / 2,254 (52.09%)**
-- Linked forecast: **2026 Week 13**, created `2026-12-08T19:42:38.957778+00:00`
+- Secondary close-grade historical classification: **1,181 / 2,268 (52.07%)**
+- Linked forecast: **2026 Week 14**, created `2026-12-09T12:54:29.714615+00:00`
 
-The 52.09% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
+The 52.07% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 13** from model `ff565ae429e37f32`, published `2026-12-08T19:51:47.936546+00:00`. It is an early, mutable research preview.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `383cbf21eceb876a`, published `2026-12-09T13:04:25.642963+00:00`. It is an early, mutable research preview.
 
 ## Local reproducibility inventory
 

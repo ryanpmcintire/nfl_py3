@@ -84,9 +84,7 @@ INPUT_UNAVAILABLE_STATUS = "disabled_input_unavailable"
 
 OWNER_HOLD_STATUS = "disabled_owner_hold"
 
-OWNER_HELD_MEMBERS: frozenset[str] = frozenset(
-    {INTERIM_HC_FIRST_GAME_TILT, PLAYER_ARRESTS_BACK_SIDE_POLICY, PRECIP_HIGH_TOTAL_TILT}
-)
+OWNER_HELD_MEMBERS: frozenset[str] = frozenset({INTERIM_HC_FIRST_GAME_TILT, PRECIP_HIGH_TOTAL_TILT})
 
 
 def arrest_member_held() -> bool:

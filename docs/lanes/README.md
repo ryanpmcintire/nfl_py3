@@ -20,6 +20,7 @@ modified lane when the prompt just says to continue.
 
 ## Active
 
+- [week14-wednesday-2026-12-09](week14-wednesday-2026-12-09.md) - START HERE 2026-12-09: Week 14 locked Wednesday after the Tuesday capture failed; refresh outage of 12-05..12-07 traced to the arrests step printing no JSON and fixed; player-arrest member restored; validation v12 enrolled; pool panel on Week 13; open: arm B and draft-capital forward logs refuse to write since 12-03, off-site backup stale lock (owner).
 - [ats-form-and-team-record-2026-11-23](done/ats-form-and-team-record-2026-11-23.md) - DONE 2026-11-23: hot/cold ATS streaks backtested 2011-25 (momentum refuted; early-season fade of the hot road team is real but adds nothing to the model, same as mod57-p2r); per-team model records (NYJ 14-24 picked 2020-25, not usable for picks); board column "Model on this team" shows this season's record.
 - [goal-55-backwards-2026-11-21](goal-55-backwards-2026-11-21.md) - START HERE for the owner's 55% model goal (2026-11-21): model alone at the opener 802-701; best servable arm, gameday who-plays (S_ALL_v2), 812-691, serving test failed, frozen forward log built for Weeks 12-18; who-plays and market ceilings both 823 of 827 needed; Tuesday 11-24 go-live steps in its Next.
 - [full-steam-2026-11-14](full-steam-2026-11-14.md) - START HERE 2026-11-14: simulator final run finished and graded 20:10 ET (SIM-08 and SIM-30 closed, nothing served); Sunday and Tuesday lists in its Next; roadmap reconcile of 100 stale rows in four groups; dashboard unit; pool-standing alarm; refill queue in its Next.
@@ -73,6 +74,7 @@ modified lane when the prompt just says to continue.
 
 ## Done
 
+- [week13-tuesday-2026-12-01](done/week13-tuesday-2026-12-01.md) - 2026-12-01: Week 13 board read by agent after the noon capture failed; locked, pool panel on Week 12, published; card finished 7-7, entry scored 8 (rank 47 of 250).
 - [week11-lock-2026-11-17](done/week11-lock-2026-11-17.md) - 2026-11-17: invalid source-policy risk broke source jobs from 11-16; fixed; board read, v4 bundle landed, weekly_lock verified, validation v10 enrolled, pool panel After Week 10; pushed 62d554ea.
 - [why-this-pick-flipback](done/why-this-pick-flipback.md) - 2026-10-31: board explanation follows the explanation's own side after a flip back; prefix wording true before lock.
 - [registry-split](done/registry-split.md) - 2026-10-20: registry/weak_signals.json split into 392 per-family shards under registry/weak_signals/.

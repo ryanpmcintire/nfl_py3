@@ -1,56 +1,8 @@
 {
-  "2026_13_WAS_TEN": {
-    "sentence": "The line moved 2 points toward TEN. No captured news explains this move.",
+  "2026_14_LA_SF": {
+    "sentence": "The line moved half a point against LA. No captured news explains this move.",
     "evidence": [
-      "2026_13_WAS_TEN 2 points toward TEN; move onset 2026-12-01 17:10:36.137453+00:00; no qualifying news"
-    ]
-  },
-  "2026_13_GB_NO": {
-    "sentence": "The line moved 1 point toward NO. No captured news explains this move.",
-    "evidence": [
-      "2026_13_GB_NO 1 point toward NO; move onset 2026-12-02 23:00:54.237795+00:00; no qualifying news"
-    ]
-  },
-  "2026_13_LAC_TB": {
-    "sentence": "The line moved 1 point toward LAC. No captured news explains this move.",
-    "evidence": [
-      "2026_13_LAC_TB 1 point toward LAC; move onset 2026-12-02 23:00:54.237795+00:00; no qualifying news"
-    ]
-  },
-  "2026_13_DET_ATL": {
-    "sentence": "The line moved 1 point toward DET. No captured news explains this move.",
-    "evidence": [
-      "2026_13_DET_ATL 1 point toward DET; move onset 2026-12-04 18:15:39.312110+00:00; no qualifying news"
-    ]
-  },
-  "2026_13_SF_NYG": {
-    "sentence": "The line moved half a point toward SF. No captured news explains this move.",
-    "evidence": [
-      "2026_13_SF_NYG half a point toward SF; move onset 2026-12-03 19:50:21.722156+00:00; no qualifying news"
-    ]
-  },
-  "2026_13_JAX_CHI": {
-    "sentence": "The line moved half a point toward JAX. No captured news explains this move.",
-    "evidence": [
-      "2026_13_JAX_CHI half a point toward JAX; move onset 2026-12-02 23:00:54.237795+00:00; no qualifying news"
-    ]
-  },
-  "2026_13_MIA_DEN": {
-    "sentence": "The line moved 2.5 points toward DEN. No captured news explains this move.",
-    "evidence": [
-      "2026_13_MIA_DEN 2.5 points toward DEN; move onset 2026-12-02 23:00:54.237795+00:00; no qualifying news"
-    ]
-  },
-  "2026_13_BUF_NE": {
-    "sentence": "The line moved 1 point against BUF. No captured news explains this move.",
-    "evidence": [
-      "2026_13_BUF_NE 1 point against BUF; move onset 2026-12-03 16:40:58.478074+00:00; no qualifying news"
-    ]
-  },
-  "2026_13_CAR_MIN": {
-    "sentence": "The line moved half a point toward MIN. No captured news explains this move.",
-    "evidence": [
-      "2026_13_CAR_MIN half a point toward MIN; move onset 2026-12-02 23:00:54.237795+00:00; no qualifying news"
+      "2026_14_LA_SF half a point against LA; move onset 2026-12-08 17:10:24.296528+00:00; no qualifying news"
     ]
   }
 }

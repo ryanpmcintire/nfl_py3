@@ -18,6 +18,9 @@ Week 13 locked on the pool lines, pool-standing panel on Week 12, site published
 - Pool sims (measured, --weeks 6 --points 93 --rank 43): first place 1.3% at the stated chance (55%), 0.7% at the realised rate (93 of 179). The backtest no longer runs high from every start, so the replay sentence drops off the panel by its own rule. check_pool_standing exit 0 (files on Week 12).
 - publish-board exit 0; rendered panel reads After Week 12, 43 of 250, with the new last-week line. test_public_board.py 134 passed; ruff format/check clean on src.
 
+## Final state (2026-12-09)
+- Week 13 settled: card as played 7-7, pool entry scored 8 (101 points, rank 47 of 250). Saturday to Monday refreshes failed (arrests step printed no JSON; fixed 12-09, lane week14-wednesday-2026-12-09.md). Closed.
+
 ## Next
 1. Wednesday onward: watch PICK-CHANGE lines from the refresh jobs; Thursday KC at LA locks at 8:15 PM ET kickoff.
 2. Owner's entry has no Week 13 picks yet (14 missing); the card is in CURRENT_PREDICTIONS.md and on the site.

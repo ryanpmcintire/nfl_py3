@@ -3088,6 +3088,32 @@ def _build_season_record(
     season_record_text = (
         f"Season to date: {_record_text(season_wins, season_losses, season_pushes)}"
     )
+    if first_posted is not None and week is not None and "season" in first_posted.columns:
+        early_rows = first_posted.loc[
+            pd.to_numeric(first_posted["season"], errors="coerce").eq(float(season))
+        ]
+        paired_weeks = [
+            (final_week, early_week)
+            for final_week, early_week in (
+                (
+                    _opener_week_record(season_rows, outcomes, played_week),
+                    _opener_week_record(early_rows, outcomes, played_week),
+                )
+                for played_week in range(1, int(week) + 1)
+            )
+            if final_week is not None and early_week is not None
+        ]
+        final_total = tuple(sum(final_week[i] for final_week, _ in paired_weeks) for i in range(3))
+        early_total = tuple(sum(early_week[i] for _, early_week in paired_weeks) for i in range(3))
+        if paired_weeks and early_total != final_total:
+            if final_total == (season_wins, season_losses, season_pushes):
+                season_record_text += f" (as first posted Tuesday: {_record_text(*early_total)})"
+            else:
+                season_record_text += (
+                    f" (in the {len(paired_weeks)} weeks with a Tuesday card on file: "
+                    f"{_record_text(*final_total)} as played, "
+                    f"{_record_text(*early_total)} as first posted Tuesday)"
+                )
 
     best_pick_rows = (
         season_rows.loc[season_rows["is_best_pick"].fillna(False).astype(bool)]
