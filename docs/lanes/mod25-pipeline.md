@@ -73,3 +73,32 @@ Run: `.tools\uv.exe run --no-sync python scripts\mod25_forward_q.py [--week N]` 
 Week 4 logged 2026-10-02 05:11 UTC: 15 games; PIT_CLE refused past_deadline. Combined side = base side = served side on all 15.
 Schedule Thu ~19:00 ET and Sun ~11:00 ET Weeks 4-18 (not Tuesday before noon freeze). Canonical row = latest before deadline. Score only after Week 18 final.
 Open: combined probability uses the combined model's own discrete read (both reads True); the frozen-w capture had 2 TwoStage fits (served-helper fit plus scoring fit); took the scoring fit (max train season 2025). No Week 4 tests added.
+
+### State 2026-12-09 08:47 -05:00: EPA re-release repair (uncommitted; lane epa-rerelease-exposure-2026-12-09.md)
+- Step 1, measured (scratch mod25q_step1.py and step1.json in the session scratchpad). Rebuilt the base feature pass from team_stats in raw 20261124T172027Z and in raw 20261201T220310Z, both with the 12-01 schedules. The new build equals the live table on the 2025 student columns (max abs diff 0.0). Scored with the frozen v1 numbers on the 2026 path (frozen real_mu/sd). 2025, 272 REG games: distilled_margin abs change mean 0.175, max 0.605 pts. q side differs on 10/272. Combined margin with the base held (w*dq): mean 0.032, max 0.112; combined side differs on 2/272. With the base also refit on each table: mean 0.100, max 0.412; combined side differs on 9, base side on 6. Side here is the sign of the predicted ats margin (inferred proxy for the discrete read). 2026 Weeks 1-12, 179 games: dm mean 0.046, max 0.226; q side differs on 2; combined side 0 (frozen part) and 7 (total).
+- Shipped in scripts/mod25_forward_q.py:
+  - v1 frozen numbers unchanged: frozen.json BB06249E...AD93 and student 53465C34...19BA, identical before and after.
+  - v1 rows from Week 13 on carry `scored_on_rereleased_inputs` in the payload and in each row. The old Week 13 files are tagged when read (canonical_rows).
+  - Sidecar frozen/v1_rerelease_note.json (sha 86C446AA...ED60) names 2026-week-13-20261204T000550Z.json and 2026-week-13-20261206T160536Z.json. Neither file is rewritten.
+  - Guard: historical_digest covers 2009-2025 REG rows of FULL_COLS, the student columns, spread_line and ats_margin, with a sha per column plus a total. It is stored in the v1 note and in frozen_v2. record() refuses that enrollment's write with exit 1 and names the changed columns.
+  - `--freeze-v2` enrolls v2 once, only before the first Week 14 kickoff.
+  - `--status` reports by enrollment: v1 Weeks 4-12 original inputs, v1 Weeks 13-18 re-released inputs, v2 separately, plus looks_in_family and on_hold.
+  - Lint: ruff check and format --check pass. ruff added 22 noqa pragmas; HEAD already failed lint.
+- v2 was frozen before the scope change. frozen_v2.json FBA418B0...9868; student_ridge_nomkt_v2.npz FB054640...3184.
+  - The refit student coef is identical to v1 (diff 0.0).
+  - w .18443, qbar -.28337, bbar .06483 (v1: .18476, -.28243, .06139).
+  - real_mu shifts by up to 0.33 v1-sd, including `wind` at 0.31, which is not an EPA column.
+  - Fit snapshot raw 20261209T124328Z; digest 4a86936e...6d0c.
+  - ON HOLD: the orchestrator found the 12-01 re-release changed only the 2009-2025 rows, so the v2 fit mixes EPA scales. frozen/v2_hold_note.json (sha 7920DA68...B118). record() skips v2 while that note exists.
+  - The one v2 run already written, runs/v2/2026-week-14-v2-20261209T134506Z.json (15 rows, sha CC7A1A58...964C), is unscored and never pooled.
+- Verification:
+  - `2026-12-09T08:45:06-05:00 MANUAL-RUN OK mod25_forward_q_thu_1905` wrote 15 tagged v1 Week 14 rows and 15 v2 rows (before the hold). Paired: combined side differs 0/15, q side 0/15, max dm diff 0.28.
+  - Guard: the live digest matches. A frame with old-pull values is refused by both the v1 and the v2 guard.
+  - After the hold, `--week 14` exited 0. It wrote runs/2026-week-14-20261209T134718Z.json (v1) and held v2; runs/v2 still holds 1 file.
+  - No processes left running.
+- Week 18 scoring: v1 Weeks 4-12, v1 Weeks 13-18 (tagged) and v2 (only if the hold is lifted) are separate rows. Any pooled read must be declared and counted as a further look.
+- Next: the orchestrator decides the scale question. The options are to refit v2 on a consistent table, to lift the hold as-is, or to retire v2.
+- Open:
+  - `wind` and other non-EPA student columns moved between the 10-02 freeze table and today's. On the walk-forward history the max diff against the 10-02 real_distilled file is 11.6 pts. This is unexplained, so v1 exposure is wider than the EPA re-release alone.
+  - The guard has not been tested against a weekly rebuild. If a rebuild changes history at the bit level, the guard refuses and names the columns.
+  - The script sha is DE6313BE...97B4 after formatting; the Week 14 runs record the sha from before formatting.

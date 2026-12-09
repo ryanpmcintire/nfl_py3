@@ -79,6 +79,24 @@ U8_CLOSE_AFTER_DEADLINE_DAYS = ("Monday",)
 U8_LOGIT_CLIP = 1e-6
 U8_UNPENALIZED_C = 1e6
 U8_MAX_ITER = 1000
+V1 = "v1"
+V2 = "v2"
+FROZEN_V2 = OUT / "frozen_v2.pkl"
+FROZEN_V2_JSON = OUT / "frozen_v2.json"
+V2_OUT = OUT / V2
+V2_FIRST_WEEK = 14
+RERELEASE_SNAPSHOT = "20261201T220310Z"
+RERELEASED_FROM_WEEK = 13
+RERELEASE_NOTE = OUT / "v1_rereleased_inputs.json"
+BASE_MANIFEST = DATA / "processed/game_features.manifest.json"
+V2_REASON = (
+    f"nflverse re-released team_stats in raw {RERELEASE_SNAPSHOT} with re-modelled passing, "
+    "rushing and receiving EPA on every 2009-2025 team-game. The v1 ridge models were fit on the "
+    "earlier values. v2 is the same declared recipe refit on the revised table, logged beside v1 "
+    f"for Weeks {V2_FIRST_WEEK}-{LAST_WEEK} and never pooled with it."
+)
+V2_HOLD_NOTE = OUT / "frozen_v2_hold.json"
+V1_INPUTS_DIGEST = OUT / "v1_inputs_digest.json"
 
 
 def sha_file(path):
@@ -369,25 +387,130 @@ def load_u8():
 
 def cmd_freeze(a):
     stamp = datetime.now(UTC).strftime(STAMP)
+    if a.enrollment == V2:
+        freeze_v2(stamp)
+        return
     if not a.u8_only:
         freeze_s_all(stamp)
     freeze_u8(stamp)
 
 
-def freeze_s_all(stamp):
-    start = time.time()
+def fit_recipe(stamp, start):
     u3.SYNTH_TABLE = SYNTH_V2
     features = u3.load_features()
     frozen = freeze_margin(features, stamp)
     print(f"margin frozen at {time.time() - start:.0f}s", json.dumps(frozen["check"]), flush=True)
     frozen.update(freeze_usage())
     frozen["created_at_utc"] = stamp
+    return frozen
+
+
+def model_columns(frozen):
+    names = {c for m in frozen["models"].values() for c in m.feature_columns}
+    return sorted(names.difference(u3.COLUMNS))
+
+
+def history_digest(columns):
+    served = pd.read_parquet(SERVED_FEATURES, columns=["game_id", "season", *columns])
+    hist = served.loc[served["season"].lt(SEASON), ["game_id", *columns]].copy()
+    hist["game_id"] = hist["game_id"].astype(str)
+    hist = hist.drop_duplicates("game_id").sort_values("game_id").reset_index(drop=True)
+    hashed = pd.util.hash_pandas_object(hist, index=False).to_numpy()
+    return hashlib.sha256(hashed.tobytes()).hexdigest(), len(hist)
+
+
+def write_rerelease_note(stamp):
+    files = []
+    for f in sorted(OUT.glob(f"{SEASON}_week*_*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d["week"] >= RERELEASED_FROM_WEEK and "enrollment_version" not in d:
+            files.append(
+                {
+                    "file": f.name,
+                    "week": d["week"],
+                    "created_at_utc": d["created_at_utc"],
+                    "games": len(d["games"]),
+                }
+            )
+    note = {
+        "written_at_utc": stamp,
+        "enrollment_version": V1,
+        "rerelease_snapshot": RERELEASE_SNAPSHOT,
+        "rule": f"every v1 row from Week {RERELEASED_FROM_WEEK} on is scored on re-released "
+        "inputs; the files below were written before the tag existed and are not rewritten. The "
+        "first feature rebuild on the re-released pull happened by 2026-12-03 19:10 ET; its exact "
+        "time is not determined, so every Week 13 file is listed.",
+        "files": files,
+    }
+    RERELEASE_NOTE.write_text(json.dumps(note, indent=1), encoding="utf-8")
+    return len(files)
+
+
+def freeze_v2(stamp):
+    now = pd.Timestamp(datetime.now(UTC))
+    if FROZEN_V2.exists() or FROZEN_V2_JSON.exists():
+        raise SystemExit("enrollment v2 is already frozen; frozen files are never overwritten")
+    kickoff = pd.Timestamp(week_games(schedules(), V2_FIRST_WEEK)["kickoff"].min())
+    if now >= kickoff:
+        raise SystemExit(f"enrollment v2 refused: Week {V2_FIRST_WEEK} kicked off at {kickoff}")
+    v1_sha = sha_file(FROZEN)
+    with FROZEN.open("rb") as handle:
+        v1 = pickle.load(handle)
+    columns = model_columns(v1)
+    digest, rows = history_digest(columns)
+    start = time.time()
+    frozen = fit_recipe(stamp, start)
+    if model_columns(frozen) != columns or history_digest(columns)[0] != digest:
+        raise SystemExit("served features changed during the v2 fit; nothing frozen")
+    with FROZEN_V2.open("wb") as handle:
+        pickle.dump(frozen, handle)
+    if sha_file(FROZEN) != v1_sha:
+        raise SystemExit("v1 frozen.pkl changed during the v2 freeze")
+    doc = {
+        "enrollment_version": V2,
+        "first_week": V2_FIRST_WEEK,
+        "last_week": LAST_WEEK,
+        "first_kickoff_utc": kickoff.isoformat(),
+        "reason": V2_REASON,
+        "raw_snapshot": json.loads(BASE_MANIFEST.read_text(encoding="utf-8"))["source_snapshot"],
+        "rerelease_snapshot": RERELEASE_SNAPSHOT,
+        "served_features_sha256": sha_file(SERVED_FEATURES),
+        "history_feature_digest": digest,
+        "history_feature_rows": rows,
+        "history_feature_columns": columns,
+        "v1_frozen_sha256": v1_sha,
+        "usage_identical_to_v1": {
+            k: v1[k] == frozen[k] for k in ("span", "fraction", "usage", "nb_state")
+        },
+        **recipe_doc(frozen, stamp, FROZEN_V2, start),
+    }
+    FROZEN_V2_JSON.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    doc["v1_files_listed_in_note"] = write_rerelease_note(stamp)
+    print(
+        json.dumps(
+            {k: v for k, v in doc.items() if k not in ("usage", "history_feature_columns")},
+            indent=1,
+        )
+    )
+
+
+def freeze_s_all(stamp):
+    if FROZEN.exists():
+        raise SystemExit(f"{FROZEN.name} exists; frozen parameters are never overwritten")
+    start = time.time()
+    frozen = fit_recipe(stamp, start)
     OUT.mkdir(parents=True, exist_ok=True)
     with FROZEN.open("wb") as handle:
         pickle.dump(frozen, handle)
-    doc = {
+    doc = recipe_doc(frozen, stamp, FROZEN, start)
+    FROZEN_JSON.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    print(json.dumps({k: v for k, v in doc.items() if k != "usage"}, indent=1))
+
+
+def recipe_doc(frozen, stamp, path, start):
+    return {
         "created_at_utc": stamp,
-        "frozen_sha256": sha_file(FROZEN),
+        "frozen_sha256": sha_file(path),
         "declaration": "S_ALL_v2 frozen: margin ridge = the walk-forward fit the U3/U5b harness "
         "makes for 2026 week 1 (all completed games before the first 2026 gameday); home-side "
         "offsets and discrete push pool from the same walk-forward through 2025; U2 span from the "
@@ -405,8 +528,6 @@ def freeze_s_all(stamp):
         "participation_team_games_2026": frozen["participation_team_games_2026"],
         "seconds": round(time.time() - start),
     }
-    FROZEN_JSON.write_text(json.dumps(doc, indent=1), encoding="utf-8")
-    print(json.dumps({k: v for k, v in doc.items() if k != "usage"}, indent=1))
 
 
 def schedules():
@@ -710,6 +831,29 @@ def card_now(week, now):
     return dict(zip(last["game_id"].astype(str), home.astype(float), strict=True))
 
 
+def enrollment_v2(week, dry):
+    if not dry and week < V2_FIRST_WEEK:
+        return None, None
+    if V2_HOLD_NOTE.is_file():
+        print(f"v2 on hold ({V2_HOLD_NOTE.name}); no v2 rows written")
+        return None, None
+    if not (FROZEN_V2.is_file() and FROZEN_V2_JSON.is_file()):
+        return None, f"week {week} refused for v2: enrollment v2 is not frozen"
+    doc = json.loads(FROZEN_V2_JSON.read_text(encoding="utf-8"))
+    sha = sha_file(FROZEN_V2)
+    if sha != doc["frozen_sha256"]:
+        return None, "v2 refused: frozen_v2.pkl sha differs from frozen_v2.json"
+    digest, _rows = history_digest(doc["history_feature_columns"])
+    if digest != doc["history_feature_digest"]:
+        return None, (
+            f"v2 refused: historical feature digest {digest} differs from the enrollment digest "
+            f"{doc['history_feature_digest']}; the inputs were re-released or rebuilt"
+        )
+    with FROZEN_V2.open("rb") as handle:
+        frozen = pickle.load(handle)
+    return {"frozen": frozen, "sha": sha, "digest": digest}, None
+
+
 def cmd_pregame(a):
     now = pd.Timestamp(datetime.now(UTC))
     if not FROZEN.is_file():
@@ -727,10 +871,40 @@ def cmd_pregame(a):
     if games.empty:
         print("no game before its cutoff; nothing written")
         return
-    terms, info = servable_terms(frozen, games, week, now)
+    digest = history_digest(model_columns(frozen))[0]
+    accepted = (
+        json.loads(V1_INPUTS_DIGEST.read_text(encoding="utf-8"))["accepted_history_feature_digest"]
+        if V1_INPUTS_DIGEST.is_file()
+        else None
+    )
+    if week >= RERELEASED_FROM_WEEK and digest != accepted:
+        raise SystemExit(
+            f"v1 refused: historical feature digest {digest} differs from the accepted digest "
+            f"{accepted} in {V1_INPUTS_DIGEST.name}; the inputs were re-released or rebuilt"
+        )
+    v2, refusal = enrollment_v2(week, a.dry)
     capture = load_splash_capture(DATA, SEASON, week)
     lines = splash_decision_lines(capture) if capture is not None else {}
     card = card_now(week, now)
+    tags = {
+        "enrollment_version": V1,
+        "inputs_rereleased": week >= RERELEASED_FROM_WEEK,
+        "history_feature_digest": digest,
+    }
+    write_log(frozen, frozen_sha, tags, load_u8(), games, week, now, lines, card, a.dry)
+    if v2 is not None:
+        tags = {
+            "enrollment_version": V2,
+            "inputs_rereleased": False,
+            "history_feature_digest": v2["digest"],
+        }
+        write_log(v2["frozen"], v2["sha"], tags, (None, None), games, week, now, lines, card, a.dry)
+    if refusal:
+        raise SystemExit(refusal)
+
+
+def write_log(frozen, frozen_sha, tags, u8_frozen, games, week, now, lines, card, dry):
+    terms, info = servable_terms(frozen, games, week, now)
     served = pd.read_parquet(SERVED_FEATURES)
     served = served.loc[served["game_id"].astype(str).isin(set(games["game_id"]))].copy()
     served["game_id"] = served["game_id"].astype(str)
@@ -748,7 +922,7 @@ def cmd_pregame(a):
                     strict=True,
                 )
             )
-    u8_coefs, u8_sha = load_u8()
+    u8_coefs, u8_sha = u8_frozen
     u8, u8_move = {}, {}
     if len(priced) and u8_coefs is not None:
         p_base = priced["game_id"].map(probs["base"]).to_numpy(float)
@@ -793,10 +967,13 @@ def cmd_pregame(a):
         "created_at_utc": now.strftime(STAMP),
         "frozen_sha256": frozen_sha,
         "u8_sha256": u8_sha,
+        **tags,
         "inputs": info,
         "games": out_games,
     }
-    target = DRY_OUT if a.dry else OUT
+    target = DRY_OUT if dry else OUT
+    if tags["enrollment_version"] == V2:
+        target = target / V2
     target.mkdir(parents=True, exist_ok=True)
     path = target / f"{SEASON}_week{week:02d}_{now.strftime(STAMP)}.json"
     path.write_text(json.dumps(doc, indent=1, default=str), encoding="utf-8")
@@ -851,34 +1028,94 @@ def u8_report(t, sha):
     }
 
 
-def cmd_score(a):
-    sha = sha_file(FROZEN) if FROZEN.is_file() else None
-    _coefs, u8_sha = load_u8()
+def v2_sha():
+    if not (FROZEN_V2.is_file() and FROZEN_V2_JSON.is_file()):
+        return None
+    sha = sha_file(FROZEN_V2)
+    doc = json.loads(FROZEN_V2_JSON.read_text(encoding="utf-8"))
+    return sha if sha == doc["frozen_sha256"] else None
+
+
+def admissible_rows(folder, sha, version, first_week, u8_sha):
     rows = []
-    for f in sorted(OUT.glob(f"{SEASON}_week*_*.json")):
+    if sha is None:
+        return rows
+    for f in sorted(folder.glob(f"{SEASON}_week*_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        if d["frozen_sha256"] != sha or not FIRST_WEEK <= d["week"] <= LAST_WEEK:
+        if d["frozen_sha256"] != sha or not first_week <= d["week"] <= LAST_WEEK:
+            continue
+        if d.get("enrollment_version", V1) != version:
             continue
         made = stamp_time(d["created_at_utc"])
         mtime = pd.Timestamp(f.stat().st_mtime, unit="s", tz="UTC")
         u8_file = u8_sha is not None and d.get("u8_sha256") == u8_sha
+        tagged = bool(
+            d.get("inputs_rereleased", version == V1 and d["week"] >= RERELEASED_FROM_WEEK)
+        )
         for g in d["games"]:
             cut = min(pd.Timestamp(g["kickoff_utc"]), pd.Timestamp(g["pick_deadline_utc"]))
             if made < cut and mtime < cut and g["arm_home_probability"] is not None:
                 u8_ok = u8_file and g.get("u8_home_probability") is not None
                 rows.append(
-                    {**g, "week": d["week"], "created": d["created_at_utc"], "u8_ok": u8_ok}
+                    {
+                        **g,
+                        "week": d["week"],
+                        "created": d["created_at_utc"],
+                        "u8_ok": u8_ok,
+                        "inputs_rereleased": tagged,
+                    }
                 )
-    if not rows:
+    return rows
+
+
+def cmd_score(a):
+    shas = {V1: sha_file(FROZEN) if FROZEN.is_file() else None, V2: v2_sha()}
+    _coefs, u8_sha = load_u8()
+    found = {
+        V1: admissible_rows(OUT, shas[V1], V1, FIRST_WEEK, u8_sha),
+        V2: admissible_rows(OUT / V2, shas[V2], V2, V2_FIRST_WEEK, None),
+    }
+    if not any(found.values()):
         print("no admissible forward rows yet; nothing graded")
         return
     sch = schedules().set_index("game_id")
-    every = pd.DataFrame(rows)
-    t = settle(every, sch)
-    if t.empty:
-        print("no settled forward game at the opener yet; nothing graded")
-        return
-    t8 = settle(every.loc[every["u8_ok"]], sch)
+    report = {
+        "family": u3.FAMILY,
+        "looks": {
+            V1: f"declared look, Weeks {FIRST_WEEK}-{LAST_WEEK}; rows from Week "
+            f"{RERELEASED_FROM_WEEK} on scored on re-released inputs",
+            V2: "frozen on hold (mixed EPA scales); no rows; not a look"
+            if V2_HOLD_NOTE.is_file()
+            else f"added look in the same family, Weeks {V2_FIRST_WEEK}-{LAST_WEEK}, refit on "
+            "the re-released table",
+        },
+        "pooled": False,
+    }
+    for version, rows in found.items():
+        if not rows:
+            report[version] = "no admissible rows"
+            continue
+        every = pd.DataFrame(rows)
+        t = settle(every, sch)
+        if t.empty:
+            report[version] = "no settled forward game at the opener"
+            continue
+        part = {**grade(t), "frozen_sha256": shas[version]}
+        part["games_on_rereleased_inputs"] = int(t["inputs_rereleased"].sum())
+        if version == V1:
+            tagged = t["inputs_rereleased"].astype(bool)
+            part["by_inputs"] = {
+                "earlier_inputs": grade(t.loc[~tagged]) if (~tagged).any() else "none",
+                "rereleased_inputs": grade(t.loc[tagged]) if tagged.any() else "none",
+            }
+            t8 = settle(every.loc[every["u8_ok"]], sch)
+            part["u8"] = u8_report(t8, u8_sha) if len(t8) else "no admissible U8 rows"
+        report[version] = part
+    (OUT / "score.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print(json.dumps(report, indent=1))
+
+
+def grade(t):
     y = (t["result"] > t["opener_home_line"]).astype(float).to_numpy()
     arm = t["arm_home_probability"].to_numpy(float)
     base = t["frozen_base_home_probability"].to_numpy(float)
@@ -886,7 +1123,7 @@ def cmd_score(a):
     changed = (arm >= 0.5) != (base >= 0.5)
     has_card = np.isfinite(card)
     loss = {"arm": log_loss(arm, y), "base": log_loss(base, y)}
-    report = {
+    return {
         "games": len(t),
         "weeks": sorted(int(w) for w in t["week"].unique()),
         "arm_record": record(arm, y),
@@ -896,11 +1133,7 @@ def cmd_score(a):
         "changed_v_frozen_base": int(changed.sum()),
         "changed_record_arm": record(arm[changed], y[changed]) if changed.any() else "0-0",
         "log_loss": loss,
-        "frozen_sha256": sha,
-        "u8": u8_report(t8, u8_sha) if len(t8) else "no admissible U8 rows",
     }
-    (OUT / "score.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
-    print(json.dumps(report, indent=1))
 
 
 def cmd_slots(a):
@@ -944,6 +1177,13 @@ def main():
         "--u8-only",
         action="store_true",
         help="refit only the U8 coefficients; leaves the S_ALL_v2 frozen.pkl untouched",
+    )
+    frz.add_argument(
+        "--enrollment",
+        choices=(V1, V2),
+        default=V1,
+        help="v2 refits the declared recipe on the re-released table into frozen_v2.pkl before "
+        "the first Week 14 kickoff; v1 frozen.pkl is never overwritten",
     )
     frz.set_defaults(fn=cmd_freeze)
     pre = sub.add_parser("pregame")

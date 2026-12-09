@@ -41,6 +41,32 @@ STUDENT_ARM = "ridge_nomkt"
 LAST_TRAIN_SEASON = 2025
 FULL_COLS, NOMKT_COLS = mp.v2_cols()
 BASE_COLS = tuple(FULL_COLS)
+LOOK_FAMILY = "MOD-25 distilled-student q forward log"
+V1 = "v1"
+V2 = "v2"
+V2_FIRST_WEEK = 14
+FROZEN_V2_JSON = FROZEN_DIR / f"frozen_{V2}.json"
+STUDENT_V2_NPZ = FROZEN_DIR / f"student_ridge_nomkt_{V2}.npz"
+RUNS_V2_DIR = RUNS_DIR / V2
+V1_NOTE_JSON = FROZEN_DIR / f"{V1}_rerelease_note.json"
+V2_HOLD_JSON = FROZEN_DIR / f"{V2}_hold_note.json"
+RERELEASE_SNAPSHOT = "20261201T220310Z"
+PRIOR_SNAPSHOT = "20261124T172027Z"
+RERELEASE_FIRST_WEEK = 13
+DIGEST_COLS = tuple(sorted(set(FULL_COLS) | set(NOMKT_COLS) | {"spread_line", "ats_margin"}))
+RERELEASE_REASON = (
+    f"nflverse re-released team_stats in raw snapshot {RERELEASE_SNAPSHOT} with re-modelled passing, receiving "  # noqa: E501
+    f"and rushing EPA for every 2009-2025 team-game (last earlier raw snapshot {PRIOR_SNAPSHOT}). The {V1} real "  # noqa: E501
+    f"z-score statistics and w, qbar, bbar were fit on the earlier values, so {V1} rows from Week "
+    f"{RERELEASE_FIRST_WEEK} on are scored on re-released inputs; they are kept, tagged and never rewritten."  # noqa: E501
+)
+V2_REASON = (
+    f"{V2} refits the declared {V1} recipe (synthetic student, real z-score statistics from regular seasons "  # noqa: E501
+    f"through {LAST_TRAIN_SEASON}, w qbar bbar captured from the Week 1 fit through {LAST_TRAIN_SEASON}) on the "  # noqa: E501
+    f"re-released table, frozen before the first Week {V2_FIRST_WEEK} kickoff and logged beside {V1} for Weeks "  # noqa: E501
+    f"{V2_FIRST_WEEK}-{fl.LAST_WEEK}. {V1} and {V2} rows are scored separately, never pooled silently, and {V2} "  # noqa: E501
+    f"is an added look in the {LOOK_FAMILY} family."
+)
 
 
 def sha256_file(path):
@@ -56,7 +82,9 @@ def fit_student():
     syn = f.merge(t[["game_id", "true_em"]], on="game_id", how="inner")
     syn = syn.loc[syn["sidx"].ge(1)].reset_index(drop=True)
     mu, sd = mp.z_stats(syn, nomkt)
-    model = Ridge(alpha=STUDENT_ALPHA).fit(mp.z_apply(syn, nomkt, mu, sd), syn["true_em"].to_numpy())
+    model = Ridge(alpha=STUDENT_ALPHA).fit(
+        mp.z_apply(syn, nomkt, mu, sd), syn["true_em"].to_numpy()
+    )
     return nomkt, mu, sd, model, len(syn)
 
 
@@ -64,9 +92,17 @@ def real_rows():
     return mp.real_frame().sort_values(["season", "week", "game_id"]).reset_index(drop=True)
 
 
-def load_student():
-    z = np.load(STUDENT_NPZ, allow_pickle=False)
-    return list(z["cols"]), z["coef"], float(z["intercept"]), z["syn_mu"], z["syn_sd"], z["real_mu_2026"], z["real_sd_2026"]
+def load_student(path=STUDENT_NPZ):
+    z = np.load(path, allow_pickle=False)
+    return (
+        list(z["cols"]),
+        z["coef"],
+        float(z["intercept"]),
+        z["syn_mu"],
+        z["syn_sd"],
+        z["real_mu_2026"],
+        z["real_sd_2026"],
+    )
 
 
 def distilled_for(frame, cols, coef, intercept, real_mu, real_sd):
@@ -86,6 +122,36 @@ def distilled_for(frame, cols, coef, intercept, real_mu, real_sd):
     return out
 
 
+def historical_digest(features):
+    h = features.loc[
+        features["game_type"].eq("REG") & features["season"].le(LAST_TRAIN_SEASON)
+    ].sort_values("game_id")
+    per = {"game_id": hashlib.sha256("\n".join(h["game_id"].astype(str)).encode()).hexdigest()}
+    for c in DIGEST_COLS:
+        a = pd.to_numeric(h[c], errors="coerce").to_numpy(float) + 0.0
+        a = np.where(np.isnan(a), np.nan, a)
+        per[c] = hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
+    total = hashlib.sha256(json.dumps(per, sort_keys=True).encode()).hexdigest()
+    return {
+        "seasons_through": LAST_TRAIN_SEASON,
+        "rows": len(h),
+        "columns": len(DIGEST_COLS),
+        "sha256": total,
+        "per_column": per,
+    }
+
+
+def digest_refusal(current, enrolled, label):
+    if enrolled is None:
+        return f"{label}: no enrolled historical feature digest; run --freeze-v2 to record it"
+    if current["sha256"] == enrolled["sha256"]:
+        return None
+    changed = sorted(
+        k for k, v in current["per_column"].items() if enrolled["per_column"].get(k) != v
+    )
+    return f"{label}: historical feature digest {current['sha256']} differs from the enrolled {enrolled['sha256']}; changed columns {changed}"  # noqa: E501
+
+
 class FrozenTwoStage:
     def __init__(self, base_cols, orig, kw, w, qbar, bbar):
         self.base_cols = list(base_cols)
@@ -96,14 +162,25 @@ class FrozenTwoStage:
         self.bbar = bbar
 
     def get_params(self, deep=True):
-        return {"base_cols": self.base_cols, "orig": self.orig, "kw": self.kw, "w": self.w, "qbar": self.qbar, "bbar": self.bbar}
+        return {
+            "base_cols": self.base_cols,
+            "orig": self.orig,
+            "kw": self.kw,
+            "w": self.w,
+            "qbar": self.qbar,
+            "bbar": self.bbar,
+        }
 
     def fit(self, X, y):
         self.plain = None
         if "distilled_margin" not in X.columns:
-            self.plain = self.orig("ridge", 42, ridge_alpha=mp.BASE_ALPHA, **self.kw).fit(X, np.asarray(y, dtype=float))
+            self.plain = self.orig("ridge", 42, ridge_alpha=mp.BASE_ALPHA, **self.kw).fit(
+                X, np.asarray(y, dtype=float)
+            )
             return self
-        self.base = self.orig("ridge", 42, ridge_alpha=mp.BASE_ALPHA, **self.kw).fit(X[self.base_cols], np.asarray(y, dtype=float))
+        self.base = self.orig("ridge", 42, ridge_alpha=mp.BASE_ALPHA, **self.kw).fit(
+            X[self.base_cols], np.asarray(y, dtype=float)
+        )
         return self
 
     def predict(self, X):
@@ -115,7 +192,7 @@ class FrozenTwoStage:
 
 
 class CapturingTwoStage(mp.TwoStage):
-    captured = []
+    captured = []  # noqa: RUF012
 
     def predict(self, X):
         if getattr(self, "plain", None) is not None:
@@ -124,11 +201,21 @@ class CapturingTwoStage(mp.TwoStage):
 
     def fit(self, X, y):
         if "distilled_margin" not in X.columns:
-            self.plain = self.orig("ridge", 42, ridge_alpha=mp.BASE_ALPHA, **self.kw).fit(X, np.asarray(y, dtype=float))
+            self.plain = self.orig("ridge", 42, ridge_alpha=mp.BASE_ALPHA, **self.kw).fit(
+                X, np.asarray(y, dtype=float)
+            )
             return self
         self.plain = None
         super().fit(X, y)
-        CapturingTwoStage.captured.append({"w": self.w, "qbar": self.qbar, "bbar": self.bbar, "max_train_season": int(X["season"].max()), "n_train": int(len(X))})
+        CapturingTwoStage.captured.append(
+            {
+                "w": self.w,
+                "qbar": self.qbar,
+                "bbar": self.bbar,
+                "max_train_season": int(X["season"].max()),
+                "n_train": len(X),
+            }
+        )
         return self
 
 
@@ -138,7 +225,9 @@ def patch_estimator(factory):
 
     def patched(model_name, random_state=42, **kw):
         if model_name == "ridge":
-            return factory(full, orig, {k: v for k, v in kw.items() if k == "suppressed_indicator_columns"})
+            return factory(
+                full, orig, {k: v for k, v in kw.items() if k == "suppressed_indicator_columns"}
+            )
         return orig(model_name, random_state, **kw)
 
     return orig, patched
@@ -194,7 +283,9 @@ def score_week(merged, week, columns, factory):
     finally:
         FEATURE_SETS[SET_NAME] = original_set
         mg.make_margin_estimator = original_est
-    return predictions.loc[predictions["method"].eq("market_residual")].set_index("game_id"), discrete is not None
+    return predictions.loc[predictions["method"].eq("market_residual")].set_index(
+        "game_id"
+    ), discrete is not None
 
 
 def with_distilled(features, cols, coef, intercept, real_mu, real_sd):
@@ -236,10 +327,12 @@ def cmd_freeze(args):
     full = FULL_COLS
     CapturingTwoStage.captured.clear()
     week1 = 1
-    score_week(merged, week1, full + ["distilled_margin", "season"], CapturingTwoStage)
+    score_week(merged, week1, full + ["distilled_margin", "season"], CapturingTwoStage)  # noqa: RUF005
     fits = CapturingTwoStage.captured
     last = fits[-1]
-    spread = {k: float(max(f[k] for f in fits) - min(f[k] for f in fits)) for k in ("w", "qbar", "bbar")}
+    spread = {
+        k: float(max(f[k] for f in fits) - min(f[k] for f in fits)) for k in ("w", "qbar", "bbar")
+    }
     frozen = {
         "schema": "mod25_forward_q/1",
         "frozen_at_utc": datetime.now(UTC).isoformat(),
@@ -254,19 +347,19 @@ def cmd_freeze(args):
             "file": STUDENT_NPZ.name,
             "sha256": sha256_file(STUDENT_NPZ),
             "reproduces_real_distilled_max_abs_diff": reproduction,
-            "standardisation": "synthetic z-score inside the student; real inputs z-scored with the mean and sd of all regular-season real games from strictly earlier seasons, fixed at the 2025-final values for every 2026 game",
+            "standardisation": "synthetic z-score inside the student; real inputs z-scored with the mean and sd of all regular-season real games from strictly earlier seasons, fixed at the 2025-final values for every 2026 game",  # noqa: E501
         },
         "combination": {
-            "rule": "predicted_ats_margin = b + w * ((q - qbar) - (b - bbar)), b = base ridge on the served weak_stack columns refit on games before the target week, q = distilled_margin - pool_line",
+            "rule": "predicted_ats_margin = b + w * ((q - qbar) - (b - bbar)), b = base ridge on the served weak_stack columns refit on games before the target week, q = distilled_margin - pool_line",  # noqa: E501
             "w": last["w"],
             "qbar": last["qbar"],
             "bbar": last["bbar"],
             "fitted_through_season": last["max_train_season"],
             "fit_games": last["n_train"],
-            "fit_method": "leave-one-season-out base predictions over seasons through 2025, one-term least squares of the ats margin residual",
+            "fit_method": "leave-one-season-out base predictions over seasons through 2025, one-term least squares of the ats margin residual",  # noqa: E501
             "capture_calls": len(fits),
             "capture_spread": spread,
-            "weight_history_note": "out-of-season weight fell from .69 in 2010 to .19 in 2025 in the v2 grade",
+            "weight_history_note": "out-of-season weight fell from .69 in 2010 to .19 in 2025 in the v2 grade",  # noqa: E501
         },
         "base_alpha": mp.BASE_ALPHA,
         "probability_method": fl.PROBABILITY_METHOD,
@@ -279,11 +372,190 @@ def cmd_freeze(args):
     print(json.dumps(frozen, indent=1))
 
 
+def raw_snapshot_of_features():
+    manifest = FEATURES.with_name(f"{FEATURES.stem}.manifest.json")
+    if not manifest.exists():
+        return None
+    sources = json.loads(manifest.read_text()).get("source_snapshots") or {}
+    return (sources.get("source_snapshot") or {}).get("snapshot_id")
+
+
+def week_of_run(path):
+    return int(json.loads(path.read_text())["week"])
+
+
+def cmd_freeze_v2():
+    for path in (FROZEN_V2_JSON, STUDENT_V2_NPZ, V1_NOTE_JSON):
+        if path.exists():
+            raise SystemExit(f"{path.name} already exists; {V2} is enrolled once")
+    v1 = load_frozen()
+    v1_frozen_sha = sha256_file(FROZEN_JSON)
+    v1_student_sha = sha256_file(STUDENT_NPZ)
+    features = pd.read_parquet(FEATURES)
+    features["gameday"] = pd.to_datetime(features["gameday"])
+    first_kickoff = pd.to_datetime(
+        fl.week_frame(features, V2_FIRST_WEEK)["kickoff"], utc=True
+    ).min()
+    enrolled_at = pd.Timestamp(datetime.now(UTC))
+    if pd.isna(first_kickoff) or enrolled_at >= first_kickoff:
+        raise SystemExit(
+            f"{V2} enrollment refused: first Week {V2_FIRST_WEEK} kickoff {first_kickoff} is not after {enrolled_at}"  # noqa: E501
+        )
+    digest = historical_digest(features)
+    nomkt, mu, sd, model, n_syn = fit_student()
+    v1_cols, v1_coef, v1_intercept, _, _, v1_rm, v1_rs = load_student(STUDENT_NPZ)
+    if list(nomkt) != v1_cols:
+        raise SystemExit(
+            f"student columns differ from {V1}; the declared recipe cannot be reproduced"
+        )
+    real = real_rows()
+    rmu, rsd = mp.z_stats(real.loc[real["season"].le(LAST_TRAIN_SEASON)], nomkt)
+    with open(STUDENT_V2_NPZ, "xb") as handle:
+        np.savez(
+            handle,
+            cols=np.array(nomkt),
+            coef=model.coef_,
+            intercept=np.array(model.intercept_),
+            syn_mu=mu.to_numpy(float),
+            syn_sd=sd.to_numpy(float),
+            real_mu_2026=rmu.to_numpy(float),
+            real_sd_2026=rsd.to_numpy(float),
+        )
+    cols, coef, intercept, _, _, rm, rs = load_student(STUDENT_V2_NPZ)
+    saved = pd.read_parquet(mp.OUT / "real_distilled.parquet")[["game_id", STUDENT_ARM]]
+    check = real[["game_id"]].copy()
+    check["mine"] = distilled_for(real, cols, coef, intercept, rm, rs)
+    check = check.merge(saved, on="game_id")
+    merged = with_distilled(features, cols, coef, intercept, rm, rs)
+    CapturingTwoStage.captured.clear()
+    score_week(merged, 1, FULL_COLS + ["distilled_margin", "season"], CapturingTwoStage)  # noqa: RUF005
+    fits = list(CapturingTwoStage.captured)
+    last = fits[-1]
+    if last["max_train_season"] > LAST_TRAIN_SEASON:
+        raise SystemExit(
+            f"combination capture trained through {last['max_train_season']}, beyond {LAST_TRAIN_SEASON}"  # noqa: E501
+        )
+    spread = {
+        k: float(max(f[k] for f in fits) - min(f[k] for f in fits)) for k in ("w", "qbar", "bbar")
+    }
+    frozen = {
+        "schema": "mod25_forward_q/2",
+        "enrollment_version": V2,
+        "first_week": V2_FIRST_WEEK,
+        "last_week": fl.LAST_WEEK,
+        "logged_alongside": V1,
+        "look_family": LOOK_FAMILY,
+        "added_look": True,
+        "reason": V2_REASON,
+        "rerelease_raw_snapshot": RERELEASE_SNAPSHOT,
+        "raw_snapshot_for_fit": raw_snapshot_of_features(),
+        "frozen_at_utc": enrolled_at.isoformat(),
+        "first_week_kickoff_utc": first_kickoff.isoformat(),
+        "student": {
+            **{
+                k: v1["student"][k]
+                for k in ("arm", "model", "alpha", "target", "synthetic_world", "standardisation")
+            },
+            "synthetic_rows": n_syn,
+            "columns": len(cols),
+            "file": STUDENT_V2_NPZ.name,
+            "sha256": sha256_file(STUDENT_V2_NPZ),
+            "refit_coef_max_abs_diff_vs_v1": float(np.abs(coef - v1_coef).max()),
+            "refit_intercept_abs_diff_vs_v1": abs(intercept - v1_intercept),
+            "real_mu_max_abs_diff_vs_v1": float(np.abs(rm - v1_rm).max()),
+            "real_sd_max_abs_diff_vs_v1": float(np.abs(rs - v1_rs).max()),
+            "real_distilled_max_abs_diff_vs_v1_era_file": float(
+                (check["mine"] - check[STUDENT_ARM]).abs().max()
+            ),
+        },
+        "combination": {
+            "rule": v1["combination"]["rule"],
+            "w": last["w"],
+            "qbar": last["qbar"],
+            "bbar": last["bbar"],
+            "fitted_through_season": last["max_train_season"],
+            "fit_games": last["n_train"],
+            "fit_method": v1["combination"]["fit_method"],
+            "capture_calls": len(fits),
+            "capture_spread": spread,
+            "v1_w_qbar_bbar": [v1["combination"][k] for k in ("w", "qbar", "bbar")],
+        },
+        "base_alpha": mp.BASE_ALPHA,
+        "probability_method": fl.PROBABILITY_METHOD,
+        "historical_feature_digest": digest,
+        "feature_table_sha256_at_freeze": sha256_file(FEATURES),
+        "script_sha256_at_freeze": sha256_file(__file__),
+        "pipeline_script_sha256": sha256_file(mp.__file__),
+        "v1_frozen_json_sha256": v1_frozen_sha,
+        "v1_student_sha256": v1_student_sha,
+    }
+    note = {
+        "schema": "mod25_forward_q/v1_rerelease_note/1",
+        "enrollment_version": V1,
+        "written_at_utc": enrolled_at.isoformat(),
+        "reason": RERELEASE_REASON,
+        "rerelease_raw_snapshot": RERELEASE_SNAPSHOT,
+        "prior_raw_snapshot": PRIOR_SNAPSHOT,
+        "tagged_from_week": RERELEASE_FIRST_WEEK,
+        "affected_run_files": [
+            p.name
+            for p in sorted(RUNS_DIR.glob("*.json"))
+            if week_of_run(p) >= RERELEASE_FIRST_WEEK
+        ],
+        "rows_rewritten": False,
+        "frozen_json_sha256": v1_frozen_sha,
+        "student_sha256": v1_student_sha,
+        "historical_feature_digest": digest,
+        "scoring": f"{V1} Weeks 4-{RERELEASE_FIRST_WEEK - 1}, {V1} Weeks {RERELEASE_FIRST_WEEK}-{fl.LAST_WEEK} (re-released inputs) and {V2} Weeks {V2_FIRST_WEEK}-{fl.LAST_WEEK} are reported as separate rows of the {LOOK_FAMILY} family",  # noqa: E501
+    }
+    with open(FROZEN_V2_JSON, "x") as handle:
+        handle.write(json.dumps(frozen, indent=1))
+    with open(V1_NOTE_JSON, "x") as handle:
+        handle.write(json.dumps(note, indent=1))
+    print(
+        json.dumps(
+            {
+                "frozen_v2": str(FROZEN_V2_JSON),
+                "frozen_v2_sha256": sha256_file(FROZEN_V2_JSON),
+                "student_v2_sha256": frozen["student"]["sha256"],
+                "v1_frozen_json_sha256": sha256_file(FROZEN_JSON),
+                "v1_note": str(V1_NOTE_JSON),
+                "student": frozen["student"],
+                "combination": frozen["combination"],
+                "digest_sha256": digest["sha256"],
+                "raw_snapshot_for_fit": frozen["raw_snapshot_for_fit"],
+                "affected_run_files": note["affected_run_files"],
+            },
+            indent=1,
+        )
+    )
+
+
 def load_frozen():
     frozen = json.loads(FROZEN_JSON.read_text())
     if sha256_file(STUDENT_NPZ) != frozen["student"]["sha256"]:
         raise SystemExit("student file hash differs from the frozen record")
     return frozen
+
+
+def load_enrollment(version):
+    if version == V1:
+        guard = (
+            json.loads(V1_NOTE_JSON.read_text())["historical_feature_digest"]
+            if V1_NOTE_JSON.exists()
+            else None
+        )
+        return load_frozen(), load_student(STUDENT_NPZ), guard, FROZEN_JSON, RUNS_DIR
+    frozen = json.loads(FROZEN_V2_JSON.read_text())
+    if sha256_file(STUDENT_V2_NPZ) != frozen["student"]["sha256"]:
+        raise SystemExit(f"{V2} student file hash differs from the frozen record")
+    return (
+        frozen,
+        load_student(STUDENT_V2_NPZ),
+        frozen["historical_feature_digest"],
+        FROZEN_V2_JSON,
+        RUNS_V2_DIR,
+    )
 
 
 def market_frame(since_stamp=MARKET_FIRST_STAMP):
@@ -294,8 +566,20 @@ def market_frame(since_stamp=MARKET_FIRST_STAMP):
         quotes = folder / "quotes.parquet"
         if not quotes.exists():
             continue
-        q = pd.read_parquet(quotes, columns=["observed_at_utc", "nflverse_game_id", "market", "outcome_side", "line", "bookmaker_key"])
-        q = q.loc[q["market"].eq("spreads") & q["outcome_side"].eq("HOME") & q["nflverse_game_id"].notna()]
+        q = pd.read_parquet(
+            quotes,
+            columns=[
+                "observed_at_utc",
+                "nflverse_game_id",
+                "market",
+                "outcome_side",
+                "line",
+                "bookmaker_key",
+            ],
+        )
+        q = q.loc[
+            q["market"].eq("spreads") & q["outcome_side"].eq("HOME") & q["nflverse_game_id"].notna()
+        ]
         if not q.empty:
             parts.append(q)
     if not parts:
@@ -319,44 +603,31 @@ def side_of(p):
     return fl.side_of(p)
 
 
-def record(week, now):
-    frozen = load_frozen()
-    cols, coef, intercept, _, _, rm, rs = load_student()
-    features = pd.read_parquet(FEATURES)
-    features["gameday"] = pd.to_datetime(features["gameday"])
-    target = fl.week_frame(features, week)
-    if target.empty:
-        raise SystemExit(f"no {SEASON} week {week} games in the feature table")
-    refused = []
-    eligible = []
-    for row in target.itertuples():
-        if pd.notna(row.result):
-            refused.append({"game_id": row.game_id, "reason": "outcome_present"})
-        elif now >= row.deadline:
-            refused.append({"game_id": row.game_id, "reason": "past_deadline"})
-        else:
-            eligible.append(row.game_id)
-    if not eligible:
-        print(json.dumps({"week": week, "logged": [], "refused": refused}, indent=1))
-        return
-    merged = with_distilled(features, cols, coef, intercept, rm, rs)
-    full = FULL_COLS
-    comb_cols = full + ["distilled_margin", "season"]
+def write_enrollment(version, plan, week, ctx):
+    frozen, student, frozen_path, runs_dir, merged = plan  # noqa: RUF059
     c = frozen["combination"]
 
     def factory(base_cols, orig, kw):
         return FrozenTwoStage(base_cols, orig, kw, c["w"], c["qbar"], c["bbar"])
 
-    base_pred, base_discrete = score_week(merged, week, list(BASE_COLS), None)
-    comb_pred, comb_discrete = score_week(merged, week, comb_cols, factory)
-    folder, served = fl.served_forecast(week)
-    served = served.set_index("game_id") if served is not None else None
-    market = market_frame()
+    comb_pred, comb_discrete = score_week(
+        merged,
+        week,
+        [*FULL_COLS, "distilled_margin", "season"],
+        factory,
+    )
+    base_pred = ctx["base_pred"]
+    served = ctx["served"]
+    refused = list(ctx["refused"])
     recorded = pd.Timestamp(datetime.now(UTC))
-    tgt = target.set_index("game_id")
+    tgt = ctx["target"].set_index("game_id")
     feat_idx = merged.set_index("game_id")
+    tags = {
+        "enrollment_version": version,
+        "scored_on_rereleased_inputs": version == V1 and week >= RERELEASE_FIRST_WEEK,
+    }
     rows = []
-    for game_id in eligible:
+    for game_id in ctx["eligible"]:
         meta = tgt.loc[game_id]
         if recorded >= meta["deadline"]:
             refused.append({"game_id": game_id, "reason": "past_deadline_at_write"})
@@ -365,7 +636,7 @@ def record(week, now):
         dm = float(feat_idx.loc[game_id, "distilled_margin"])
         bp = float(base_pred.loc[game_id, "home_cover_probability"])
         cp = float(comb_pred.loc[game_id, "home_cover_probability"])
-        mline, mseen = market_as_of(market, game_id, recorded)
+        mline, mseen = market_as_of(ctx["market"], game_id, recorded)
         row = {
             "game_id": game_id,
             "season": SEASON,
@@ -383,6 +654,7 @@ def record(week, now):
             "combined_home_cover_probability": cp,
             "combined_side": side_of(cp),
             "q_side": "HOME" if dm - pool_line > 0 else ("AWAY" if dm - pool_line < 0 else "PASS"),
+            **tags,
         }
         if served is not None and game_id in served.index:
             sp = float(served.loc[game_id, "home_cover_probability"])
@@ -390,39 +662,136 @@ def record(week, now):
             row["raw_side"] = side_of(sp)
         rows.append(row)
     if not rows:
-        print(json.dumps({"week": week, "logged": [], "refused": refused}, indent=1))
-        return
+        return {"enrollment_version": version, "logged": [], "refused": refused}
     payload = {
-        "schema": "mod25_forward_q/1",
+        "schema": "mod25_forward_q/1" if version == V1 else "mod25_forward_q/2",
+        **tags,
         "season": SEASON,
         "week": week,
         "recorded_at_utc": recorded.isoformat(),
         "hashes": {
             "script_sha256": sha256_file(__file__),
-            "frozen_json_sha256": sha256_file(FROZEN_JSON),
+            "frozen_json_sha256": sha256_file(frozen_path),
             "student_sha256": frozen["student"]["sha256"],
             "feature_table_sha256": sha256_file(FEATURES),
+            "historical_feature_sha256": ctx["digest"]["sha256"],
         },
         "frozen_w": c["w"],
-        "discrete_lattice_read": {"base": base_discrete, "combined": comb_discrete},
-        "served_forecast_dir": None if folder is None else folder.name,
+        "discrete_lattice_read": {"base": ctx["base_discrete"], "combined": comb_discrete},
+        "served_forecast_dir": None if ctx["folder"] is None else ctx["folder"].name,
         "refused": refused,
         "rows": rows,
     }
-    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    if tags["scored_on_rereleased_inputs"]:
+        payload["rerelease_note"] = V1_NOTE_JSON.name
+        payload["rerelease_raw_snapshot"] = RERELEASE_SNAPSHOT
+    runs_dir.mkdir(parents=True, exist_ok=True)
     stamp = recorded.strftime("%Y%m%dT%H%M%SZ")
-    path = RUNS_DIR / f"{SEASON}-week-{week:02d}-{stamp}.json"
+    infix = "" if version == V1 else f"{V2}-"
+    path = runs_dir / f"{SEASON}-week-{week:02d}-{infix}{stamp}.json"
     with open(path, "x") as handle:
         handle.write(json.dumps(payload, indent=1, default=str))
-    print(json.dumps({"path": str(path), "logged": [r["game_id"] for r in rows], "refused": refused}, indent=1))
+    return {
+        "enrollment_version": version,
+        "path": str(path),
+        "logged": [r["game_id"] for r in rows],
+        "refused": refused,
+    }
 
 
-def canonical_rows():
+def record(week, now):
+    features = pd.read_parquet(FEATURES)
+    features["gameday"] = pd.to_datetime(features["gameday"])
+    target = fl.week_frame(features, week)
+    if target.empty:
+        raise SystemExit(f"no {SEASON} week {week} games in the feature table")
+    refused = []
+    eligible = []
+    for row in target.itertuples():
+        if pd.notna(row.result):
+            refused.append({"game_id": row.game_id, "reason": "outcome_present"})
+        elif now >= row.deadline:
+            refused.append({"game_id": row.game_id, "reason": "past_deadline"})
+        else:
+            eligible.append(row.game_id)
+    if not eligible:
+        print(json.dumps({"week": week, "logged": [], "refused": refused}, indent=1))
+        return
+    digest = historical_digest(features)
+    versions = [V1] + ([V2] if week >= V2_FIRST_WEEK else [])
+    plans = {}
+    blocked = []
+    held = []
+    for version in versions:
+        if version == V2 and V2_HOLD_JSON.exists():
+            held.append(f"{V2}: on hold, no {V2} rows written; see {V2_HOLD_JSON.name}")
+            continue
+        if version == V2 and not FROZEN_V2_JSON.exists():
+            blocked.append(
+                f"{V2}: not enrolled; run --freeze-v2 before the first Week {V2_FIRST_WEEK} kickoff"
+            )
+            continue
+        frozen, student, guard, frozen_path, runs_dir = load_enrollment(version)
+        why = digest_refusal(digest, guard, version)
+        if why:
+            blocked.append(why)
+            continue
+        cols, coef, intercept, _, _, rm, rs = student
+        plans[version] = (
+            frozen,
+            student,
+            frozen_path,
+            runs_dir,
+            with_distilled(features, cols, coef, intercept, rm, rs),
+        )
+    written = []
+    if plans:
+        first = next(iter(plans.values()))
+        base_pred, base_discrete = score_week(first[4], week, list(BASE_COLS), None)
+        folder, served = fl.served_forecast(week)
+        ctx = {
+            "base_pred": base_pred,
+            "base_discrete": base_discrete,
+            "folder": folder,
+            "served": served.set_index("game_id") if served is not None else None,
+            "market": market_frame(),
+            "target": target,
+            "eligible": eligible,
+            "refused": refused,
+            "digest": digest,
+        }
+        for version, plan in plans.items():
+            written.append(write_enrollment(version, plan, week, ctx))
+    print(
+        json.dumps(
+            {
+                "week": week,
+                "written": written,
+                "held_enrollments": held,
+                "refused_enrollments": blocked,
+            },
+            indent=1,
+        )
+    )
+    if blocked:
+        raise SystemExit("write refused: " + " | ".join(blocked))
+
+
+def canonical_rows(runs_dir=RUNS_DIR):
     log = []
-    for path in sorted(RUNS_DIR.glob("*.json")):
+    for path in sorted(runs_dir.glob("*.json")):
         payload = json.loads(path.read_text())
+        version = payload.get("enrollment_version", V1)
         for row in payload["rows"]:
-            log.append({**row, "run_file": path.name})
+            tagged = version == V1 and int(row["week"]) >= RERELEASE_FIRST_WEEK
+            log.append(
+                {
+                    **row,
+                    "run_file": path.name,
+                    "enrollment_version": version,
+                    "scored_on_rereleased_inputs": tagged,
+                }
+            )
     if not log:
         return pd.DataFrame(), 0
     df = pd.DataFrame(log)
@@ -438,12 +807,37 @@ def mean_ci(values):
     v = np.asarray(values, float)
     if len(v) == 0:
         return {"n": 0}
-    return {"n": int(len(v)), "mean": float(v.mean()), "share_toward": float((v > 0).mean()), "share_away": float((v < 0).mean())}
+    return {
+        "n": len(v),
+        "mean": float(v.mean()),
+        "share_toward": float((v > 0).mean()),
+        "share_away": float((v < 0).mean()),
+    }
+
+
+def line_values(canon, market, now):
+    values = {"q_side": [], "base_side": [], "combined_side": []}
+    for row in canon.itertuples():
+        if row.kickoff > now:
+            continue
+        close, _ = market_as_of(market, row.game_id, row.kickoff)
+        if close is None:
+            continue
+        move = close - row.pool_line
+        for key, side in (
+            ("q_side", row.q_side),
+            ("base_side", row.base_side),
+            ("combined_side", row.combined_side),
+        ):
+            if side in ("HOME", "AWAY"):
+                values[key].append(move if side == "HOME" else -move)
+    return {k: mean_ci(v) for k, v in values.items()}
 
 
 def status():
     features = pd.read_parquet(FEATURES, columns=["game_id", "season", "week", "kickoff"])
-    canon, n_rows = canonical_rows()
+    canon_v1, n_v1 = canonical_rows(RUNS_DIR)
+    canon_v2, n_v2 = canonical_rows(RUNS_V2_DIR)
     now = pd.Timestamp(datetime.now(UTC))
     coverage = []
     for week in range(fl.FIRST_WEEK, fl.LAST_WEEK + 1):
@@ -451,41 +845,75 @@ def status():
         if sub.empty:
             coverage.append({"week": week, "games": 0})
             continue
-        done = canon.loc[canon["week"].eq(week)] if not canon.empty else canon
-        coverage.append(
-            {
-                "week": week,
-                "games": len(sub),
-                "logged_games": int(len(done)),
-                "already_kicked_off": int(pd.to_datetime(sub["kickoff"], utc=True).le(now).sum()),
-            }
+        entry = {
+            "week": week,
+            "games": len(sub),
+            "already_kicked_off": int(pd.to_datetime(sub["kickoff"], utc=True).le(now).sum()),
+        }
+        for version, canon in ((V1, canon_v1), (V2, canon_v2)):
+            entry[f"logged_games_{version}"] = (
+                0 if canon.empty else int(canon["week"].eq(week).sum())
+            )
+        coverage.append(entry)
+    groups = {}
+    if not canon_v1.empty:
+        tagged = canon_v1["scored_on_rereleased_inputs"].astype(bool)
+        groups[f"{V1}_weeks_{fl.FIRST_WEEK}_{RERELEASE_FIRST_WEEK - 1}_original_inputs"] = (
+            canon_v1.loc[~tagged]
         )
-    out = {"coverage": coverage, "logged_rows_before_deadline": n_rows, "canonical_games": 0 if canon.empty else len(canon)}
-    if not canon.empty:
+        groups[f"{V1}_weeks_{RERELEASE_FIRST_WEEK}_{fl.LAST_WEEK}_rereleased_inputs"] = (
+            canon_v1.loc[tagged]
+        )
+    if not canon_v2.empty:
+        groups[f"{V2}_weeks_{V2_FIRST_WEEK}_{fl.LAST_WEEK}"] = canon_v2
+    enrollments = {
+        V1: {
+            "frozen_sha256": sha256_file(FROZEN_JSON),
+            "first_week": fl.FIRST_WEEK,
+            "rerelease_note": V1_NOTE_JSON.name if V1_NOTE_JSON.exists() else None,
+        }
+    }
+    if FROZEN_V2_JSON.exists():
+        enrollments[V2] = {
+            "frozen_sha256": sha256_file(FROZEN_V2_JSON),
+            "first_week": V2_FIRST_WEEK,
+            "on_hold": V2_HOLD_JSON.exists(),
+        }
+    out = {
+        "look_family": LOOK_FAMILY,
+        "looks_in_family": len(enrollments),
+        "pooling": "enrollments and the re-released-input v1 rows are reported separately; any pooled read must be declared and counted as a further look",  # noqa: E501
+        "enrollments": enrollments,
+        "coverage": coverage,
+        "logged_rows_before_deadline": {V1: n_v1, V2: n_v2},
+        "canonical_games": {k: len(v) for k, v in groups.items()},
+    }
+    if groups:
         market = market_frame()
-        values = {"q_side": [], "base_side": [], "combined_side": []}
-        for row in canon.itertuples():
-            if row.kickoff > now:
-                continue
-            close, _ = market_as_of(market, row.game_id, row.kickoff)
-            if close is None:
-                continue
-            move = close - row.pool_line
-            for key, side in (("q_side", row.q_side), ("base_side", row.base_side), ("combined_side", row.combined_side)):
-                if side in ("HOME", "AWAY"):
-                    values[key].append(move if side == "HOME" else -move)
-        out["line_value_pool_to_close_toward_side_points"] = {k: mean_ci(v) for k, v in values.items()}
+        out["line_value_pool_to_close_toward_side_points"] = {
+            k: line_values(v, market, now) for k, v in groups.items()
+        }
     print(json.dumps(out, indent=1))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Forward log of the MOD-25 distilled-student q term")
+    parser = argparse.ArgumentParser(
+        description="Forward log of the MOD-25 distilled-student q term"
+    )
     parser.add_argument("--week", type=int, default=None)
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--freeze", action="store_true")
+    parser.add_argument(
+        "--freeze-v2",
+        action="store_true",
+        help="enroll v2: refit the declared recipe on the current table before the first Week 14 kickoff",  # noqa: E501
+    )
     args = parser.parse_args()
     if args.freeze:
         cmd_freeze(args)
+        return
+    if args.freeze_v2:
+        cmd_freeze_v2()
         return
     if args.status:
         status()

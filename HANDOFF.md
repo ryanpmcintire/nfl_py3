@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-09T13:46:58.482056+00:00`
+Refreshed at: `2026-12-09T13:52:53.383046+00:00`
 
 ## Start here
 
@@ -21,29 +21,29 @@ Refreshed at: `2026-12-09T13:46:58.482056+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `874588cb4116` — Republish the site with the latest settled results
-- Pending change set: 419 paths
-  - `M  CURRENT_PREDICTIONS.md`
-  - `M  HANDOFF.md`
-  - ` M README.md`
-  - `M  ROADMAP.md`
-  - `M  docs/agent_workflow.md`
-  - `M  docs/findings.html`
-  - `M  docs/history.html`
-  - `M  docs/index.html`
-  - `M  docs/lanes/README.md`
-  - `M  docs/lanes/armb-forward-log.md`
-  - `M  docs/lanes/backlog-all-2026-12-04.md`
-  - `R  docs/lanes/week13-tuesday-2026-12-01.md -> docs/lanes/done/week13-tuesday-2026-12-01.md`
-  - `A  docs/lanes/epa-rerelease-exposure-2026-12-09.md`
-  - `M  docs/lanes/mod23-unit10b-draft-capital-v2.md`
-  - `M  docs/lanes/pool-standing-refresh.md`
-  - `A  docs/lanes/week14-wednesday-2026-12-09.md`
+- Baseline commit: `9027687746c1` — Lock and publish Week 14, restore the player-arrest member, and repair the refresh chain
+- Pending change set: 397 paths
+  - `A  docs/lanes/epa-scale-mismatch-served-2026-12-09.md`
+  - `M  docs/lanes/g55-u7-forward-logger-2026-11-21.md`
+  - `M  docs/lanes/mod25-pipeline.md`
+  - `M  docs/lanes/week14-wednesday-2026-12-09.md`
   - ` M docs/lead64_freshness_audit.md`
-  - `M  docs/model.html`
-  - `M  docs/move_reasons.json`
-  - `A  registry/studies/combined_vs_raw_2026_v12.json`
-  - ...and 399 more
+  - ` M scripts/eng54_served_regrade.py`
+  - ` M scripts/futures_anchor.py`
+  - `M  scripts/g55_s_all_v2_forward.py`
+  - ` M scripts/lead102_blinded_read.py`
+  - ` M scripts/lead76_rule_prior.py`
+  - ` M scripts/lead89_stage_features.py`
+  - ` M scripts/mod23_unit10b.py`
+  - ` M scripts/mod23_unit10r_wide.py`
+  - ` M scripts/mod23_unit6b.py`
+  - ` M scripts/mod23_unit8.py`
+  - ` M scripts/mod23_unit8_span.py`
+  - ` M scripts/mod23_unit9b.py`
+  - ` M scripts/mod24_u1.py`
+  - ` M scripts/mod24_u2.py`
+  - ` M scripts/mod24_u2b.py`
+  - ...and 377 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
