@@ -119,6 +119,16 @@ def backup(binary: str, env: dict[str, str], sources: list[str], *, timeout: int
     return summary[-1] if summary else f"backup exit {result.returncode}"
 
 
+def clear_stale_locks(binary: str, env: dict[str, str]) -> None:
+    result = run(binary, ["unlock"], env, timeout=300)
+    if result.returncode != 0:
+        raise failure("unlock", result)
+    lines = [line.strip() for line in (result.stdout + result.stderr).splitlines() if line.strip()]
+    removed = [line for line in lines if "removed" in line.lower()]
+    if removed:
+        log(f"UNLOCK {removed[-1]}")
+
+
 def forget_and_prune(binary: str, env: dict[str, str]) -> None:
     result = run(binary, ["forget", *RETENTION, "--prune"], env, timeout=1800)
     if result.returncode != 0:
@@ -192,6 +202,7 @@ def main(argv: list[str] | None = None) -> int:
             raise failure("init", init)
         log(f"INIT {REPOSITORY}")
 
+    clear_stale_locks(binary, env)
     summary = backup(binary, env, args.sources, timeout=args.timeout)
     if not args.no_prune:
         forget_and_prune(binary, env)

@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-09T14:45:47.024165+00:00`
+Refreshed at: `2026-12-09T17:50:04.154228+00:00`
 
 ## Start here
 
@@ -21,19 +21,18 @@ Refreshed at: `2026-12-09T14:45:47.024165+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `075a826c9ac2` — Carry completed-season team stats at ingest, fix the QB tie-break, refit Week 14
-- Pending change set: 405 paths
-  - `M  docs/lanes/armb-forward-log.md`
-  - `M  docs/lanes/g55-u7-forward-logger-2026-11-21.md`
-  - `M  docs/lanes/mod23-unit10b-draft-capital-v2.md`
-  - `M  docs/lanes/mod25-pipeline.md`
-  - `M  docs/lanes/week14-wednesday-2026-12-09.md`
+- Baseline commit: `86c13d812c5a` — Put the frozen forward logs back on the repaired feature table
+- Pending change set: 409 paths
+  - ` M CURRENT_PREDICTIONS.md`
+  - ` M README.md`
+  - ` M docs/findings.html`
+  - ` M docs/history.html`
+  - ` M docs/index.html`
+  - `M  docs/lanes/backup-offsite-timeout.md`
   - ` M docs/lead64_freshness_audit.md`
-  - `M  scripts/armb_forward_log.py`
-  - `M  scripts/draftcap_forward_log.py`
+  - ` M docs/model.html`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
-  - `M  scripts/g55_s_all_v2_forward.py`
   - ` M scripts/lead102_blinded_read.py`
   - ` M scripts/lead76_rule_prior.py`
   - ` M scripts/lead89_stage_features.py`
@@ -43,7 +42,8 @@ Refreshed at: `2026-12-09T14:45:47.024165+00:00`
   - ` M scripts/mod23_unit8.py`
   - ` M scripts/mod23_unit8_span.py`
   - ` M scripts/mod23_unit9b.py`
-  - ...and 385 more
+  - ` M scripts/mod24_u1.py`
+  - ...and 389 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -52,18 +52,18 @@ trust live Git output after checkout.
 ## Current model evidence
 
 - Status: **SYNCHRONIZED**; linked artifacts present: **true**
-- Model ID: `6dd005a2056fdc36`
+- Model ID: `0235ca68f5d1b4b6`
 - Method/profile/regressor/alpha/calibration: `market_residual` / `weak_stack` / `ridge` / `10.0` / `none`
-- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.36%** on **1,537 games** (`opener_evaluation/20261209T142120Z`)
+- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.36%** on **1,537 games** (`opener_evaluation/20261209T171435Z`)
 - Promoted player-arrest policy component (opener-graded): **53.76%** versus **53.36%** on **1,503 games** (+0.399 accuracy points; `probability_positive=0.8562`); the live card combines this with the coach component in one fitted calibrated probability, while paired prospective tracking continues
 - Secondary close-grade historical classification: **1,195 / 2,268 (52.69%)**
-- Linked forecast: **2026 Week 14**, created `2026-12-09T14:17:57.319901+00:00`
+- Linked forecast: **2026 Week 14**, created `2026-12-09T17:11:16.818553+00:00`
 
 The 52.69% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `6dd005a2056fdc36`, published `2026-12-09T14:28:52.054283+00:00`. It is an early, mutable research preview.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `0235ca68f5d1b4b6`, published `2026-12-09T17:20:23.130779+00:00`. It is an early, mutable research preview.
 
 ## Local reproducibility inventory
 
