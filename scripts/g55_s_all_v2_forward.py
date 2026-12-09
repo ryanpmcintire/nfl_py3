@@ -95,8 +95,10 @@ V2_REASON = (
     "earlier values. v2 is the same declared recipe refit on the revised table, logged beside v1 "
     f"for Weeks {V2_FIRST_WEEK}-{LAST_WEEK} and never pooled with it."
 )
-V2_HOLD_NOTE = OUT / "frozen_v2_hold.json"
+V2_WITHDRAWN = OUT / "frozen_v2_withdrawn.json"
 V1_INPUTS_DIGEST = OUT / "v1_inputs_digest.json"
+SERVED_MANIFEST = SERVED_FEATURES.with_suffix(".manifest.json")
+RESTORED_HISTORY = "carried_from_baseline"
 
 
 def sha_file(path):
@@ -436,10 +438,10 @@ def write_rerelease_note(stamp):
         "written_at_utc": stamp,
         "enrollment_version": V1,
         "rerelease_snapshot": RERELEASE_SNAPSHOT,
-        "rule": f"every v1 row from Week {RERELEASED_FROM_WEEK} on is scored on re-released "
-        "inputs; the files below were written before the tag existed and are not rewritten. The "
-        "first feature rebuild on the re-released pull happened by 2026-12-03 19:10 ET; its exact "
-        "time is not determined, so every Week 13 file is listed.",
+        "rule": "a v1 row is tagged by the input state of its run; the files below were written "
+        "on re-released inputs before the tag existed and are not rewritten. The first feature "
+        "rebuild on the re-released pull happened by 2026-12-03 19:10 ET; its exact time is not "
+        f"determined, so every Week {RERELEASED_FROM_WEEK} file is listed.",
         "files": files,
     }
     RERELEASE_NOTE.write_text(json.dumps(note, indent=1), encoding="utf-8")
@@ -448,6 +450,8 @@ def write_rerelease_note(stamp):
 
 def freeze_v2(stamp):
     now = pd.Timestamp(datetime.now(UTC))
+    if V2_WITHDRAWN.is_file():
+        raise SystemExit(f"enrollment v2 is withdrawn ({V2_WITHDRAWN.name}); nothing frozen")
     if FROZEN_V2.exists() or FROZEN_V2_JSON.exists():
         raise SystemExit("enrollment v2 is already frozen; frozen files are never overwritten")
     kickoff = pd.Timestamp(week_games(schedules(), V2_FIRST_WEEK)["kickoff"].min())
@@ -831,11 +835,38 @@ def card_now(week, now):
     return dict(zip(last["game_id"].astype(str), home.astype(float), strict=True))
 
 
+def raw_inputs():
+    doc = json.loads(SERVED_MANIFEST.read_text(encoding="utf-8"))
+    snapshot = doc["source_snapshots"]["source_snapshot"]["snapshot_id"]
+    manifest = DATA / "raw" / snapshot / "manifest.json"
+    block = (
+        json.loads(manifest.read_text(encoding="utf-8")).get("team_stats_history", {})
+        if manifest.is_file()
+        else {}
+    )
+    return {
+        "raw_snapshot": snapshot,
+        "team_stats_history": block.get("history"),
+        "team_stats_history_baseline": block.get("baseline_snapshot_id"),
+    }
+
+
+def inputs_rereleased(raw, digest, accepted):
+    upstream = (
+        raw["raw_snapshot"] >= RERELEASE_SNAPSHOT and raw["team_stats_history"] != RESTORED_HISTORY
+    )
+    if upstream or accepted is None:
+        return True
+    if digest != accepted["accepted_history_feature_digest"]:
+        return True
+    return bool(accepted.get("inputs_rereleased", True))
+
+
 def enrollment_v2(week, dry):
-    if not dry and week < V2_FIRST_WEEK:
+    if V2_WITHDRAWN.is_file():
+        print(f"v2 withdrawn ({V2_WITHDRAWN.name}); no v2 row written")
         return None, None
-    if V2_HOLD_NOTE.is_file():
-        print(f"v2 on hold ({V2_HOLD_NOTE.name}); no v2 rows written")
+    if not dry and week < V2_FIRST_WEEK:
         return None, None
     if not (FROZEN_V2.is_file() and FROZEN_V2_JSON.is_file()):
         return None, f"week {week} refused for v2: enrollment v2 is not frozen"
@@ -873,23 +904,26 @@ def cmd_pregame(a):
         return
     digest = history_digest(model_columns(frozen))[0]
     accepted = (
-        json.loads(V1_INPUTS_DIGEST.read_text(encoding="utf-8"))["accepted_history_feature_digest"]
+        json.loads(V1_INPUTS_DIGEST.read_text(encoding="utf-8"))
         if V1_INPUTS_DIGEST.is_file()
         else None
     )
-    if week >= RERELEASED_FROM_WEEK and digest != accepted:
+    accepted_digest = accepted["accepted_history_feature_digest"] if accepted else None
+    if week >= RERELEASED_FROM_WEEK and digest != accepted_digest:
         raise SystemExit(
             f"v1 refused: historical feature digest {digest} differs from the accepted digest "
-            f"{accepted} in {V1_INPUTS_DIGEST.name}; the inputs were re-released or rebuilt"
+            f"{accepted_digest} in {V1_INPUTS_DIGEST.name}; the inputs were re-released or rebuilt"
         )
     v2, refusal = enrollment_v2(week, a.dry)
     capture = load_splash_capture(DATA, SEASON, week)
     lines = splash_decision_lines(capture) if capture is not None else {}
     card = card_now(week, now)
+    raw = raw_inputs()
     tags = {
         "enrollment_version": V1,
-        "inputs_rereleased": week >= RERELEASED_FROM_WEEK,
+        "inputs_rereleased": inputs_rereleased(raw, digest, accepted),
         "history_feature_digest": digest,
+        **raw,
     }
     write_log(frozen, frozen_sha, tags, load_u8(), games, week, now, lines, card, a.dry)
     if v2 is not None:
@@ -904,6 +938,8 @@ def cmd_pregame(a):
 
 
 def write_log(frozen, frozen_sha, tags, u8_frozen, games, week, now, lines, card, dry):
+    if tags["enrollment_version"] == V2 and V2_WITHDRAWN.is_file():
+        raise SystemExit(f"v2 refused: enrollment withdrawn ({V2_WITHDRAWN.name})")
     terms, info = servable_terms(frozen, games, week, now)
     served = pd.read_parquet(SERVED_FEATURES)
     served = served.loc[served["game_id"].astype(str).isin(set(games["game_id"]))].copy()
@@ -1036,10 +1072,18 @@ def v2_sha():
     return sha if sha == doc["frozen_sha256"] else None
 
 
+def rerelease_listed():
+    if not RERELEASE_NOTE.is_file():
+        return set()
+    note = json.loads(RERELEASE_NOTE.read_text(encoding="utf-8"))
+    return {entry["file"] for entry in note["files"]}
+
+
 def admissible_rows(folder, sha, version, first_week, u8_sha):
     rows = []
     if sha is None:
         return rows
+    listed = rerelease_listed()
     for f in sorted(folder.glob(f"{SEASON}_week*_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         if d["frozen_sha256"] != sha or not first_week <= d["week"] <= LAST_WEEK:
@@ -1049,9 +1093,7 @@ def admissible_rows(folder, sha, version, first_week, u8_sha):
         made = stamp_time(d["created_at_utc"])
         mtime = pd.Timestamp(f.stat().st_mtime, unit="s", tz="UTC")
         u8_file = u8_sha is not None and d.get("u8_sha256") == u8_sha
-        tagged = bool(
-            d.get("inputs_rereleased", version == V1 and d["week"] >= RERELEASED_FROM_WEEK)
-        )
+        tagged = bool(d["inputs_rereleased"]) if "inputs_rereleased" in d else f.name in listed
         for g in d["games"]:
             cut = min(pd.Timestamp(g["kickoff_utc"]), pd.Timestamp(g["pick_deadline_utc"]))
             if made < cut and mtime < cut and g["arm_home_probability"] is not None:
@@ -1069,29 +1111,37 @@ def admissible_rows(folder, sha, version, first_week, u8_sha):
 
 
 def cmd_score(a):
-    shas = {V1: sha_file(FROZEN) if FROZEN.is_file() else None, V2: v2_sha()}
+    withdrawn = (
+        json.loads(V2_WITHDRAWN.read_text(encoding="utf-8")) if V2_WITHDRAWN.is_file() else None
+    )
+    shas = {V1: sha_file(FROZEN) if FROZEN.is_file() else None, V2: None if withdrawn else v2_sha()}
     _coefs, u8_sha = load_u8()
     found = {
         V1: admissible_rows(OUT, shas[V1], V1, FIRST_WEEK, u8_sha),
         V2: admissible_rows(OUT / V2, shas[V2], V2, V2_FIRST_WEEK, None),
     }
-    if not any(found.values()):
-        print("no admissible forward rows yet; nothing graded")
-        return
-    sch = schedules().set_index("game_id")
     report = {
         "family": u3.FAMILY,
         "looks": {
-            V1: f"declared look, Weeks {FIRST_WEEK}-{LAST_WEEK}; rows from Week "
-            f"{RERELEASED_FROM_WEEK} on scored on re-released inputs",
-            V2: "frozen on hold (mixed EPA scales); no rows; not a look"
-            if V2_HOLD_NOTE.is_file()
+            V1: f"declared look, Weeks {FIRST_WEEK}-{LAST_WEEK}; each row is tagged by the input "
+            "state of its run and the look is reported whole and split by inputs",
+            V2: "withdrawn before any Week 14 kickoff; never scored; not a look"
+            if withdrawn
             else f"added look in the same family, Weeks {V2_FIRST_WEEK}-{LAST_WEEK}, refit on "
             "the re-released table",
         },
         "pooled": False,
     }
+    if withdrawn:
+        report[V2] = {"status": "withdrawn", **withdrawn}
+    if not any(found.values()):
+        print(json.dumps(report, indent=1))
+        print("no admissible forward rows yet; nothing graded")
+        return
+    sch = schedules().set_index("game_id")
     for version, rows in found.items():
+        if version == V2 and withdrawn:
+            continue
         if not rows:
             report[version] = "no admissible rows"
             continue
@@ -1105,7 +1155,7 @@ def cmd_score(a):
         if version == V1:
             tagged = t["inputs_rereleased"].astype(bool)
             part["by_inputs"] = {
-                "earlier_inputs": grade(t.loc[~tagged]) if (~tagged).any() else "none",
+                "original_or_restored_inputs": grade(t.loc[~tagged]) if (~tagged).any() else "none",
                 "rereleased_inputs": grade(t.loc[tagged]) if tagged.any() else "none",
             }
             t8 = settle(every.loc[every["u8_ok"]], sch)

@@ -11,19 +11,20 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import mod23_unit3 as u3
-import mod24_forward_log as M
+import mod23_unit3 as u3  # noqa: E402
+import mod24_forward_log as M  # noqa: E402
 
-from nfl_ats import clv
-from nfl_ats.cli_commands.prediction import (
+from nfl_ats import clv  # noqa: E402
+from nfl_ats.cli_commands.prediction import (  # noqa: E402
     MarginPredictRequest,
     _key_line_policy,
     _served_discrete_push_read,
     _served_home_side_offsets,
     _with_discrete_fallback,
 )
-from nfl_ats.constants import DEFAULT_MIN_TRAIN_GAMES, FEATURE_SETS
-from nfl_ats.outcomes import score_outcome_week
+from nfl_ats.constants import DEFAULT_MIN_TRAIN_GAMES, FEATURE_SETS  # noqa: E402
+from nfl_ats.outcomes import score_outcome_week  # noqa: E402
+from nfl_ats.snapshots import latest_snapshot  # noqa: E402
 
 UNIT_PATH = HERE / "mod23_unit10b.py"
 U = {"__file__": str(UNIT_PATH), "__name__": "mod23_unit10b_forward"}
@@ -38,6 +39,27 @@ FROZEN_VERSION = 2
 SEASON = M.SEASON
 FIRST_WEEK = 7
 LAST_WEEK = 18
+SUPERSEDED = ((1, FROZEN_V1_PATH), (FROZEN_VERSION, FROZEN_PATH))
+ENROLLMENT_VERSION = 3
+ENROLLMENT_FIRST_WEEK = 14
+ENROLLMENT_FROZEN_PATH = OUT_DIR / f"frozen_v{ENROLLMENT_VERSION}.json"
+ENROLLMENT_RUNS_DIR = RUNS_DIR / f"v{ENROLLMENT_VERSION}"
+ENROLLMENT_REASON = (
+    "the 2026-11-24 weak_stack rebuild moved 2013-2025 feature rows: _debut_qb_fill in "
+    "src/nfl_ats/players.py sorted quarterback games by dropbacks alone with an unstable sort, "
+    "17 historical team-games tie on dropbacks, and adding 2026 weeks reordered them, which moved "
+    "three quarterback starter columns on about 25 past games; the arm refit then differed from "
+    f"the v{FROZEN_VERSION} frozen set and the unchanged allclose guard refused every run from "
+    "2026-11-26 19:15 ET. The tie-break was fixed on 2026-12-09 at src/nfl_ats/players.py:1253 "
+    "(ties broken on player_id, stable sort), so history no longer moves when weeks are added; "
+    "the fixed order need not equal the arbitrary order in force when "
+    f"v{FROZEN_VERSION} froze, so the refit on the rebuilt table still differs from "
+    f"v{FROZEN_VERSION} by the amounts recorded beside this reason. v{ENROLLMENT_VERSION} freezes "
+    f"that refit before the first Week {ENROLLMENT_FIRST_WEEK} kickoff and logs Weeks "
+    f"{ENROLLMENT_FIRST_WEEK}-{LAST_WEEK}; earlier enrollments keep the weeks they logged and "
+    "are closed to writes, the weeks between are unlogged, and every enrollment is scored "
+    "separately, never pooled silently."
+)
 ARM = "arm_b_starter_draft_capital"
 PROBABILITY_METHOD = M.PROBABILITY_METHOD
 MIN_EDGE = M.MIN_EDGE
@@ -97,7 +119,7 @@ def fit_frozen(features_with):
         FEATURE_SETS[u3.SET_NAME] = original
     cols = list(model.feature_columns)
     stats = np.asarray(model.estimator.named_steps["imputer"].statistics_, dtype=float)
-    kept = [c for c, v in zip(cols, stats) if np.isfinite(v)]
+    kept = [c for c, v in zip(cols, stats, strict=False) if np.isfinite(v)]
     coef = np.asarray(model.estimator.steps[-1][1].coef_, dtype=float)
     if len(coef) < len(kept):
         raise SystemExit("coefficient mapping failed")
@@ -106,19 +128,99 @@ def fit_frozen(features_with):
     return table, sha256_text(text), int(train["season"].max())
 
 
-def freeze(table, digest, dry):
-    if FROZEN_PATH.exists():
-        frozen = json.loads(FROZEN_PATH.read_text())
+def run_payloads():
+    files = sorted(RUNS_DIR.rglob("*.json")) if RUNS_DIR.is_dir() else []
+    return [(path, json.loads(path.read_text())) for path in files]
+
+
+def payload_version(payload):
+    return payload.get("enrollment_version", payload.get("frozen_version", SUPERSEDED[0][0]))
+
+
+def first_week_after(features, enrolled_at):
+    sub = features.loc[features["season"].eq(SEASON)]
+    kickoff = pd.to_datetime(sub["kickoff"], utc=True)
+    return int(sub.loc[kickoff.gt(pd.Timestamp(enrolled_at))]["week"].min())
+
+
+def superseded_record(features):
+    payloads = run_payloads()
+    frozen_files = [json.loads(path.read_text()) for _, path in SUPERSEDED]
+    firsts = [
+        FIRST_WEEK,
+        *(first_week_after(features, f["enrolled_at_utc"]) for f in frozen_files[1:]),
+        ENROLLMENT_FIRST_WEEK,
+    ]
+    records = []
+    for i, ((version, path), frozen) in enumerate(zip(SUPERSEDED, frozen_files, strict=True)):
+        games = {}
+        for _, payload in payloads:
+            if payload_version(payload) == version:
+                games.setdefault(int(payload["week"]), set()).update(
+                    r["game_id"] for r in payload["rows"]
+                )
+        records.append(
+            {
+                "enrollment_version": version,
+                "frozen_file": path.name,
+                "frozen_sha256": M.sha256_file(path),
+                "enrolled_at_utc": frozen["enrolled_at_utc"],
+                "arm_coefficients_2026": frozen["arm_coefficients_2026"],
+                "arm_coefficients_2026_sha256": frozen["arm_coefficients_2026_sha256"],
+                "first_week": firsts[i],
+                "weeks_logged": sorted(games),
+                "games_logged_by_week": {str(w): len(g) for w, g in sorted(games.items())},
+                "weeks_unlogged": [w for w in range(firsts[i], firsts[i + 1]) if w not in games],
+                "closed_to_writes": True,
+            }
+        )
+    return records
+
+
+def freeze(table, digest, fit_max, features, first_kickoff, dry):
+    if ENROLLMENT_FROZEN_PATH.exists():
+        frozen = json.loads(ENROLLMENT_FROZEN_PATH.read_text())
         reference = frozen["arm_coefficients_2026"]
-        if set(reference) != set(table) or not np.allclose(
-            [reference[c] for c in ARM_COLUMNS], [table[c] for c in ARM_COLUMNS]
+        if (
+            frozen["enrollment_version"] != ENROLLMENT_VERSION
+            or set(reference) != set(table)
+            or not np.allclose([reference[c] for c in ARM_COLUMNS], [table[c] for c in ARM_COLUMNS])
         ):
-            raise SystemExit("draft capital arm coefficients differ from the enrolled frozen set")
+            raise SystemExit(
+                "draft capital arm coefficients differ from the enrolled "
+                f"v{ENROLLMENT_VERSION} frozen set"
+            )
         return frozen
+    enrolled = datetime.now(UTC)
+    if pd.isna(first_kickoff) or pd.Timestamp(enrolled) >= first_kickoff:
+        raise SystemExit(
+            f"v{ENROLLMENT_VERSION} enrollment refused: Week {ENROLLMENT_FIRST_WEEK} "
+            f"first kickoff {first_kickoff} is not in the future"
+        )
+    supersedes = superseded_record(features)
+    previous = supersedes[-1]
     frozen = {
-        "enrolled_at_utc": datetime.now(UTC).isoformat(),
+        "enrollment_version": ENROLLMENT_VERSION,
+        "version": ENROLLMENT_VERSION,
+        "first_week": ENROLLMENT_FIRST_WEEK,
+        "last_week": LAST_WEEK,
+        "supersedes": supersedes,
+        "reason": ENROLLMENT_REASON,
+        f"coefficient_difference_vs_v{previous['enrollment_version']}": {
+            c: {
+                "absolute": table[c] - previous["arm_coefficients_2026"][c],
+                "relative": abs(table[c] - previous["arm_coefficients_2026"][c])
+                / abs(previous["arm_coefficients_2026"][c]),
+            }
+            for c in ARM_COLUMNS
+        },
+        "enrolled_at_utc": enrolled.isoformat(),
+        "first_week_first_kickoff_utc": first_kickoff.isoformat(),
+        "latest_raw_snapshot_at_enrollment": latest_snapshot(ROOT / "data" / "raw").snapshot_id,
+        "feature_table_sha256": M.sha256_file(u3.FEATURES),
         "arm": ARM,
         "fit_seasons": "2013 through 2025",
+        "arm_coefficients_fit_max_season": fit_max,
         "arm_columns": list(ARM_COLUMNS),
         "arm_coefficients_2026": table,
         "arm_coefficients_2026_sha256": digest,
@@ -128,41 +230,19 @@ def freeze(table, digest, dry):
         "combine_file": str(U["COMBINE"]),
         "picks_dir": str(U["PICKS_DIR"]),
         "canonical_row": "latest row per game_id recorded before its pick deadline",
-    }
-    v1 = json.loads(FROZEN_V1_PATH.read_text())
-    frozen = {
-        "version": FROZEN_VERSION,
-        **frozen,
-        "feature_table_sha256": M.sha256_file(u3.FEATURES),
-        "reason": (
-            "the 2013-2025 refit no longer reproduces the v1 coefficients; the job failed its "
-            "guard from 2026-11-19 19:15 ET; inferred cause, not yet diffed: the 2026-11-17 "
-            "Week 11 lock (commit 62d554ea) landed the quarterback repair and pregame weather, "
-            "which rewrote "
-            "2013-2025 feature rows"
-        ),
         "window": (
-            "2026 Week 11 games not yet kicked off at enrolled_at_utc and logged before their pick "
-            "deadline, through Week 18"
+            f"{SEASON} Weeks {ENROLLMENT_FIRST_WEEK} through {LAST_WEEK}, games logged before "
+            "their pick deadline"
         ),
-        "supersedes": {
-            "file": FROZEN_V1_PATH.name,
-            "version": 1,
-            "enrolled_at_utc": v1["enrolled_at_utc"],
-            "arm_coefficients_2026": v1["arm_coefficients_2026"],
-            "arm_coefficients_2026_sha256": v1["arm_coefficients_2026_sha256"],
-            "window": "2026 Weeks 7 through 10 (Week 8 missed; Week 11 Thursday lost)",
-            "status": "kept unchanged as history",
-        },
         "pooling": (
-            "v1 and v2 rows are never pooled without saying so; every run payload carries "
-            "frozen_version and arm_coefficients_2026_sha256"
+            "each enrollment is scored separately and never pooled without saying so; every run "
+            "payload and row carries enrollment_version and arm_coefficients_2026_sha256"
         ),
     }
     if dry:
         return frozen
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(FROZEN_PATH, "x") as handle:
+    with open(ENROLLMENT_FROZEN_PATH, "x") as handle:
         handle.write(json.dumps(frozen, indent=1))
     return frozen
 
@@ -223,6 +303,11 @@ def served_frames(week):
 
 
 def record(week, now, dry):
+    if not ENROLLMENT_FIRST_WEEK <= week <= LAST_WEEK:
+        raise SystemExit(
+            f"week {week} refused: enrollment v{ENROLLMENT_VERSION} covers Weeks "
+            f"{ENROLLMENT_FIRST_WEEK}-{LAST_WEEK} and earlier enrollments are closed to writes"
+        )
     features = pd.read_parquet(u3.FEATURES)
     features["gameday"] = pd.to_datetime(features["gameday"])
     target = M.week_frame(features, week)
@@ -245,7 +330,10 @@ def record(week, now, dry):
     U["SNAP_FILE"] = M.current_season_snaps(week)
     adjusted = U["add_features"](features)
     table, digest, fit_max = fit_frozen(adjusted)
-    frozen = freeze(table, digest, dry)
+    first_kickoff = pd.to_datetime(
+        M.week_frame(features, ENROLLMENT_FIRST_WEEK)["kickoff"], utc=True
+    ).min()
+    frozen = freeze(table, digest, fit_max, features, first_kickoff, dry)
     digest = frozen["arm_coefficients_2026_sha256"]
     prior, tg = prior_provenance(features)
     arm = score_arm(adjusted, week, FULL + ARM_COLUMNS)
@@ -263,6 +351,7 @@ def record(week, now, dry):
         p_0 = float(base.loc[game_id, "home_cover_probability"])
         row = {
             "game_id": game_id,
+            "enrollment_version": ENROLLMENT_VERSION,
             "season": SEASON,
             "week": week,
             "kickoff": meta.loc[game_id, "kickoff"].isoformat(),
@@ -296,17 +385,23 @@ def record(week, now, dry):
             row["served_pool_pick_probability"] = float(pool.loc[game_id, "pick_probability"])
         rows.append(row)
     payload = {
-        "schema": "draftcap_forward_log/1",
+        "schema": "draftcap_forward_log/2",
+        "enrollment_version": ENROLLMENT_VERSION,
+        "enrollment_first_week": ENROLLMENT_FIRST_WEEK,
         "arm": ARM,
         "season": SEASON,
         "week": week,
         "recorded_at_utc": recorded.isoformat(),
         "script_sha256": M.sha256_file(__file__),
         "feature_table_sha256": M.sha256_file(u3.FEATURES),
+        "raw_snapshot": latest_snapshot(ROOT / "data" / "raw").snapshot_id,
         "snap_file": str(U["SNAP_FILE"]),
         "latest_snap_order": int(tg["prior_order"].max()),
-        "frozen_version": frozen.get("version", 1),
-        "frozen_file": FROZEN_PATH.name,
+        "frozen_version": frozen["enrollment_version"],
+        "frozen_file": ENROLLMENT_FROZEN_PATH.name,
+        "frozen_sha256": M.sha256_file(ENROLLMENT_FROZEN_PATH)
+        if ENROLLMENT_FROZEN_PATH.exists()
+        else None,
         "arm_coefficients_2026_sha256": digest,
         "arm_coefficients_fit_max_season": fit_max,
         "served_forecast_dir": None if folder is None else folder.name,
@@ -328,9 +423,9 @@ def record(week, now, dry):
             )
         )
         return
-    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    ENROLLMENT_RUNS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = recorded.strftime("%Y%m%dT%H%M%SZ")
-    path = RUNS_DIR / f"{SEASON}-week-{week:02d}-{stamp}.json"
+    path = ENROLLMENT_RUNS_DIR / f"{SEASON}-week-{week:02d}-v{ENROLLMENT_VERSION}-{stamp}.json"
     with open(path, "x") as handle:
         handle.write(json.dumps(payload, indent=1, default=str))
     print(
@@ -342,17 +437,22 @@ def record(week, now, dry):
 
 
 def status():
-    files = sorted(RUNS_DIR.glob("*.json")) if RUNS_DIR.is_dir() else []
     out = {}
-    for path in files:
-        payload = json.loads(path.read_text())
-        out.setdefault(payload["week"], []).append(path.name)
+    for path, payload in run_payloads():
+        out.setdefault(payload_version(payload), {}).setdefault(payload["week"], []).append(
+            path.relative_to(RUNS_DIR).as_posix()
+        )
+    frozen = {
+        version: {"file": path.name, "sha256": M.sha256_file(path) if path.exists() else None}
+        for version, path in (*SUPERSEDED, (ENROLLMENT_VERSION, ENROLLMENT_FROZEN_PATH))
+    }
     print(
         json.dumps(
             {
-                "frozen_v1": FROZEN_V1_PATH.exists(),
-                "frozen_v2": FROZEN_PATH.exists(),
-                "runs_by_week": out,
+                "frozen": frozen,
+                "open_enrollment": ENROLLMENT_VERSION,
+                "runs_by_enrollment": out,
+                "pooling": "enrollments are reported and scored separately, never pooled silently",
             },
             indent=1,
         )
@@ -361,7 +461,10 @@ def status():
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Forward log of MOD-23 unit-10 arm B starter draft capital beside the same-pipeline base"
+        description=(
+            "Forward log of MOD-23 unit-10 arm B starter draft capital beside the "
+            "same-pipeline base"
+        )
     )
     parser.add_argument("--week", type=int, default=None)
     parser.add_argument("--status", action="store_true")
@@ -375,15 +478,14 @@ def main():
     if week is None:
         features = pd.read_parquet(u3.FEATURES, columns=["season", "week", "kickoff"])
         sub = features.loc[
-            features["season"].eq(SEASON) & features["week"].between(FIRST_WEEK, LAST_WEEK)
+            features["season"].eq(SEASON)
+            & features["week"].between(ENROLLMENT_FIRST_WEEK, LAST_WEEK)
         ]
         upcoming = sub.loc[pd.to_datetime(sub["kickoff"], utc=True).gt(now)]
         if upcoming.empty:
             print("no upcoming 2026 week in range")
             return
         week = int(upcoming["week"].min())
-    if not args.dry and not FIRST_WEEK <= week <= LAST_WEEK:
-        raise SystemExit("week outside the logged range")
     record(week, now, args.dry)
 
 

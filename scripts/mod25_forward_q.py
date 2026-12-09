@@ -50,9 +50,38 @@ STUDENT_V2_NPZ = FROZEN_DIR / f"student_ridge_nomkt_{V2}.npz"
 RUNS_V2_DIR = RUNS_DIR / V2
 V1_NOTE_JSON = FROZEN_DIR / f"{V1}_rerelease_note.json"
 V2_HOLD_JSON = FROZEN_DIR / f"{V2}_hold_note.json"
+V2_WITHDRAWN_JSON = FROZEN_DIR / f"{V2}_withdrawn.json"
+V1_SUPERSEDED_GLOB = f"{V1}_rerelease_note_superseded_*.json"
+RAW_ROOT = ROOT / "data" / "raw"
 RERELEASE_SNAPSHOT = "20261201T220310Z"
 PRIOR_SNAPSHOT = "20261124T172027Z"
 RERELEASE_FIRST_WEEK = 13
+INPUT_ORIGINAL = "original_inputs"
+INPUT_RERELEASED = "rereleased_inputs"
+INPUT_RESTORED = "restored_inputs"
+INPUT_UNRECOGNISED = "unrecognised_inputs"
+RESTORE_REASON = (
+    f"The ingest now carries completed seasons of team_stats from the last raw snapshot before "
+    f"the 2026-12-01 nflverse re-release (history carried from {PRIOR_SNAPSHOT}), so 2009-2025 "
+    f"rows are back on the EPA values the {V1} numbers were frozen on (2026-10-02), and "
+    f"_debut_qb_fill breaks dropback ties on player_id with a stable sort, so a rebuild no "
+    f"longer reorders tied team-games. The {V1} guard baseline is re-taken on this repaired "
+    f"table. The earlier baseline was taken on the mixed-scale table (history re-released, 2026 "
+    f"on the earlier model) and is kept unchanged as the superseded copy. The guard is as strict "
+    f"as before: any bit-level change to a digest column on a 2009-{LAST_TRAIN_SEASON} regular-"
+    f"season row refuses the {V1} write. Rows written from the re-release through the restore "
+    f"stay on disk, tagged {INPUT_RERELEASED}; rows written from the restore on are tagged "
+    f"{INPUT_RESTORED} because the run's historical digest equals this baseline."
+)
+V2_WITHDRAW_REASON = (
+    f"Withdrawn by the orchestrator before any Week {V2_FIRST_WEEK} kickoff and never scored. "
+    f"{V2} was frozen on the mixed-scale table (2009-{LAST_TRAIN_SEASON} team_stats on the "
+    f"re-modelled EPA, 2026 rows on the earlier model). The ingest now restores the "
+    f"pre-re-release history, so the {V1} frozen numbers again meet the inputs they were fit "
+    f"on and {V2} has no remaining purpose. frozen_{V2}.json, its student file and its one Week "
+    f"{V2_FIRST_WEEK} run stay on disk unchanged; {V2} is not a look in the {LOOK_FAMILY} family "
+    f"and its rows are never scored or pooled."
+)
 DIGEST_COLS = tuple(sorted(set(FULL_COLS) | set(NOMKT_COLS) | {"spread_line", "ats_margin"}))
 RERELEASE_REASON = (
     f"nflverse re-released team_stats in raw snapshot {RERELEASE_SNAPSHOT} with re-modelled passing, receiving "  # noqa: E501
@@ -384,7 +413,220 @@ def week_of_run(path):
     return int(json.loads(path.read_text())["week"])
 
 
+def raw_team_stats_history():
+    snapshot = raw_snapshot_of_features()
+    if snapshot is None:
+        return None, None
+    manifest = RAW_ROOT / snapshot / "manifest.json"
+    if not manifest.exists():
+        return snapshot, None
+    block = json.loads(manifest.read_text()).get("team_stats_history")
+    if block is None:
+        return snapshot, None
+    keys = (
+        "history",
+        "baseline_snapshot_id",
+        "previous_snapshot_id",
+        "completed_seasons",
+        "completed_rows",
+        "completed_rows_upstream_differs",
+        "current_rows_changed",
+    )
+    return snapshot, {k: block.get(k) for k in keys}
+
+
+def superseded_v1_notes():
+    return sorted(FROZEN_DIR.glob(V1_SUPERSEDED_GLOB))
+
+
+def input_state_of(digest):
+    snapshot, block = raw_team_stats_history()
+    note = json.loads(V1_NOTE_JSON.read_text()) if V1_NOTE_JSON.exists() else {}
+    baseline = (note.get("historical_feature_digest") or {}).get("sha256")
+    mixed = {
+        json.loads(p.read_text())["historical_feature_digest"]["sha256"]
+        for p in superseded_v1_notes()
+    }
+    if note.get("input_state") != INPUT_RESTORED:
+        mixed.add(baseline)
+    if note.get("input_state") == INPUT_RESTORED and digest["sha256"] == baseline:
+        state = INPUT_RESTORED
+    elif digest["sha256"] in mixed:
+        state = INPUT_RERELEASED
+    else:
+        state = INPUT_UNRECOGNISED
+    return {
+        "input_state": state,
+        "raw_snapshot": snapshot,
+        "team_stats_history": block,
+        "historical_feature_sha256": digest["sha256"],
+        "v1_baseline_sha256": baseline,
+    }
+
+
+def rerelease_time():
+    return pd.Timestamp(datetime.strptime(RERELEASE_SNAPSHOT, "%Y%m%dT%H%M%SZ"), tz="UTC")
+
+
+def run_recorded_at(path):
+    return pd.Timestamp(json.loads(path.read_text())["recorded_at_utc"])
+
+
+def replace_json(path, payload):
+    tmp = path.with_name(f"{path.stem}.tmp-{datetime.now(UTC).strftime('%Y%m%dT%H%M%S%fZ')}.json")
+    with open(tmp, "x") as handle:
+        handle.write(json.dumps(payload, indent=1))
+    tmp.replace(path)
+
+
+def cmd_rebaseline_v1():
+    if not V1_NOTE_JSON.exists():
+        raise SystemExit(f"{V1_NOTE_JSON.name} missing; nothing to re-baseline")
+    old_bytes = V1_NOTE_JSON.read_bytes()
+    old = json.loads(old_bytes)
+    if old.get("input_state") == INPUT_RESTORED:
+        raise SystemExit(f"{V1} baseline already re-taken on restored inputs")
+    frozen = load_frozen()
+    frozen_sha = sha256_file(FROZEN_JSON)
+    if (
+        frozen_sha != old["frozen_json_sha256"]
+        or frozen["student"]["sha256"] != old["student_sha256"]
+    ):
+        raise SystemExit(f"{V1} frozen files differ from the shas recorded in {V1_NOTE_JSON.name}")
+    snapshot, block = raw_team_stats_history()
+    if block is None or block.get("history") != "carried_from_baseline":
+        raise SystemExit(
+            f"raw snapshot {snapshot} does not record completed team_stats seasons carried from "
+            f"a baseline; the restored input state is not in effect"
+        )
+    features = pd.read_parquet(FEATURES)
+    digest = historical_digest(features)
+    old_digest = old["historical_feature_digest"]
+    if digest["sha256"] == old_digest["sha256"]:
+        raise SystemExit("current historical digest equals the stored one; nothing to re-take")
+    stamp = pd.Timestamp(old["written_at_utc"]).strftime("%Y%m%dT%H%M%SZ")
+    superseded = FROZEN_DIR / V1_SUPERSEDED_GLOB.replace("*", stamp)
+    with open(superseded, "xb") as handle:
+        handle.write(old_bytes)
+    if sha256_file(superseded) != hashlib.sha256(old_bytes).hexdigest():
+        raise SystemExit(f"{superseded.name} does not reproduce {V1_NOTE_JSON.name}")
+    now = pd.Timestamp(datetime.now(UTC))
+    cut = rerelease_time()
+    rereleased_runs = [
+        p.name for p in sorted(RUNS_DIR.glob("*.json")) if cut <= run_recorded_at(p) < now
+    ]
+    changed = sorted(
+        k for k, v in digest["per_column"].items() if old_digest["per_column"].get(k) != v
+    )
+    note = {
+        "schema": "mod25_forward_q/v1_rerelease_note/2",
+        "enrollment_version": V1,
+        "written_at_utc": now.isoformat(),
+        "input_state": INPUT_RESTORED,
+        "reason": RESTORE_REASON,
+        "rerelease_raw_snapshot": RERELEASE_SNAPSHOT,
+        "prior_raw_snapshot": PRIOR_SNAPSHOT,
+        "restored_raw_snapshot": snapshot,
+        "team_stats_history": block,
+        "rereleased_input_run_files": rereleased_runs,
+        "rows_rewritten": False,
+        "frozen_json_sha256": frozen_sha,
+        "student_sha256": frozen["student"]["sha256"],
+        "historical_feature_digest": digest,
+        "supersedes": {
+            "file": superseded.name,
+            "sha256": sha256_file(superseded),
+            "historical_feature_sha256": old_digest["sha256"],
+            "written_at_utc": old["written_at_utc"],
+            "columns_differing_from_restored": changed,
+        },
+        "scoring": (
+            f"{V1} canonical rows (latest row per game before its pick deadline) are reported in "
+            f"separate groups by input state: {INPUT_ORIGINAL}, {INPUT_RERELEASED} and "
+            f"{INPUT_RESTORED}; any pooled read is declared first and counted as a further look "
+            f"in the {LOOK_FAMILY} family"
+        ),
+    }
+    replace_json(V1_NOTE_JSON, note)
+    print(
+        json.dumps(
+            {
+                "v1_note": str(V1_NOTE_JSON),
+                "v1_note_sha256": sha256_file(V1_NOTE_JSON),
+                "superseded": note["supersedes"],
+                "historical_feature_sha256": digest["sha256"],
+                "rereleased_input_run_files": rereleased_runs,
+                "restored_raw_snapshot": snapshot,
+                "frozen_json_sha256": frozen_sha,
+                "student_sha256": frozen["student"]["sha256"],
+            },
+            indent=1,
+        )
+    )
+
+
+def v2_withdrawal():
+    return json.loads(V2_WITHDRAWN_JSON.read_text()) if V2_WITHDRAWN_JSON.exists() else None
+
+
+def cmd_withdraw_v2():
+    if V2_WITHDRAWN_JSON.exists():
+        raise SystemExit(f"{V2_WITHDRAWN_JSON.name} already exists")
+    if not FROZEN_V2_JSON.exists():
+        raise SystemExit(f"{V2} was never enrolled")
+    features = pd.read_parquet(FEATURES, columns=["season", "week", "kickoff"])
+    first_kickoff = pd.to_datetime(
+        features.loc[features["season"].eq(SEASON) & features["week"].eq(V2_FIRST_WEEK), "kickoff"],
+        utc=True,
+    ).min()
+    now = pd.Timestamp(datetime.now(UTC))
+    if pd.isna(first_kickoff) or now >= first_kickoff:
+        raise SystemExit(
+            f"{V2} withdrawal refused: first Week {V2_FIRST_WEEK} kickoff {first_kickoff} is not "
+            f"after {now}"
+        )
+    runs = [
+        {
+            "file": f"runs/{V2}/{p.name}",
+            "rows": len(json.loads(p.read_text())["rows"]),
+            "sha256": sha256_file(p),
+        }
+        for p in sorted(RUNS_V2_DIR.glob("*.json"))
+    ]
+    hold = None
+    if V2_HOLD_JSON.exists():
+        hold = {
+            "file": V2_HOLD_JSON.name,
+            "sha256": sha256_file(V2_HOLD_JSON),
+            "content": json.loads(V2_HOLD_JSON.read_text()),
+        }
+    record_ = {
+        "schema": "mod25_forward_q/v2_withdrawn/1",
+        "enrollment_version": V2,
+        "status": "withdrawn",
+        "withdrawn_at_utc": now.isoformat(),
+        "withdrawn_by": "orchestrator",
+        "first_week_kickoff_utc": first_kickoff.isoformat(),
+        "reason": V2_WITHDRAW_REASON,
+        "frozen_v2_sha256": sha256_file(FROZEN_V2_JSON),
+        "student_v2_sha256": sha256_file(STUDENT_V2_NPZ),
+        "run_files": runs,
+        "scored": False,
+        "pooled": False,
+        "look_family": LOOK_FAMILY,
+        "looks_in_family_after_withdrawal": 1,
+        "replaces_hold_note": hold,
+    }
+    with open(V2_WITHDRAWN_JSON, "x") as handle:
+        handle.write(json.dumps(record_, indent=1))
+    if hold is not None:
+        V2_HOLD_JSON.unlink()
+    print(json.dumps({k: v for k, v in record_.items() if k != "replaces_hold_note"}, indent=1))
+
+
 def cmd_freeze_v2():
+    if V2_WITHDRAWN_JSON.exists():
+        raise SystemExit(f"{V2} is withdrawn; see {V2_WITHDRAWN_JSON.name}")
     for path in (FROZEN_V2_JSON, STUDENT_V2_NPZ, V1_NOTE_JSON):
         if path.exists():
             raise SystemExit(f"{path.name} already exists; {V2} is enrolled once")
@@ -546,6 +788,8 @@ def load_enrollment(version):
             else None
         )
         return load_frozen(), load_student(STUDENT_NPZ), guard, FROZEN_JSON, RUNS_DIR
+    if V2_WITHDRAWN_JSON.exists():
+        raise SystemExit(f"{V2} is withdrawn; no {V2} rows are written ({V2_WITHDRAWN_JSON.name})")
     frozen = json.loads(FROZEN_V2_JSON.read_text())
     if sha256_file(STUDENT_V2_NPZ) != frozen["student"]["sha256"]:
         raise SystemExit(f"{V2} student file hash differs from the frozen record")
@@ -604,6 +848,8 @@ def side_of(p):
 
 
 def write_enrollment(version, plan, week, ctx):
+    if version != V1:
+        raise SystemExit(f"{version} writes are refused; {V1} is the only enrollment")
     frozen, student, frozen_path, runs_dir, merged = plan  # noqa: RUF059
     c = frozen["combination"]
 
@@ -622,9 +868,11 @@ def write_enrollment(version, plan, week, ctx):
     recorded = pd.Timestamp(datetime.now(UTC))
     tgt = ctx["target"].set_index("game_id")
     feat_idx = merged.set_index("game_id")
+    state = ctx["inputs"]["input_state"]
     tags = {
         "enrollment_version": version,
-        "scored_on_rereleased_inputs": version == V1 and week >= RERELEASE_FIRST_WEEK,
+        "input_state": state,
+        "scored_on_rereleased_inputs": state == INPUT_RERELEASED,
     }
     rows = []
     for game_id in ctx["eligible"]:
@@ -680,10 +928,11 @@ def write_enrollment(version, plan, week, ctx):
         "discrete_lattice_read": {"base": ctx["base_discrete"], "combined": comb_discrete},
         "served_forecast_dir": None if ctx["folder"] is None else ctx["folder"].name,
         "refused": refused,
+        "inputs": ctx["inputs"],
+        "v1_note": {"file": V1_NOTE_JSON.name, "sha256": sha256_file(V1_NOTE_JSON)},
         "rows": rows,
     }
     if tags["scored_on_rereleased_inputs"]:
-        payload["rerelease_note"] = V1_NOTE_JSON.name
         payload["rerelease_raw_snapshot"] = RERELEASE_SNAPSHOT
     runs_dir.mkdir(parents=True, exist_ok=True)
     stamp = recorded.strftime("%Y%m%dT%H%M%SZ")
@@ -718,11 +967,15 @@ def record(week, now):
         print(json.dumps({"week": week, "logged": [], "refused": refused}, indent=1))
         return
     digest = historical_digest(features)
+    inputs = input_state_of(digest)
     versions = [V1] + ([V2] if week >= V2_FIRST_WEEK else [])
     plans = {}
     blocked = []
     held = []
     for version in versions:
+        if version == V2 and V2_WITHDRAWN_JSON.exists():
+            held.append(f"{V2}: withdrawn, no {V2} rows written; see {V2_WITHDRAWN_JSON.name}")
+            continue
         if version == V2 and V2_HOLD_JSON.exists():
             held.append(f"{V2}: on hold, no {V2} rows written; see {V2_HOLD_JSON.name}")
             continue
@@ -759,6 +1012,7 @@ def record(week, now):
             "eligible": eligible,
             "refused": refused,
             "digest": digest,
+            "inputs": inputs,
         }
         for version, plan in plans.items():
             written.append(write_enrollment(version, plan, week, ctx))
@@ -766,8 +1020,10 @@ def record(week, now):
         json.dumps(
             {
                 "week": week,
+                "input_state": inputs["input_state"],
+                "historical_feature_sha256": digest["sha256"],
                 "written": written,
-                "held_enrollments": held,
+                "skipped_enrollments": held,
                 "refused_enrollments": blocked,
             },
             indent=1,
@@ -777,19 +1033,39 @@ def record(week, now):
         raise SystemExit("write refused: " + " | ".join(blocked))
 
 
+def rereleased_run_files():
+    names = set()
+    for path in [V1_NOTE_JSON, *superseded_v1_notes()]:
+        if path.exists():
+            note = json.loads(path.read_text())
+            names.update(note.get("affected_run_files", []))
+            names.update(note.get("rereleased_input_run_files", []))
+    return names
+
+
+def run_input_state(payload, name, rereleased):
+    if "input_state" in payload:
+        return payload["input_state"]
+    if payload.get("scored_on_rereleased_inputs") or name in rereleased:
+        return INPUT_RERELEASED
+    return INPUT_ORIGINAL
+
+
 def canonical_rows(runs_dir=RUNS_DIR):
+    rereleased = rereleased_run_files()
     log = []
     for path in sorted(runs_dir.glob("*.json")):
         payload = json.loads(path.read_text())
         version = payload.get("enrollment_version", V1)
+        state = run_input_state(payload, path.name, rereleased)
         for row in payload["rows"]:
-            tagged = version == V1 and int(row["week"]) >= RERELEASE_FIRST_WEEK
             log.append(
                 {
                     **row,
                     "run_file": path.name,
                     "enrollment_version": version,
-                    "scored_on_rereleased_inputs": tagged,
+                    "input_state": state,
+                    "scored_on_rereleased_inputs": state == INPUT_RERELEASED,
                 }
             )
     if not log:
@@ -835,9 +1111,13 @@ def line_values(canon, market, now):
 
 
 def status():
-    features = pd.read_parquet(FEATURES, columns=["game_id", "season", "week", "kickoff"])
+    features = pd.read_parquet(FEATURES)
+    digest = historical_digest(features)
+    inputs = input_state_of(digest)
+    withdrawal = v2_withdrawal()
+    v2_live = FROZEN_V2_JSON.exists() and withdrawal is None
     canon_v1, n_v1 = canonical_rows(RUNS_DIR)
-    canon_v2, n_v2 = canonical_rows(RUNS_V2_DIR)
+    canon_v2, n_v2 = canonical_rows(RUNS_V2_DIR) if v2_live else (pd.DataFrame(), 0)
     now = pd.Timestamp(datetime.now(UTC))
     coverage = []
     for week in range(fl.FIRST_WEEK, fl.LAST_WEEK + 1):
@@ -850,43 +1130,73 @@ def status():
             "games": len(sub),
             "already_kicked_off": int(pd.to_datetime(sub["kickoff"], utc=True).le(now).sum()),
         }
-        for version, canon in ((V1, canon_v1), (V2, canon_v2)):
+        versions = ((V1, canon_v1), (V2, canon_v2)) if v2_live else ((V1, canon_v1),)
+        for version, canon in versions:
             entry[f"logged_games_{version}"] = (
                 0 if canon.empty else int(canon["week"].eq(week).sum())
             )
         coverage.append(entry)
     groups = {}
     if not canon_v1.empty:
-        tagged = canon_v1["scored_on_rereleased_inputs"].astype(bool)
-        groups[f"{V1}_weeks_{fl.FIRST_WEEK}_{RERELEASE_FIRST_WEEK - 1}_original_inputs"] = (
-            canon_v1.loc[~tagged]
-        )
-        groups[f"{V1}_weeks_{RERELEASE_FIRST_WEEK}_{fl.LAST_WEEK}_rereleased_inputs"] = (
-            canon_v1.loc[tagged]
-        )
-    if not canon_v2.empty:
+        for state in (INPUT_ORIGINAL, INPUT_RERELEASED, INPUT_RESTORED, INPUT_UNRECOGNISED):
+            sub = canon_v1.loc[canon_v1["input_state"].eq(state)]
+            if not sub.empty:
+                groups[f"{V1}_{state}"] = sub
+    if v2_live and not canon_v2.empty:
         groups[f"{V2}_weeks_{V2_FIRST_WEEK}_{fl.LAST_WEEK}"] = canon_v2
+    v1_note = json.loads(V1_NOTE_JSON.read_text()) if V1_NOTE_JSON.exists() else {}
     enrollments = {
         V1: {
+            "status": "enrolled",
             "frozen_sha256": sha256_file(FROZEN_JSON),
+            "student_sha256": sha256_file(STUDENT_NPZ),
             "first_week": fl.FIRST_WEEK,
-            "rerelease_note": V1_NOTE_JSON.name if V1_NOTE_JSON.exists() else None,
+            "note": V1_NOTE_JSON.name if V1_NOTE_JSON.exists() else None,
+            "note_input_state": v1_note.get("input_state"),
+            "guard_vs_baseline": digest_refusal(
+                digest, v1_note.get("historical_feature_digest"), V1
+            )
+            or "pass",
+            "guard_vs_superseded_baselines": {
+                p.name: digest_refusal(
+                    digest, json.loads(p.read_text())["historical_feature_digest"], V1
+                )
+                or "pass"
+                for p in superseded_v1_notes()
+            },
         }
     }
     if FROZEN_V2_JSON.exists():
-        enrollments[V2] = {
+        entry = {
+            "status": "withdrawn"
+            if withdrawal is not None
+            else ("on_hold" if V2_HOLD_JSON.exists() else "enrolled"),
             "frozen_sha256": sha256_file(FROZEN_V2_JSON),
+            "student_sha256": sha256_file(STUDENT_V2_NPZ),
             "first_week": V2_FIRST_WEEK,
-            "on_hold": V2_HOLD_JSON.exists(),
         }
+        if withdrawal is not None:
+            entry["withdrawn_at_utc"] = withdrawal["withdrawn_at_utc"]
+            entry["run_files_never_scored"] = withdrawal["run_files"]
+        enrollments[V2] = entry
+    logged = {V1: n_v1}
+    if v2_live:
+        logged[V2] = n_v2
     out = {
         "look_family": LOOK_FAMILY,
-        "looks_in_family": len(enrollments),
-        "pooling": "enrollments and the re-released-input v1 rows are reported separately; any pooled read must be declared and counted as a further look",  # noqa: E501
+        "looks_in_family": sum(1 for e in enrollments.values() if e["status"] != "withdrawn"),
+        "pooling": (
+            f"{V1} canonical rows are reported in separate groups by input state; any pooled "
+            f"read must be declared and counted as a further look"
+        ),
+        "current_inputs": inputs,
         "enrollments": enrollments,
         "coverage": coverage,
-        "logged_rows_before_deadline": {V1: n_v1, V2: n_v2},
-        "canonical_games": {k: len(v) for k, v in groups.items()},
+        "logged_rows_before_deadline": logged,
+        "canonical_games": {
+            k: {"games": len(v), "weeks": sorted(int(w) for w in v["week"].unique())}
+            for k, v in groups.items()
+        },
     }
     if groups:
         market = market_frame()
@@ -908,9 +1218,25 @@ def main():
         action="store_true",
         help="enroll v2: refit the declared recipe on the current table before the first Week 14 kickoff",  # noqa: E501
     )
+    parser.add_argument(
+        "--rebaseline-v1",
+        action="store_true",
+        help="re-take the v1 historical digest on the restored table, keeping the old note",
+    )
+    parser.add_argument(
+        "--withdraw-v2",
+        action="store_true",
+        help="withdraw v2 before the first Week 14 kickoff; its files stay on disk unscored",
+    )
     args = parser.parse_args()
     if args.freeze:
         cmd_freeze(args)
+        return
+    if args.rebaseline_v1:
+        cmd_rebaseline_v1()
+        return
+    if args.withdraw_v2:
+        cmd_withdraw_v2()
         return
     if args.freeze_v2:
         cmd_freeze_v2()

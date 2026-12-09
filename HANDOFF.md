@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-09T14:39:44.865018+00:00`
+Refreshed at: `2026-12-09T14:45:47.024165+00:00`
 
 ## Start here
 
@@ -21,29 +21,29 @@ Refreshed at: `2026-12-09T14:39:44.865018+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `af85f5074007` — Tag and guard the goal-55 and MOD-25 forward logs after the EPA re-release
-- Pending change set: 414 paths
-  - `M  CURRENT_PREDICTIONS.md`
-  - ` M README.md`
-  - `M  ROADMAP.md`
-  - `M  docs/findings.html`
-  - `M  docs/history.html`
-  - `M  docs/index.html`
-  - `M  docs/lanes/epa-scale-mismatch-served-2026-12-09.md`
-  - `A  docs/lanes/history-depends-on-current-season-2026-12-09.md`
+- Baseline commit: `075a826c9ac2` — Carry completed-season team stats at ingest, fix the QB tie-break, refit Week 14
+- Pending change set: 405 paths
+  - `M  docs/lanes/armb-forward-log.md`
+  - `M  docs/lanes/g55-u7-forward-logger-2026-11-21.md`
+  - `M  docs/lanes/mod23-unit10b-draft-capital-v2.md`
+  - `M  docs/lanes/mod25-pipeline.md`
   - `M  docs/lanes/week14-wednesday-2026-12-09.md`
   - ` M docs/lead64_freshness_audit.md`
-  - `M  docs/model.html`
-  - `A  registry/studies/combined_vs_raw_2026_v13.json`
+  - `M  scripts/armb_forward_log.py`
+  - `M  scripts/draftcap_forward_log.py`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
+  - `M  scripts/g55_s_all_v2_forward.py`
   - ` M scripts/lead102_blinded_read.py`
   - ` M scripts/lead76_rule_prior.py`
   - ` M scripts/lead89_stage_features.py`
   - ` M scripts/mod23_unit10b.py`
   - ` M scripts/mod23_unit10r_wide.py`
   - ` M scripts/mod23_unit6b.py`
-  - ...and 394 more
+  - ` M scripts/mod23_unit8.py`
+  - ` M scripts/mod23_unit8_span.py`
+  - ` M scripts/mod23_unit9b.py`
+  - ...and 385 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
