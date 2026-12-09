@@ -142,7 +142,9 @@ def test_cli_data_workflow(
     schedules, stats = schedules_and_stats
     schedules = schedules.assign(stadium="Test Field", roof="outdoors")
 
-    def fake_fetch(seasons: list[int], raw_root: Path, team_stat_seasons: list[int]):
+    def fake_fetch(
+        seasons: list[int], raw_root: Path, team_stat_seasons: list[int], **_options: object
+    ):
         return write_snapshot(
             schedules,
             stats,

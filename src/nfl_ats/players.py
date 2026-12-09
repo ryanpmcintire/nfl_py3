@@ -1250,7 +1250,7 @@ def _debut_qb_fill(qb_states: pd.DataFrame, seasons: list[int]) -> dict[int, tup
     prior_state = ordered.groupby("player_id", sort=False)["state_qb_epa_per_dropback"].shift(1)
     primary = (
         ordered.assign(_prior_state=prior_state)
-        .sort_values("qb_dropbacks", ascending=False)
+        .sort_values(["qb_dropbacks", "player_id"], ascending=[False, True], kind="stable")
         .drop_duplicates(["game_id", "team"])
     )
     debuts = primary.loc[primary["_prior_state"].isna()]

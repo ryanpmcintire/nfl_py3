@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import sys
 from pathlib import Path
 
 from nfl_ats.cli_common import (
@@ -16,7 +17,7 @@ from nfl_ats.cli_common import (
     _repo_root_on_path,
     _season_range,
 )
-from nfl_ats.data import check_nflverse_contract, fetch_nflverse
+from nfl_ats.data import check_nflverse_contract, fetch_nflverse, team_stats_history_line
 from nfl_ats.participation import fetch_participation_snapshot
 from nfl_ats.pbp import fetch_pbp_snapshot
 from nfl_ats.players import fetch_player_snapshot, fetch_player_value_snapshot
@@ -105,8 +106,15 @@ def _cmd_ingest(args: argparse.Namespace) -> None:
         seasons,
         _data_root() / "raw",
         team_stat_seasons=team_stat_seasons,
+        team_stats_history_from=args.team_stats_history_from,
+        adopt_upstream_team_stats_history=args.adopt_upstream_team_stats_history,
     )
-    _print_json(describe_snapshot(snapshot))
+    description = describe_snapshot(snapshot)
+    history = description["manifest"].get("team_stats_history")
+    line = team_stats_history_line(history) if isinstance(history, dict) else None
+    if line is not None:
+        print(line, file=sys.stderr)
+    _print_json(description)
 
 
 def _cmd_smoke_source(args: argparse.Namespace) -> None:
@@ -299,6 +307,23 @@ def register(
         "--stats-end-season",
         type=int,
         help="last team-stat season; use the prior year before current-season stats exist",
+    )
+    ingest.add_argument(
+        "--team-stats-history-from",
+        metavar="SNAPSHOT_ID",
+        default=None,
+        help=(
+            "raw snapshot whose completed-season team stats are carried into the new snapshot; "
+            "defaults to the latest raw snapshot"
+        ),
+    )
+    ingest.add_argument(
+        "--adopt-upstream-team-stats-history",
+        action="store_true",
+        help=(
+            "take completed-season team stats from the download instead of carrying them, "
+            "for a deliberate offseason migration"
+        ),
     )
     ingest.set_defaults(handler=_cmd_ingest)
 
