@@ -27,4 +27,4 @@ Week 14 locked on the pool lines (Tuesday's lock was missed), failed and missed 
 4. Not reached: whether nflverse also re-released play-by-play for 2025 and earlier (our loader never re-downloads it); the `wind` drift in the MOD-25 frozen student file; U8 of the goal-55 log.
 
 ## Open
-- Owner: the off-site backup has failed 6 Sundays on a stale restic lock from 2026-11-04 (PID 1092); backup-offsite-timeout.md reserves `restic unlock` for the owner. After the unlock: `capture_scheduler.py --run-job backup_offsite`.
+- None. The off-site backup's stale lock was the agent's to clear (owner, 12-09): scripts/offsite_backup.py now clears stale locks itself, and the 12:49 run was OK (1 lock removed, snapshot saved, pruned to 10, check passed; commit 2f18ccc9, lane backup-offsite-timeout.md).
