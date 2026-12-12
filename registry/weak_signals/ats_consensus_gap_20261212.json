@@ -1,0 +1,173 @@
+{
+  "family": "ats_consensus_gap_20261212",
+  "signals": {
+    "ats_consensus_gap_20261212_forward_accuracy_points": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Changed picks 19-13. Two-sided exact p 0.37709. Previously mined archive. No applicable closing ground.",
+      "closing_ground": null,
+      "description": "Earlier seasons only. Opener accuracy in percentage points from adding the last pre-cutoff cross-book median minus the opener and the leader move to the frozen four-term recipe.",
+      "effect": 1.125703564727955,
+      "effect_units": "accuracy_points",
+      "family": "ats_consensus_gap_20261212",
+      "interval": [
+        -1.320754716981132,
+        3.5916824196597354
+      ],
+      "league": "nfl",
+      "notes": "Six paired looks. The two designs reuse games. Accuracy is primary only in the forward replay. Week bootstrap with half credit for tied draws. No 2026 results used. See docs/ats_consensus_gap.md.",
+      "plain_summary": "Does the latest spread across sportsbooks help when the usual line movement misses part of the change since the opener?",
+      "probability_positive": 0.819425,
+      "recorded_at": "2026-12-12",
+      "reliability": null,
+      "sample_blocks": 36,
+      "sample_games": 533,
+      "seasons": [
+        2024,
+        2025
+      ],
+      "source": "artifacts/ats_consensus_gap_20261212/results.json",
+      "standard_error": 1.2570369105903412
+    },
+    "ats_consensus_gap_20261212_forward_brier_improvement": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Changed picks 19-13. Two-sided exact p 0.37709. Previously mined archive. No applicable closing ground.",
+      "closing_ground": null,
+      "description": "Earlier seasons only. Opener Brier score reduction from adding the last pre-cutoff cross-book median minus the opener and the leader move to the frozen four-term recipe.",
+      "effect": 0.0009832111267367614,
+      "effect_units": "brier_improvement",
+      "family": "ats_consensus_gap_20261212",
+      "interval": [
+        -0.0004799299458278909,
+        0.0024329789012554194
+      ],
+      "league": "nfl",
+      "notes": "Six paired looks. The two designs reuse games. Accuracy is primary only in the forward replay. Week bootstrap with half credit for tied draws. No 2026 results used. See docs/ats_consensus_gap.md.",
+      "plain_summary": "Does the latest spread across sportsbooks help when the usual line movement misses part of the change since the opener?",
+      "probability_positive": 0.9058,
+      "recorded_at": "2026-12-12",
+      "reliability": null,
+      "sample_blocks": 36,
+      "sample_games": 533,
+      "seasons": [
+        2024,
+        2025
+      ],
+      "source": "artifacts/ats_consensus_gap_20261212/results.json",
+      "standard_error": 0.0007461266725627827
+    },
+    "ats_consensus_gap_20261212_forward_log_loss_improvement": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Changed picks 19-13. Two-sided exact p 0.37709. Previously mined archive. No applicable closing ground.",
+      "closing_ground": null,
+      "description": "Earlier seasons only. Opener log loss reduction from adding the last pre-cutoff cross-book median minus the opener and the leader move to the frozen four-term recipe.",
+      "effect": 0.002082228246624137,
+      "effect_units": "log_loss_improvement",
+      "family": "ats_consensus_gap_20261212",
+      "interval": [
+        -0.0009213691849671746,
+        0.005064168265294269
+      ],
+      "league": "nfl",
+      "notes": "Six paired looks. The two designs reuse games. Accuracy is primary only in the forward replay. Week bootstrap with half credit for tied draws. No 2026 results used. See docs/ats_consensus_gap.md.",
+      "plain_summary": "Does the latest spread across sportsbooks help when the usual line movement misses part of the change since the opener?",
+      "probability_positive": 0.91265,
+      "recorded_at": "2026-12-12",
+      "reliability": null,
+      "sample_blocks": 36,
+      "sample_games": 533,
+      "seasons": [
+        2024,
+        2025
+      ],
+      "source": "artifacts/ats_consensus_gap_20261212/results.json",
+      "standard_error": 0.0015323419583054458
+    },
+    "ats_consensus_gap_20261212_loso_accuracy_points": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Changed picks 30-31. Two-sided exact p 1.00000. Previously mined archive. No applicable closing ground.",
+      "closing_ground": null,
+      "description": "Leave one season out, retrospective. Opener accuracy in percentage points from adding the last pre-cutoff cross-book median minus the opener and the leader move to the frozen four-term recipe.",
+      "effect": -0.1251564455569462,
+      "effect_units": "accuracy_points",
+      "family": "ats_consensus_gap_20261212",
+      "interval": [
+        -2.360248447204969,
+        2.0330368487928845
+      ],
+      "league": "nfl",
+      "notes": "Six paired looks. The two designs reuse games. Accuracy is primary only in the forward replay. Week bootstrap with half credit for tied draws. No 2026 results used. See docs/ats_consensus_gap.md.",
+      "plain_summary": "Does the latest spread across sportsbooks help when the usual line movement misses part of the change since the opener?",
+      "probability_positive": 0.461025,
+      "recorded_at": "2026-12-12",
+      "reliability": null,
+      "sample_blocks": 54,
+      "sample_games": 799,
+      "seasons": [
+        2023,
+        2025
+      ],
+      "source": "artifacts/ats_consensus_gap_20261212/results.json",
+      "standard_error": 1.1256445289293098
+    },
+    "ats_consensus_gap_20261212_loso_brier_improvement": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Changed picks 30-31. Two-sided exact p 1.00000. Previously mined archive. No applicable closing ground.",
+      "closing_ground": null,
+      "description": "Leave one season out, retrospective. Opener Brier score reduction from adding the last pre-cutoff cross-book median minus the opener and the leader move to the frozen four-term recipe.",
+      "effect": 0.0006265715345009138,
+      "effect_units": "brier_improvement",
+      "family": "ats_consensus_gap_20261212",
+      "interval": [
+        -0.0012707309077608618,
+        0.0024350970506995437
+      ],
+      "league": "nfl",
+      "notes": "Six paired looks. The two designs reuse games. Accuracy is primary only in the forward replay. Week bootstrap with half credit for tied draws. No 2026 results used. See docs/ats_consensus_gap.md.",
+      "plain_summary": "Does the latest spread across sportsbooks help when the usual line movement misses part of the change since the opener?",
+      "probability_positive": 0.74935,
+      "recorded_at": "2026-12-12",
+      "reliability": null,
+      "sample_blocks": 54,
+      "sample_games": 799,
+      "seasons": [
+        2023,
+        2025
+      ],
+      "source": "artifacts/ats_consensus_gap_20261212/results.json",
+      "standard_error": 0.0009489516111236998
+    },
+    "ats_consensus_gap_20261212_loso_log_loss_improvement": {
+      "category": "market",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "Changed picks 30-31. Two-sided exact p 1.00000. Previously mined archive. No applicable closing ground.",
+      "closing_ground": null,
+      "description": "Leave one season out, retrospective. Opener log loss reduction from adding the last pre-cutoff cross-book median minus the opener and the leader move to the frozen four-term recipe.",
+      "effect": 0.0013320020145448838,
+      "effect_units": "log_loss_improvement",
+      "family": "ats_consensus_gap_20261212",
+      "interval": [
+        -0.002570038834010103,
+        0.0050813796138748386
+      ],
+      "league": "nfl",
+      "notes": "Six paired looks. The two designs reuse games. Accuracy is primary only in the forward replay. Week bootstrap with half credit for tied draws. No 2026 results used. See docs/ats_consensus_gap.md.",
+      "plain_summary": "Does the latest spread across sportsbooks help when the usual line movement misses part of the change since the opener?",
+      "probability_positive": 0.7551,
+      "recorded_at": "2026-12-12",
+      "reliability": null,
+      "sample_blocks": 54,
+      "sample_games": 799,
+      "seasons": [
+        2023,
+        2025
+      ],
+      "source": "artifacts/ats_consensus_gap_20261212/results.json",
+      "standard_error": 0.001956393357734206
+    }
+  }
+}
