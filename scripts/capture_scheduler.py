@@ -3161,6 +3161,34 @@ SCHEDULE: tuple[Job, ...] = (
         for day in DAYS
         for at in ("00:30", "03:30", "06:30", "09:30", "12:30", "15:30", "18:30", "21:30")
     ),
+    *(
+        Job(
+            f"ats_consensus_{day}_{at.replace(':', '')}",
+            day,
+            at,
+            60,
+            [
+                str(UV),
+                "run",
+                "--no-sync",
+                "python",
+                str(REPO / "scripts" / "ats_consensus_forward.py"),
+                "capture",
+            ],
+            True,
+            "Record the 2026 consensus comparison after private quotes, before the "
+            "earlier of kickoff and Sunday 12:45 ET. Research only.",
+            added_on="2026-12-12",
+        )
+        for day, at in (
+            ("wed", "19:25"),
+            ("thu", "19:52"),
+            ("fri", "12:40"),
+            ("sat", "10:40"),
+            ("sun", "08:48"),
+            ("sun", "12:27"),
+        )
+    ),
 )
 
 
@@ -3800,7 +3828,14 @@ RECORDING_FLAGS: frozenset[str] = frozenset(
 
 def dry_command(command: list[str]) -> list[str]:
     stripped = [token for token in command if token not in RECORDING_FLAGS]
-    if "independent-validation" in stripped and "capture" in stripped and "--dry" not in stripped:
+    if (
+        (
+            "independent-validation" in stripped
+            or (len(stripped) >= 6 and Path(stripped[4]).name == "ats_consensus_forward.py")
+        )
+        and "capture" in stripped
+        and "--dry" not in stripped
+    ):
         return [*stripped, "--dry"]
     if (
         len(stripped) >= 6
