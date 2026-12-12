@@ -30,6 +30,7 @@ from nfl_ats.key_line_pick_read import is_half_point_line
 from nfl_ats.lineage import FIELD_MARKET_LINE, CardLineage
 from nfl_ats.market_decomposition import GameExplanation, explain_game_structured
 from nfl_ats.pick_probability import (
+    CONSENSUS_GAP_COLUMN,
     FLAG_SUM_COLUMN,
     HOOK_COLUMN,
     MARKET_LINE_PROBABILITY_COLUMN,
@@ -638,6 +639,9 @@ def _situational_adjustment_sentence(overlays: OverlaysComponent, carries_pick_t
 def _term_effect_points(
     model: PickProbabilityModel, row: Mapping[str, Any], pick_is_home: bool, term: str
 ) -> float | None:
+    model = model.for_game(row)
+    if term == "consensus" and model.consensus_gap is None:
+        return None
     base_value = _finite_float(row.get(MARKET_LINE_PROBABILITY_COLUMN))
     if base_value is None:
         return None
@@ -645,6 +649,7 @@ def _term_effect_points(
         "flags": _finite_float(row.get(FLAG_SUM_COLUMN)) or 0.0,
         "move": _finite_float(row.get(MOVE_COLUMN)) or 0.0,
         "available": _finite_float(row.get(MOVE_AVAILABLE_COLUMN)) or 0.0,
+        "consensus": _finite_float(row.get(CONSENSUS_GAP_COLUMN)),
         "hook": (_finite_float(row.get(HOOK_COLUMN)) or 0.0) if model.has_pool_hook else None,
     }
 
@@ -658,12 +663,17 @@ def _term_effect_points(
                 pd.Series([merged["move"]], dtype=float),
                 pd.Series([merged["available"]], dtype=float),
                 None if hook is None else pd.Series([hook], dtype=float),
+                pd.Series([merged["consensus"]], dtype=float)
+                if model.consensus_gap is not None
+                else None,
             ).iloc[0]
         )
 
-    removed = {"flags": {"flags": 0.0}, "move": {"move": 0.0, "available": 0.0}}.get(
-        term, {"hook": 0.0}
-    )
+    removed = {
+        "flags": {"flags": 0.0},
+        "move": {"move": 0.0, "available": 0.0},
+        "consensus": {"consensus": 0.0},
+    }.get(term, {"hook": 0.0})
     if term == "hook" and values["hook"] is None:
         return None
     difference = home({}) - home(removed)
@@ -679,6 +689,11 @@ def served_terms_sentence(
     phrases: list[str] = []
     opposed: list[str] = []
     for term, toward, against in (
+        (
+            "consensus",
+            f"the wider sportsbook market gives {pick_side} more support than the early movers",
+            f"the wider sportsbook market gives {pick_side} less support than the early movers",
+        ),
         (
             "move",
             f"the betting line has moved toward {pick_side} since midweek",

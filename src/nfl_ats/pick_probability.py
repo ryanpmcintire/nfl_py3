@@ -54,6 +54,9 @@ MOVE_TERM = "move_toward_home"
 MOVE_AVAILABLE_TERM = "move_available"
 INTERCEPT_TERM = "intercept"
 HOOK_TERM = "pool_hook"
+CONSENSUS_GAP_COLUMN = "consensus_gap"
+CONSENSUS_BOOKS_COLUMN = "consensus_books"
+CONSENSUS_POLICY = "ats_consensus_gap_v1"
 COEFFICIENT_TERMS = (
     INTERCEPT_TERM,
     MODEL_LOGIT_TERM,
@@ -190,6 +193,13 @@ class PickProbabilityModel:
     counted_flag_columns: tuple[str, ...] = COUNTED_FLAG_COLUMNS
     pool_hook: float = 0.0
     hook_push_mass: tuple[tuple[float, float], ...] = ()
+    consensus_gap: float | None = None
+    reference: PickProbabilityModel | None = None
+
+    def for_game(self, row: Mapping[str, Any] | pd.Series) -> PickProbabilityModel:
+        if self.reference is not None and pd.isna(row.get(CONSENSUS_GAP_COLUMN)):
+            return self.reference
+        return self
 
     @property
     def has_pool_hook(self) -> bool:
@@ -216,6 +226,7 @@ class PickProbabilityModel:
         move_toward_home: pd.Series,
         move_available: pd.Series,
         pool_hook: pd.Series | None = None,
+        consensus_gap: pd.Series | None = None,
     ) -> pd.Series:
 
         stated = pd.to_numeric(model_home_probability, errors="coerce").clip(
@@ -231,6 +242,10 @@ class PickProbabilityModel:
         )
         if pool_hook is not None:
             z = z + self.pool_hook * pd.to_numeric(pool_hook, errors="coerce").fillna(0.0)
+        if self.consensus_gap is not None:
+            if consensus_gap is None or not np.isfinite(consensus_gap).all():
+                raise DataContractError("Consensus calibration requires a finite spread gap")
+            z = z + self.consensus_gap * consensus_gap
         bounded = np.clip(z.to_numpy(dtype=float), -35.0, 35.0)
         return pd.Series(1.0 / (1.0 + np.exp(-bounded)), index=stated.index, dtype=float)
 
@@ -278,6 +293,11 @@ class PickProbabilityModel:
                 MOVE_TERM: self.move_toward_home,
                 MOVE_AVAILABLE_TERM: self.move_available,
                 **({HOOK_TERM: self.pool_hook} if self.has_pool_hook else {}),
+                **(
+                    {CONSENSUS_GAP_COLUMN: self.consensus_gap}
+                    if self.consensus_gap is not None
+                    else {}
+                ),
             },
             "hook_push_mass": [list(pair) for pair in self.hook_push_mass],
             "strength_bands": [band.to_dict() for band in self.strength_bands],
@@ -324,6 +344,11 @@ class PickProbabilityModel:
         hook_raw = payload.get("hook_push_mass") or []
         hook_mass = tuple((float(pair[0]), float(pair[1])) for pair in hook_raw)
         hook_coefficient = float(raw[HOOK_TERM]) if hook_mass and HOOK_TERM in raw else 0.0
+        gap = float(raw[CONSENSUS_GAP_COLUMN]) if CONSENSUS_GAP_COLUMN in raw else None
+        if (payload.get("policy") == CONSENSUS_POLICY) != (gap is not None) or (
+            gap is not None and not np.isfinite(gap)
+        ):
+            raise PickProbabilitySourceError("Inconsistent consensus coefficients")
         strength_raw = payload.get("strength_bands")
         if not isinstance(strength_raw, Sequence) or len(strength_raw) != len(STRENGTH_WORDS):
             raise PickProbabilitySourceError(
@@ -365,6 +390,7 @@ class PickProbabilityModel:
             counted_flag_columns=counted,
             pool_hook=hook_coefficient,
             hook_push_mass=hook_mass,
+            consensus_gap=gap,
         )
 
 
@@ -733,6 +759,7 @@ def market_move_toward_home(
     *,
     now: datetime | None = None,
     feature_version: str = MARKET_MOVE_FEATURE_LEGACY,
+    strict: bool = False,
 ) -> pd.DataFrame:
 
     if feature_version not in MARKET_MOVE_FEATURE_VERSIONS:
@@ -747,6 +774,8 @@ def market_move_toward_home(
 
         quotes = load_decision_quotes(data_root / "market" / "raw", capture_kind=LIVE_CAPTURE_KIND)
         if quotes.empty:
+            if strict:
+                raise DataContractError("The live spread archive has no usable quotes")
             return empty
         kickoff = pd.to_datetime(predictions["kickoff"], utc=True, errors="coerce")
         if kickoff.isna().all():
@@ -767,6 +796,8 @@ def market_move_toward_home(
             include_sunday=feature_version == MARKET_MOVE_FEATURE_SUNDAY,
         )
     except (ImportError, KeyError, OSError, ValueError, DataContractError):
+        if strict:
+            raise
         return empty
     move = pd.to_numeric(exposure["leader_median_net_move"], errors="coerce").fillna(0.0)
     available = pd.to_numeric(exposure["leader_books"], errors="coerce").fillna(0.0).gt(0)
@@ -860,9 +891,10 @@ def calibrated_pick_probability(
     joined = frame[["game_id", "home_team", "away_team", "home_cover_probability"]].merge(
         resolved_flags[["game_id", FLAG_SUM_COLUMN]], on="game_id", how="left"
     )
-    joined = joined.merge(
-        resolved_move[["game_id", MOVE_COLUMN, MOVE_AVAILABLE_COLUMN]], on="game_id", how="left"
-    )
+    move_columns = ["game_id", MOVE_COLUMN, MOVE_AVAILABLE_COLUMN]
+    if model.consensus_gap is not None:
+        move_columns.extend([CONSENSUS_GAP_COLUMN, CONSENSUS_BOOKS_COLUMN])
+    joined = joined.merge(resolved_move[move_columns], on="game_id", how="left")
     if len(joined) != len(frame):
         raise DataContractError("Pick-probability inputs dropped or duplicated games")
     joined[FLAG_SUM_COLUMN] = joined[FLAG_SUM_COLUMN].fillna(0.0)
@@ -881,13 +913,23 @@ def calibrated_pick_probability(
             .fillna(0.0)
         )
         joined[HOOK_COLUMN] = applied[HOOK_COLUMN].to_numpy(dtype=float)
-    home_probability = model.home_probability(
+    inputs = (
         base_home,
         joined[FLAG_SUM_COLUMN],
         joined[MOVE_COLUMN],
         joined[MOVE_AVAILABLE_COLUMN],
         joined[HOOK_COLUMN] if model.has_pool_hook else None,
     )
+    gap = joined.get(CONSENSUS_GAP_COLUMN)
+    home_probability = model.home_probability(
+        *inputs, consensus_gap=gap.fillna(0.0) if gap is not None else None
+    )
+    if gap is not None and gap.isna().any():
+        if model.reference is None:
+            raise DataContractError("Missing market coverage without a reference calibration")
+        home_probability = home_probability.where(
+            gap.notna(), model.reference.home_probability(*inputs)
+        )
     pick_home = home_probability.ge(0.5)
     pick_probability = home_probability.where(pick_home, 1.0 - home_probability)
     result = pd.DataFrame(
@@ -907,6 +949,15 @@ def calibrated_pick_probability(
     result[CALIBRATED_STRENGTH_WORD_COLUMN] = model.strength_words(
         result[CALIBRATED_PICK_PROBABILITY_COLUMN]
     )
+    if gap is not None:
+        result[CONSENSUS_GAP_COLUMN] = gap
+        result[CONSENSUS_BOOKS_COLUMN] = joined[CONSENSUS_BOOKS_COLUMN]
+        if model.reference is not None:
+            result.loc[gap.isna(), CALIBRATED_STRENGTH_WORD_COLUMN] = (
+                model.reference.strength_words(
+                    result.loc[gap.isna(), CALIBRATED_PICK_PROBABILITY_COLUMN]
+                )
+            )
     result["pick_team"] = np.where(pick_home, joined["home_team"], joined["away_team"])
     return result
 
@@ -931,6 +982,9 @@ def attach_pick_probability(
     frame = predictions.reset_index(drop=True).copy()
     frame["game_id"] = frame["game_id"].astype(str)
     lookup = served.set_index("game_id")
+    if model.consensus_gap is not None:
+        for name in (CONSENSUS_GAP_COLUMN, CONSENSUS_BOOKS_COLUMN):
+            frame[name] = frame["game_id"].map(lookup[name])
     frame[MODEL_HOME_PROBABILITY_COLUMN] = (
         frame["game_id"].map(lookup[MODEL_HOME_PROBABILITY_COLUMN]).astype(float)
     )
@@ -1110,6 +1164,12 @@ def landing_rate_sentence(model: PickProbabilityModel | None, *, move_used: bool
 
     if model is None:
         return ""
+    if model.consensus_gap is not None:
+        return (
+            "Cover chances exclude ties. When enough lines are available, we compare the "
+            "middle spread across sportsbooks with the pool spread and account for line "
+            "moves already reflected in the pick."
+        )
     graded = model.graded_games(move_used=move_used)
     strong = model.landing_rate("strong", move_used=move_used)
     slight = model.landing_rate("slight", move_used=move_used)

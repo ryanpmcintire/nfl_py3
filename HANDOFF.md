@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-12T21:39:55.707925+00:00`
+Refreshed at: `2026-12-12T22:35:50.084907+00:00`
 
 ## Start here
 
@@ -21,17 +21,21 @@ Refreshed at: `2026-12-12T21:39:55.707925+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `342e4de227f4` — Evaluate the deadline consensus gap against earlier-season ATS fits
-- Pending change set: 443 paths
-  - ` M CURRENT_PREDICTIONS.md`
-  - ` M README.md`
-  - ` M docs/findings.html`
-  - ` M docs/history.html`
-  - ` M docs/index.html`
+- Baseline commit: `8815bd4d6b94` — Freeze the ATS consensus comparison and capture paired forecasts before kickoff
+- Pending change set: 451 paths
+  - `M  CURRENT_PREDICTIONS.md`
+  - `M  HANDOFF.md`
+  - `M  README.md`
+  - `M  docs/ats_consensus_forward.md`
+  - `M  docs/findings.html`
+  - `M  docs/history.html`
+  - `M  docs/index.html`
+  - `M  docs/lanes/ats-consensus-forward.md`
   - ` M docs/lead64_freshness_audit.md`
-  - ` M docs/model.html`
-  - ` M docs/move_reasons.json`
-  - ` M scripts/capture_scheduler.py`
+  - `M  docs/model.html`
+  - `M  docs/move_reasons.json`
+  - `A  scripts/activate_ats_consensus.py`
+  - `M  scripts/capture_scheduler.py`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
   - ` M scripts/lead102_blinded_read.py`
@@ -39,11 +43,7 @@ Refreshed at: `2026-12-12T21:39:55.707925+00:00`
   - ` M scripts/lead89_stage_features.py`
   - ` M scripts/mod23_unit10b.py`
   - ` M scripts/mod23_unit10r_wide.py`
-  - ` M scripts/mod23_unit6b.py`
-  - ` M scripts/mod23_unit8.py`
-  - ` M scripts/mod23_unit8_span.py`
-  - ` M scripts/mod23_unit9b.py`
-  - ...and 423 more
+  - ...and 431 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -63,7 +63,7 @@ The 52.69% figure is the distinct secondary close-grade historical classificatio
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `4ea6c65617bab793`, published `2026-12-12T18:52:24.657269+00:00`. It is an early, mutable research preview.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `4ea6c65617bab793`, published `2026-12-12T22:24:13.930956+00:00`. It is an early, mutable research preview.
 
 ## Local reproducibility inventory
 

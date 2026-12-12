@@ -40,6 +40,7 @@ from nfl_ats.market_decomposition import FAMILY_PHRASES
 from nfl_ats.pick_probability import (
     BASE_PROBABILITY_POLICY,
     CALIBRATED_PICK_PROBABILITY_COLUMN,
+    CONSENSUS_GAP_COLUMN,
     FLAG_SUM_COLUMN,
     MARKET_LINE_PROBABILITY_COLUMN,
     MOVE_AVAILABLE_COLUMN,
@@ -2174,6 +2175,7 @@ def _build_headline_stats(
     active: Mapping[str, Any],
     *,
     prospective_scoreboard: ProspectiveScoreboard,
+    calibration: PickProbabilityModel | None = None,
 ) -> HeadlineStats:
     method = str(active.get("method") or "")
     feature_profile = active.get("feature_profile")
@@ -2302,6 +2304,30 @@ def _build_headline_stats(
     gate_text = rule_gate_sentence(artifacts_root)
     if gate_text:
         selection_caveat_text = f"{selection_caveat_text} {gate_text}"
+    if calibration is not None and calibration.consensus_gap is not None:
+        from nfl_ats.consensus import release
+        from nfl_ats.data import DataContractError
+
+        if calibration.reference is None:
+            raise DataContractError("Missing reference for the consensus evaluation")
+        consensus = release(artifacts_root, calibration.reference)
+        if consensus is None or consensus["artifact"] != calibration.artifact:
+            raise DataContractError("The historical record and served consensus model differ")
+        metrics = consensus["forward"]["metrics"]["challenger"]
+        count = int(metrics["games"])
+        wins = int(metrics["correct"])
+        first, last = min(consensus["seasons"]), max(consensus["seasons"])
+        played_card_pct = 100.0 * wins / count
+        played_card_stale = False
+        played_card_caption = (
+            f"The broader market model picked {wins} of {count} games correctly at opening "
+            f"spreads from {first} to {last}. Each season used only earlier seasons for training."
+        )
+        played_card_foot_text = f"{wins} of {count} at the opening spread · {first} to {last}"
+        selection_caveat_text = (
+            "Historical opening spreads can differ from the pool lines. "
+            "This record measures past picks and does not predict any one game's chance."
+        )
     prior_chain_caption = f"{games_text} · a reference point, no margin of error shown."
     season_count = 0
     seasons_above_coin_flip = None
@@ -2953,6 +2979,7 @@ def _with_move_reasons(
 
 
 def _pool_hook_effect(model: Any, row: pd.Series, pick_is_home: bool) -> float | None:
+    model = model.for_game(row)
     if not model.has_pool_hook:
         return None
     base = pd.Series([_number(row.get(MARKET_LINE_PROBABILITY_COLUMN))], dtype=float)
@@ -2963,8 +2990,13 @@ def _pool_hook_effect(model: Any, row: pd.Series, pick_is_home: bool) -> float |
         for column in (FLAG_SUM_COLUMN, MOVE_COLUMN, MOVE_AVAILABLE_COLUMN)
     ]
     hook = pd.Series([_number(row.get(HOOK_COLUMN)) or 0.0], dtype=float)
-    served = float(model.home_probability(base, *inputs, hook).iloc[0])
-    without = float(model.home_probability(base, *inputs, hook * 0.0).iloc[0])
+    gap = (
+        pd.Series([row.get(CONSENSUS_GAP_COLUMN)], dtype=float)
+        if model.consensus_gap is not None
+        else None
+    )
+    served = float(model.home_probability(base, *inputs, hook, gap).iloc[0])
+    without = float(model.home_probability(base, *inputs, hook * 0.0, gap).iloc[0])
     return (served - without) * (1.0 if pick_is_home else -1.0)
 
 
@@ -4901,7 +4933,10 @@ def load_board_content(
         served_decisions, challenger_decisions, outcomes
     )
     headline = _build_headline_stats(
-        artifacts_root, artifacts.active, prospective_scoreboard=prospective_scoreboard
+        artifacts_root,
+        artifacts.active,
+        prospective_scoreboard=prospective_scoreboard,
+        calibration=pick_probability,
     )
     season_record = _build_season_record(
         served_decisions,

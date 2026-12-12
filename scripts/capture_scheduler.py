@@ -473,6 +473,18 @@ def _inactives_capture(slot: str) -> list[str]:
     ]
 
 
+def _december_study(study: str) -> list[str]:
+    return [
+        str(UV),
+        "run",
+        "--no-sync",
+        "python",
+        str(REPO / "scripts" / "run_dec12_study.py"),
+        study,
+        "capture",
+    ]
+
+
 SCHEDULE: tuple[Job, ...] = (
     *(
         Job(
@@ -480,7 +492,7 @@ SCHEDULE: tuple[Job, ...] = (
             day,
             at,
             60,
-            _cli("independent-validation", "capture"),
+            _december_study("independent-validation"),
             True,
             "Capture frozen combined and raw probabilities for the declared future cohort; "
             "retain the last eligible observation before the normal pool lock.",
@@ -3167,14 +3179,7 @@ SCHEDULE: tuple[Job, ...] = (
             day,
             at,
             60,
-            [
-                str(UV),
-                "run",
-                "--no-sync",
-                "python",
-                str(REPO / "scripts" / "ats_consensus_forward.py"),
-                "capture",
-            ],
+            _december_study("ats-consensus"),
             True,
             "Record the 2026 consensus comparison after private quotes, before the "
             "earlier of kickoff and Sunday 12:45 ET. Research only.",
@@ -3831,7 +3836,10 @@ def dry_command(command: list[str]) -> list[str]:
     if (
         (
             "independent-validation" in stripped
-            or (len(stripped) >= 6 and Path(stripped[4]).name == "ats_consensus_forward.py")
+            or (
+                len(stripped) >= 6
+                and Path(stripped[4]).name in {"ats_consensus_forward.py", "run_dec12_study.py"}
+            )
         )
         and "capture" in stripped
         and "--dry" not in stripped

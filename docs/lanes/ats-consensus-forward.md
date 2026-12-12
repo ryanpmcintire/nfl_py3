@@ -4,9 +4,14 @@
 
 Improve opener ATS picks without assuming an accuracy limit. Compare the
 [frozen challenger](../ats_consensus_forward.md) on future pool decisions.
-Keep the served card and independent validation unchanged.
+Serve the owner-approved challenger and preserve both original comparisons.
 
 ## State
+
+**Measured** on December 12. The challenger is active on every open Week 14
+game. The generated site and both cards matched 14 of 14 pregame predictions,
+with ten displayed changes and no side changes. Thursday remained locked.
+Both studies now use the [isolated runner](../ats_consensus_forward.md#study-commands-after-promotion).
 
 **Measured** on December 12, 2026. The [registration](../../registry/studies/ats_consensus_forward_2026.json)
 covers 78 games. The first capture at 16:34 Eastern covered 14 of 14 open
@@ -28,8 +33,13 @@ single file. MANUAL-RUN OK applies to the six MANUAL-DRY-RUN entries below.
 python scripts/ats_consensus_forward.py enroll --dry
 python scripts/ats_consensus_forward.py enroll
 python scripts/ats_consensus_forward.py capture
-python scripts/ats_consensus_forward.py status
-python scripts/ats_consensus_forward.py score
+python scripts/run_dec12_study.py freeze
+python scripts/run_dec12_study.py ats-consensus status
+python scripts/run_dec12_study.py independent-validation status
+python scripts/activate_ats_consensus.py
+python scripts/activate_ats_consensus.py --activate
+nfl-ats publish-predictions --no-board
+nfl-ats publish-board
 python scripts/capture_scheduler.py --once
 python scripts/capture_scheduler.py --status --brief
 python scripts/capture_scheduler.py --run-job ats_consensus_wed_1925 --dry
@@ -52,8 +62,9 @@ nfl-ats handoff --check
 **Measured** after restart, code and schedule current. All active feeds
 fresh. Health still fails with 50 pre-existing unacknowledged windows.
 The one new Saturday window closed before enrollment and is acknowledged.
-Both scripts pass Ruff and 1,645 tests passed. Whole-repository checks still
-flag 248 files for formatting, 5,696 lint issues and 18 type errors.
+All changed scripts pass Ruff and 1,645 tests passed. The ten independent
+validation jobs also returned MANUAL-DRY-RUN OK via the scheduler. Repository
+format, lint and type checks still report issues elsewhere.
 
 ## Next
 

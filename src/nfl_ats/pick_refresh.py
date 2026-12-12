@@ -50,6 +50,7 @@ from nfl_ats.outcomes import MARGIN_DISTRIBUTION_METHODS, fit_margin_models_for_
 from nfl_ats.pick_probability import (
     CALIBRATED_HOME_PROBABILITY_COLUMN,
     CALIBRATED_PICK_SIDE_COLUMN,
+    CONSENSUS_GAP_COLUMN,
     FLAG_SUM_COLUMN,
     MODEL_HOME_PROBABILITY_COLUMN,
     MOVE_AVAILABLE_COLUMN,
@@ -226,6 +227,8 @@ SERVED_TERM_NUMERIC_COLUMNS: tuple[str, ...] = (
     "served_move_contribution",
     "served_move_available",
     "served_move_available_contribution",
+    "served_consensus_gap",
+    "served_consensus_contribution",
     "served_hook_mass",
     "served_hook_contribution",
     "served_home_logit",
@@ -335,6 +338,8 @@ def _served_terms(
             served_pick_side="HOME" if base >= PICK_SIDE_FLOOR else "AWAY",
         )
         return record
+    pick_model = pick_model.for_game(served)
+    gap = _finite_or_zero(served.get(CONSENSUS_GAP_COLUMN))
     flag_sum = _finite_or_zero(served.get(FLAG_SUM_COLUMN))
     move = _finite_or_zero(served.get(MOVE_COLUMN))
     move_available = _finite_or_zero(served.get(MOVE_AVAILABLE_COLUMN))
@@ -345,6 +350,7 @@ def _served_terms(
         "served_flag_contribution": pick_model.flag_sum * flag_sum,
         "served_move_contribution": pick_model.move_toward_home * move,
         "served_move_available_contribution": pick_model.move_available * move_available,
+        "served_consensus_contribution": (pick_model.consensus_gap or 0.0) * gap,
         "served_hook_contribution": pick_model.pool_hook * hook,
     }
     record.update(contributions)
@@ -352,6 +358,7 @@ def _served_terms(
         served_flag_sum=flag_sum,
         served_move_toward_home=move,
         served_move_available=move_available,
+        served_consensus_gap=gap,
         served_hook_mass=hook,
         served_home_logit=float(sum(contributions.values())),
         served_home_cover_probability=float(served[CALIBRATED_HOME_PROBABILITY_COLUMN]),
@@ -1364,12 +1371,17 @@ def plan_refresh(
 
             new_prob = float(row["home_cover_probability"])
             model_only_side = "HOME" if new_prob >= 0.5 else "AWAY"
+            served_game = (
+                None if served_probabilities is None else served_probabilities.loc[game_id]
+            )
+            if isinstance(served_game, pd.DataFrame):
+                raise DataContractError(f"Duplicate served probability for {game_id}")
             served_terms = _served_terms(
-                None if served_probabilities is None else served_probabilities.loc[game_id],
+                served_game,
                 served_pick_model,
                 model_home_probability=new_prob,
                 input_row_sha256=(
-                    _input_row_sha256(input_rows.loc[game_id])
+                    _input_row_sha256(cast(pd.Series, input_rows.loc[game_id]))
                     if game_id in input_rows.index
                     else ""
                 ),
@@ -1467,7 +1479,11 @@ def plan_refresh(
                 new_side = handle_side
             if served_probabilities is not None:
                 new_side = str(served_probabilities.loc[game_id, CALIBRATED_PICK_SIDE_COLUMN])
-                policy = PICK_PROBABILITY_POLICY
+                policy = (
+                    served_pick_model.for_game(served_game).policy
+                    if served_pick_model is not None and served_game is not None
+                    else PICK_PROBABILITY_POLICY
+                )
                 handle_pre_rule_side = new_side
             consensus_arm_side = (
                 consensus_side

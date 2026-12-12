@@ -122,6 +122,8 @@ _PICK_REVISION_LEDGER_COLUMNS: tuple[str, ...] = (
     "served_move_contribution",
     "served_move_available",
     "served_move_available_contribution",
+    "served_consensus_gap",
+    "served_consensus_contribution",
     "served_hook_mass",
     "served_hook_contribution",
     "served_home_logit",

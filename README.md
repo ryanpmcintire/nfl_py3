@@ -11,7 +11,7 @@ and evaluates model choices with nested chronological walk-forward tests.
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
-Active model: weak stack (market residual). Its distinct close-graded chronological 2018-2025 evaluation classified **1,195 of 2,268 non-push games correctly (52.69%)**. The 95% range was 50.48%-54.72%. The model's baseline comparison is the separate opener-graded accuracy rule documented in `docs/opener_evaluation.md`.
+Active model: weak stack (market residual). Its distinct close-graded chronological 2018-2025 evaluation classified **1,195 of 2,268 non-push games correctly (52.69%)**. The 95% range was 50.52%-54.73%. The model's baseline comparison is the separate opener-graded accuracy rule documented in `docs/opener_evaluation.md`.
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
@@ -19,20 +19,20 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 10 | MIN at NE  | NE +5.5          | 51.3%          |
-| Sun, Dec 13 | ATL at CLE | ATL +4.5         | 59.7%          |
-| Sun, Dec 13 | BUF at GB  | BUF -2.5         | 55.5%          |
-| Sun, Dec 13 | CHI at MIA | MIA +17.5        | 51.9%          |
-| Sun, Dec 13 | DEN at NYJ | DEN -2.5         | 53.8%          |
-| Sun, Dec 13 | HOU at WAS | HOU -2.5         | 52.9%          |
-| Sun, Dec 13 | IND at PHI | IND +3.5         | 53.4%          |
-| Sun, Dec 13 | KC at CIN  | KC -2.5          | 54.9%          |
-| Sun, Dec 13 | LAC at LV  | LAC +3.5         | 59.8%          |
-| Sun, Dec 13 | LA at SF   | LA +6.5          | 53.8%          |
-| Sun, Dec 13 | NO at CAR  | ★ NO +5.5        | 60.5%          |
-| Sun, Dec 13 | NYG at SEA | SEA -7.5         | 58.4%          |
+| Thu, Dec 10 | MIN at NE  | MIN -5.5         | 51.5%          |
+| Sun, Dec 13 | ATL at CLE | ATL +4.5         | 58.9%          |
+| Sun, Dec 13 | BUF at GB  | BUF -2.5         | 54.7%          |
+| Sun, Dec 13 | CHI at MIA | MIA +17.5        | 55.8%          |
+| Sun, Dec 13 | DEN at NYJ | DEN -2.5         | 56.1%          |
+| Sun, Dec 13 | HOU at WAS | HOU -2.5         | 52.7%          |
+| Sun, Dec 13 | IND at PHI | IND +3.5         | 55.7%          |
+| Sun, Dec 13 | KC at CIN  | KC -2.5          | 53.1%          |
+| Sun, Dec 13 | LAC at LV  | LAC +3.5         | 59.3%          |
+| Sun, Dec 13 | LA at SF   | LA +6.5          | 56.4%          |
+| Sun, Dec 13 | NO at CAR  | ★ NO +5.5        | 60.4%          |
+| Sun, Dec 13 | NYG at SEA | SEA -7.5         | 64.0%          |
 | Sun, Dec 13 | TB at BAL  | TB +2.5          | 50.1%          |
-| Sun, Dec 13 | TEN at DET | DET -8.5         | 54.0%          |
+| Sun, Dec 13 | TEN at DET | DET -8.5         | 57.9%          |
 | Mon, Dec 14 | PIT at JAX | JAX -6.5         | 51.6%          |
 
 [Open the standalone card](CURRENT_PREDICTIONS.md) for provenance and interpretation.
@@ -46,10 +46,10 @@ close. A close-graded number alone is never grounds to reject a candidate
 (see `AGENTS.md`); it is reported below only as the secondary figure it is.
 
 <!-- ACTIVE_MODEL_STATE:START -->
-Active model: `market_residual` with `weak_stack` features (`e417e8db0d8301a9`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
+Active model: `market_residual` with `weak_stack` features (`4ea6c65617bab793`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
 
-- **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.36%** on **1,537 paired games**, week-blocked 95% interval [50.81%, 55.85%].
-- Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.69%** (1,195 of 2,268 non-push games), week-blocked 95% interval [50.48%, 54.72%].
+- **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.43%** on **1,537 paired games**, week-blocked 95% interval [50.88%, 55.90%].
+- Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.69%** (1,195 of 2,268 non-push games), week-blocked 95% interval [50.52%, 54.73%].
 
 Neither figure is a game-specific probability, and neither is proof of a profitable or stable market edge (see `AGENTS.md`).
 <!-- ACTIVE_MODEL_STATE:END -->

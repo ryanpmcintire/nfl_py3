@@ -471,6 +471,8 @@ def resolve_card_probabilities(
     artifacts_root: Path | None = None,
 ) -> CardProbabilities:
 
+    from nfl_ats.consensus import apply_consensus, consensus_window, release
+
     pick_probability = (
         load_pick_probability_model_or_none(artifacts_root) if artifacts_root is not None else None
     )
@@ -489,6 +491,12 @@ def resolve_card_probabilities(
         if require_fresh_arrest_overlay:
             raise FileNotFoundError("Four-overlay production policy requires a data root")
     else:
+        consensus = (
+            release(artifacts_root, pick_probability)
+            if artifacts_root is not None and pick_probability is not None
+            else None
+        )
+        window = consensus_window(predictions, consensus, now) if consensus else None
         try:
             schedules, _team_stats = load_verified_snapshot(latest_snapshot(data_root / "raw"))
             repo_root = data_root.resolve().parent
@@ -524,7 +532,8 @@ def resolve_card_probabilities(
             served_move = market_move_toward_home(
                 predictions,
                 data_root,
-                now=now,
+                now=min(window[1], window[2]).to_pydatetime() if window is not None else now,
+                strict=consensus is not None,
                 feature_version=(
                     pick_probability.market_move_feature_version
                     if pick_probability is not None
@@ -532,15 +541,26 @@ def resolve_card_probabilities(
                 ),
             )
         except (FileNotFoundError, OSError, ValueError, DataContractError):
-            if require_fresh_arrest_overlay:
+            if require_fresh_arrest_overlay or consensus is not None:
                 raise
             production_overlay = None
+        if (
+            served_move is not None
+            and consensus is not None
+            and window is not None
+            and pick_probability is not None
+        ):
+            pick_probability, served_move = apply_consensus(
+                predictions, data_root, pick_probability, served_move, consensus, window
+            )
         if pick_probability is not None and pick_probability.has_pool_hook:
             try:
                 served_hook = served_hook_frame(
                     predictions, data_root, dict(pick_probability.hook_push_mass)
                 )
             except (FileNotFoundError, OSError, ValueError, KeyError, DataContractError):
+                if consensus is not None:
+                    raise
                 served_hook = None
     final_predictions = (
         production_overlay.overlaid_predictions

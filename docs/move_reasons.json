@@ -1,8 +1,38 @@
 {
-  "2026_14_LA_SF": {
-    "sentence": "The line moved half a point against LA. No captured news explains this move.",
+  "2026_14_ATL_CLE": {
+    "sentence": "The line moved 1.5 points toward ATL. Injury news since Tuesday: CLE running back Quinshon Judkins was listed as out as of Saturday.",
     "evidence": [
-      "2026_14_LA_SF half a point against LA; move onset 2026-12-08 17:10:24.296528+00:00; no qualifying news"
+      "2026_14_ATL_CLE 1.5 points toward ATL; move onset 2026-12-09 23:00:13.341187+00:00; shown CLE 00-0040784 Quinshon Judkins no designation to Out first captured 2026-12-12 12:27:42+00:00 in raw/nflverse_injuries/20261212T122742Z/injuries.parquet; position running back; mean snap share 0.527; rule team_the_line_moved_away_from_then_largest_snap_share_then_latest_change; 1 regular players with a designation change since 2026-12-08 17:00:00+00:00"
+    ]
+  },
+  "2026_14_KC_CIN": {
+    "sentence": "The line moved half a point against KC. Injury news since Tuesday: KC defensive back L'Jarius Sneed was listed as out as of Saturday.",
+    "evidence": [
+      "2026_14_KC_CIN half a point against KC; move onset 2026-12-08 17:10:24.296528+00:00; shown KC 00-0036374 L'Jarius Sneed no designation to Out first captured 2026-12-12 12:27:42+00:00 in raw/nflverse_injuries/20261212T122742Z/injuries.parquet; position defensive back; mean snap share 0.637; rule team_the_line_moved_away_from_then_largest_snap_share_then_latest_change; 1 regular players with a designation change since 2026-12-08 17:00:00+00:00"
+    ]
+  },
+  "2026_14_CHI_MIA": {
+    "sentence": "The line moved 1 point toward MIA. Injury news since Tuesday: CHI tight end Colston Loveland was listed as out as of Saturday.",
+    "evidence": [
+      "2026_14_CHI_MIA 1 point toward MIA; move onset 2026-12-09 23:00:13.341187+00:00; shown CHI 00-0040126 Colston Loveland no designation to Out first captured 2026-12-12 12:27:42+00:00 in raw/nflverse_injuries/20261212T122742Z/injuries.parquet; position tight end; mean snap share 0.798; rule team_the_line_moved_away_from_then_largest_snap_share_then_latest_change; 2 regular players with a designation change since 2026-12-08 17:00:00+00:00"
+    ]
+  },
+  "2026_14_TEN_DET": {
+    "sentence": "The line moved 1.5 points toward DET. Injury news since Tuesday: TEN offensive lineman Dan Moore Jr. was listed as out as of Saturday.",
+    "evidence": [
+      "2026_14_TEN_DET 1.5 points toward DET; move onset 2026-12-08 17:10:26.187919+00:00; shown TEN 00-0036869 Dan Moore Jr. no designation to Out first captured 2026-12-12 12:27:42+00:00 in raw/nflverse_injuries/20261212T122742Z/injuries.parquet; position offensive lineman; mean snap share 0.965; rule team_the_line_moved_away_from_then_largest_snap_share_then_latest_change; 3 regular players with a designation change since 2026-12-08 17:00:00+00:00"
+    ]
+  },
+  "2026_14_LAC_LV": {
+    "sentence": "The line moved half a point toward LAC. Injury news since Tuesday: LV tight end Brock Bowers was listed as questionable as of Saturday.",
+    "evidence": [
+      "2026_14_LAC_LV half a point toward LAC; move onset 2026-12-09 23:00:13.341187+00:00; shown LV 00-0039338 Brock Bowers no designation to Questionable first captured 2026-12-12 12:27:42+00:00 in raw/nflverse_injuries/20261212T122742Z/injuries.parquet; position tight end; mean snap share 0.772; rule team_the_line_moved_away_from_then_largest_snap_share_then_latest_change; 1 regular players with a designation change since 2026-12-08 17:00:00+00:00"
+    ]
+  },
+  "2026_14_NYG_SEA": {
+    "sentence": "The line moved 2 points toward SEA. No captured news explains this move.",
+    "evidence": [
+      "2026_14_NYG_SEA 2 points toward SEA; move onset 2026-12-10 16:40:43.355186+00:00; no qualifying news"
     ]
   }
 }
