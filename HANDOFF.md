@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-13T13:39:18.829415+00:00`
+Refreshed at: `2026-12-13T17:45:09.563043+00:00`
 
 ## Start here
 
@@ -21,9 +21,10 @@ Refreshed at: `2026-12-13T13:39:18.829415+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `899c03fa5378` — Serve the broader sportsbook consensus on the Week 14 card and isolate frozen study comparisons
-- Pending change set: 439 paths
+- Baseline commit: `69b5ba14ff35` — Republish the site with the latest settled results
+- Pending change set: 448 paths
   - `M  CURRENT_PREDICTIONS.md`
+  - ` M README.md`
   - `M  docs/findings.html`
   - `M  docs/history.html`
   - `M  docs/index.html`
@@ -42,8 +43,7 @@ Refreshed at: `2026-12-13T13:39:18.829415+00:00`
   - ` M scripts/mod23_unit8_span.py`
   - ` M scripts/mod23_unit9b.py`
   - ` M scripts/mod24_u1.py`
-  - ` M scripts/mod24_u2.py`
-  - ...and 419 more
+  - ...and 428 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -52,18 +52,18 @@ trust live Git output after checkout.
 ## Current model evidence
 
 - Status: **SYNCHRONIZED**; linked artifacts present: **true**
-- Model ID: `4ea6c65617bab793`
+- Model ID: `5bb704e46727cf3b`
 - Method/profile/regressor/alpha/calibration: `market_residual` / `weak_stack` / `ridge` / `10.0` / `none`
-- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.43%** on **1,537 games** (`opener_evaluation/20261212T184601Z`)
+- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.43%** on **1,537 games** (`opener_evaluation/20261213T171611Z`)
 - Promoted player-arrest policy component (opener-graded): **53.76%** versus **53.36%** on **1,503 games** (+0.399 accuracy points; `probability_positive=0.8562`); the live card combines this with the coach component in one fitted calibrated probability, while paired prospective tracking continues
 - Secondary close-grade historical classification: **1,195 / 2,268 (52.69%)**
-- Linked forecast: **2026 Week 14**, created `2026-12-12T18:42:30.220182+00:00`
+- Linked forecast: **2026 Week 14**, created `2026-12-13T17:12:43.201884+00:00`
 
 The 52.69% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `4ea6c65617bab793`, published `2026-12-12T22:24:13.930956+00:00`. It is an early, mutable research preview.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `5bb704e46727cf3b`, published `2026-12-13T17:22:20.784474+00:00`. It is an early, mutable research preview.
 
 ## Local reproducibility inventory
 
