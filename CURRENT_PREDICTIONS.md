@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 14
 
-Published from the synchronized weak stack model, 2026-12-13 17:22 UTC.
+Published from the synchronized weak stack model, 2026-12-14 17:26 UTC.
 
-<!-- publication: model_id=5bb704e46727cf3b published_at_utc=2026-12-13T17:22:20.784474+00:00 -->
+<!-- publication: model_id=c76ca36bc8fcb0f2 published_at_utc=2026-12-14T17:26:51.281176+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -10,7 +10,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** SEA -7.5 in NYG at SEA. The pool scores one Best Pick per regular-season week. This pick was provisionally chosen because it has the highest estimated chance to cover among eligible games. Its estimated lead over the other picks is uncertain.
+**Best Pick of the week (★):** SEA -7.5 in NYG at SEA. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|

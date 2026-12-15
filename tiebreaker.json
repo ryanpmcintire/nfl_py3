@@ -4,9 +4,9 @@
   "comparison_total_blend_k01": 37.64947517236041,
   "consistency_note": "consistent with the JAX -6.5 pick",
   "current_median_total": 37.5,
-  "forecast_artifact": "margin_predictions/2026-week-14-20261213T171243Z",
+  "forecast_artifact": "margin_predictions/2026-week-14-20261214T171454Z",
   "game_id": "2026_14_PIT_JAX",
-  "generated_at_utc": "2026-12-13T17:22:20.784474+00:00",
+  "generated_at_utc": "2026-12-14T17:26:51.281176+00:00",
   "guess_away": 14,
   "guess_home": 22,
   "home": "JAX",
@@ -14,7 +14,7 @@
   "lattice_centre_margin": 8.38857525396238,
   "market_total": 37.5,
   "method_note": "one lattice, one margin, one total -- see docs/tiebreaker.md",
-  "model_id": "5bb704e46727cf3b",
+  "model_id": "c76ca36bc8fcb0f2",
   "pick_cover_probability": 0.5302859967524823,
   "pick_push_probability": 0.0,
   "pick_side": "HOME",
@@ -31,7 +31,7 @@
   "total_move_baseline": {
     "blended_total": 36.72508167497829,
     "consistency_note": "consistent with the JAX -6.5 pick",
-    "generated_at_utc": "2026-12-13T17:22:20.784474+00:00",
+    "generated_at_utc": "2026-12-14T17:26:51.281176+00:00",
     "guess_away": 14,
     "guess_home": 22,
     "lattice_centre_margin": 8.38857525396238,
@@ -42,20 +42,9 @@
     "pick_spread_line": 6.5,
     "served_total": 36.72508167497829
   },
-  "total_move_deadline_utc": "2026-12-13T21:00:00+00:00",
-  "total_move_fit": {
-    "path": "artifacts\\tiebreaker_total_move\\fit.json",
-    "sha256": "05f969696ef8a6486c963f828bde358ed1513c639ca377d4c59d3098273f7ea4"
-  },
-  "total_move_quote": {
-    "books": 1,
-    "observed_at_utc": "2026-12-13T20:20:06.720120+00:00",
-    "path": "data\\market\\raw\\20261213T202006Z\\quotes.parquet",
-    "sha256": "f7f4d1450733359fe502506308a67159ff5ded602e83faf9f6f7b9e1893f8b9b"
-  },
-  "total_move_refreshed_at_utc": "2026-12-13T20:37:54.241901+00:00",
-  "total_move_slope": 0.8,
-  "total_move_status": "zero_adjustment",
+  "total_move_fit": null,
+  "total_move_slope": null,
+  "total_move_status": "tuesday_baseline",
   "tuesday_total": 37.5,
   "week": 14
 }

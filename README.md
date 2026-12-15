@@ -15,21 +15,21 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** SEA -7.5 in NYG at SEA. The pool scores one Best Pick per regular-season week. This pick was provisionally chosen because it has the highest estimated chance to cover among eligible games. Its estimated lead over the other picks is uncertain.
+**Best Pick of the week (★):** SEA -7.5 in NYG at SEA. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
 | Thu, Dec 10 | MIN at NE  | MIN -5.5         | 51.5%          |
 | Sun, Dec 13 | ATL at CLE | ATL +4.5         | 58.9%          |
 | Sun, Dec 13 | BUF at GB  | BUF -2.5         | 54.7%          |
-| Sun, Dec 13 | CHI at MIA | CHI -17.5        | 52.5%          |
+| Sun, Dec 13 | CHI at MIA | MIA +17.5        | 50.2%          |
 | Sun, Dec 13 | DEN at NYJ | DEN -2.5         | 56.1%          |
 | Sun, Dec 13 | HOU at WAS | HOU -2.5         | 52.6%          |
-| Sun, Dec 13 | IND at PHI | IND +3.5         | 57.3%          |
-| Sun, Dec 13 | KC at CIN  | KC -2.5          | 53.2%          |
+| Sun, Dec 13 | IND at PHI | IND +3.5         | 55.7%          |
+| Sun, Dec 13 | KC at CIN  | KC -2.5          | 53.0%          |
 | Sun, Dec 13 | LAC at LV  | LAC +3.5         | 59.3%          |
 | Sun, Dec 13 | LA at SF   | LA +6.5          | 56.4%          |
-| Sun, Dec 13 | NO at CAR  | NO +5.5          | 60.4%          |
+| Sun, Dec 13 | NO at CAR  | NO +5.5          | 60.0%          |
 | Sun, Dec 13 | NYG at SEA | ★ SEA -7.5       | 66.5%          |
 | Sun, Dec 13 | TB at BAL  | TB +2.5          | 50.1%          |
 | Sun, Dec 13 | TEN at DET | DET -8.5         | 55.1%          |
@@ -46,7 +46,7 @@ close. A close-graded number alone is never grounds to reject a candidate
 (see `AGENTS.md`); it is reported below only as the secondary figure it is.
 
 <!-- ACTIVE_MODEL_STATE:START -->
-Active model: `market_residual` with `weak_stack` features (`5bb704e46727cf3b`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
+Active model: `market_residual` with `weak_stack` features (`c76ca36bc8fcb0f2`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
 
 - **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.43%** on **1,537 paired games**, week-blocked 95% interval [50.88%, 55.90%].
 - Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.69%** (1,195 of 2,268 non-push games), week-blocked 95% interval [50.52%, 54.73%].
