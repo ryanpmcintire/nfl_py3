@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 14
 
-Published from the synchronized weak stack model, 2026-12-14 17:26 UTC.
+Published from the synchronized weak stack model, 2026-12-15 19:53 UTC.
 
-<!-- publication: model_id=c76ca36bc8fcb0f2 published_at_utc=2026-12-14T17:26:51.281176+00:00 -->
+<!-- publication: model_id=d40c03967e072ebc published_at_utc=2026-12-15T19:53:43.889888+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
