@@ -20,7 +20,7 @@ modified lane when the prompt just says to continue.
 
 ## Active
 
-- [week15-thursday-2026-12-17](week15-thursday-2026-12-17.md) - Week 15 schedule and early locks visible. The paper card awaits the FTPL board.
+- [week15-thursday-2026-12-17](done/week15-thursday-2026-12-17.md) - DONE 2026-12-17. All 16 FTPL lines and paper picks verified. The card, tiebreaker, lineups and deadlines are published.
 - [week14-wednesday-2026-12-09](week14-wednesday-2026-12-09.md) - START HERE 2026-12-09: Week 14 locked Wednesday after the Tuesday capture failed; refresh outage of 12-05..12-07 traced to the arrests step printing no JSON and fixed; player-arrest member restored; validation v12 enrolled; pool panel on Week 13; open: arm B and draft-capital forward logs refuse to write since 12-03, off-site backup stale lock (owner).
 - [ats-form-and-team-record-2026-11-23](done/ats-form-and-team-record-2026-11-23.md) - DONE 2026-11-23: hot/cold ATS streaks backtested 2011-25 (momentum refuted; early-season fade of the hot road team is real but adds nothing to the model, same as mod57-p2r); per-team model records (NYJ 14-24 picked 2020-25, not usable for picks); board column "Model on this team" shows this season's record.
 - [goal-55-backwards-2026-11-21](goal-55-backwards-2026-11-21.md) - START HERE for the owner's 55% model goal (2026-11-21): model alone at the opener 802-701; best servable arm, gameday who-plays (S_ALL_v2), 812-691, serving test failed, frozen forward log built for Weeks 12-18; who-plays and market ceilings both 823 of 827 needed; Tuesday 11-24 go-live steps in its Next.

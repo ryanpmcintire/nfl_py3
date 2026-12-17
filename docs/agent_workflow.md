@@ -128,6 +128,14 @@ test function.
 
 ## Dashboard and forecast publication
 
+A weekly board update includes permission to view FTPL on Splash in signed-in
+Chrome. Open Entries → FTPL → Make picks and read the requested week without
+asking again. Leave all selections and submissions untouched. The scheduler's
+`splash_board_tue` only checks a local file. If it is missing, capture the
+posted lines with `scripts/capture_splash_lines.py` and check them against the
+schedule. For a missed Tuesday lock, pass the explicit season and week to
+`scripts/check_splash_board.py` and `scripts/scheduled_weekly_lock.py`.
+
 Run publication only when the task changed dashboard output or the forecast.
 For dashboard changes, regenerate the board, review the rendered-page diff, and
 fix any fail-closed publication error in the same session:
