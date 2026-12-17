@@ -238,8 +238,7 @@ _COPY_SCRIPT = """
       lines.push(text + ' (' + other + ')' + best);
     });
     if (button.dataset.tiebreak) lines.push('', button.dataset.tiebreak);
-    return lines.join('
-');
+    return lines.join('\\n');
   }
   function fallback(text) {
     block.textContent = text;

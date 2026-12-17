@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-15T20:03:00.820387+00:00`
+Refreshed at: `2026-12-17T11:46:49.732248+00:00`
 
 ## Start here
 
@@ -21,13 +21,16 @@ Refreshed at: `2026-12-15T20:03:00.820387+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `d1f7e9ebd7cd` — Republish the site with the latest settled results
-- Pending change set: 461 paths
+- Baseline commit: `dc0d4c6d2538` — Republish the site with the latest settled results
+- Pending change set: 478 paths
   - `M  CURRENT_PREDICTIONS.md`
-  - ` M README.md`
+  - ` M HANDOFF.md`
+  - `M  README.md`
   - `M  docs/findings.html`
   - `M  docs/history.html`
   - `M  docs/index.html`
+  - `M  docs/lanes/README.md`
+  - `A  docs/lanes/week15-thursday-2026-12-17.md`
   - ` M docs/lead64_freshness_audit.md`
   - `M  docs/model.html`
   - ` M docs/move_reasons.json`
@@ -40,10 +43,7 @@ Refreshed at: `2026-12-15T20:03:00.820387+00:00`
   - ` M scripts/mod23_unit10r_wide.py`
   - ` M scripts/mod23_unit6b.py`
   - ` M scripts/mod23_unit8.py`
-  - ` M scripts/mod23_unit8_span.py`
-  - ` M scripts/mod23_unit9b.py`
-  - ` M scripts/mod24_u1.py`
-  - ...and 441 more
+  - ...and 458 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -52,18 +52,18 @@ trust live Git output after checkout.
 ## Current model evidence
 
 - Status: **SYNCHRONIZED**; linked artifacts present: **true**
-- Model ID: `d40c03967e072ebc`
+- Model ID: `17cc3f2ffbc9494b`
 - Method/profile/regressor/alpha/calibration: `market_residual` / `weak_stack` / `ridge` / `10.0` / `none`
-- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.43%** on **1,537 games** (`opener_evaluation/20261215T194723Z`)
+- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.43%** on **1,537 games** (`opener_evaluation/20261217T020137Z`)
 - Promoted player-arrest policy component (opener-graded): **53.76%** versus **53.36%** on **1,503 games** (+0.399 accuracy points; `probability_positive=0.8562`); the live card combines this with the coach component in one fitted calibrated probability, while paired prospective tracking continues
 - Secondary close-grade historical classification: **1,195 / 2,268 (52.69%)**
-- Linked forecast: **2026 Week 14**, created `2026-12-15T19:43:41.352437+00:00`
+- Linked forecast: **2026 Week 14**, created `2026-12-17T01:57:38.958459+00:00`
 
 The 52.69% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `d40c03967e072ebc`, published `2026-12-15T19:53:43.889888+00:00`. It is an early, mutable research preview.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 14** from model `17cc3f2ffbc9494b`, published `2026-12-17T02:07:48.137835+00:00`. It is an early, mutable research preview.
 
 ## Local reproducibility inventory
 

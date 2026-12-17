@@ -7,6 +7,18 @@
 #week-select:focus-visible, #week-current:focus-visible, .week-game-link:focus-visible, .week-archive-row:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
 #week-selection-status { display:none; }
 #week-readiness { flex-basis:100%; }
+#week-schedule { flex-basis:100%; min-width:0; border:1px solid var(--line); border-radius:5px; background:var(--panel); color:var(--text); font-size:13px; }
+#week-schedule summary { padding:12px 14px; cursor:pointer; font-weight:700; }
+#week-schedule summary::marker { color:var(--cyan); }
+#week-schedule summary:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+#week-schedule summary span { display:inline-block; margin-left:10px; font-size:12px; font-weight:400; color:var(--text-dim); }
+#week-schedule dl { margin:0; }
+#week-schedule dl > div { display:grid; grid-template-columns:13rem 1fr; align-items:baseline; gap:6px 16px; padding:12px 14px; border-top:1px solid var(--line); }
+#week-schedule dt { color:var(--text-dim); font-variant-numeric:tabular-nums; }
+#week-schedule small { display:block; color:var(--cyan); font-size:12px; margin-top:4px; }
+#week-schedule dd { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0; font-weight:700; }
+#week-schedule dd span { white-space:nowrap; }
+#week-schedule[hidden], #main-content[data-current-card-ready="false"] > .week-grid { display:none !important; }
 #week-readiness[hidden], #main-content > [hidden], body[data-week-live-visible="false"] .ticker { display:none !important; }
 #week-card { min-width:0; }
 .week-game-link { border:0; padding:0; background:none; color:inherit; font:inherit; cursor:pointer; text-align:left; }
@@ -24,5 +36,7 @@
   #week-browser { gap:8px; }
   #week-browser label { flex-basis:100%; }
   #week-select { flex:1; min-width:0; }
+  #week-schedule dl > div { grid-template-columns:1fr; }
+  #week-schedule summary span { display:block; margin:5px 0 0 16px; }
   .week-pending-message { padding:24px 16px; }
 }

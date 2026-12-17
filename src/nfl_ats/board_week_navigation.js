@@ -8,6 +8,7 @@
   const select = document.getElementById('week-select');
   const current = document.getElementById('week-current');
   const readiness = document.getElementById('week-readiness');
+  const schedule = document.getElementById('week-schedule');
   const status = document.getElementById('week-selection-status');
   const live = main.querySelector('.week-grid');
   if (!live) return;
@@ -52,6 +53,9 @@
   pending.className = 'week-grid week-pending-card';
   pending.innerHTML = `<section class="board-col"><div class="section-head"><h2>Week ${data.current.week} / The complete card</h2><span class="sub">Current week</span></div><div class="week-pending-message"><span class="match-label">WEEK ${data.current.week}</span><h3>Picks are on the way</h3><p>${escapeHTML(data.readiness.message)}</p>${data.published ? '<button type="button" class="ball-button" data-latest-card>View the latest published card</button>' : ''}</div></section>`;
   pending.querySelector('[data-latest-card]')?.addEventListener('click', () => show(data.published.key, true));
+  if (schedule && data.readiness.status !== 'ready') {
+    pending.querySelector('.board-col').append(schedule);
+  }
   const requested = () => {
     const url = new URL(window.location.href);
     const key = `${url.searchParams.get('season')}-${url.searchParams.get('week')}`;
@@ -75,6 +79,7 @@
     if (gameId && window.atsSelectGame) window.atsSelectGame(gameId);
     weeklyNotes.forEach(node => { node.hidden = !hasLiveCard; });
     readiness.hidden = true;
+    if (schedule) schedule.hidden = !isCurrent;
     const week = data.weeks.find(item => item.key === key);
     if (weekChip) {
       if (hasLiveCard) weekChip.textContent = liveRecord.replace('This week:', `Week ${key.split('-')[1]}:`);

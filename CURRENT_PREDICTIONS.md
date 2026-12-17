@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 14
 
-Published from the synchronized weak stack model, 2026-12-15 19:53 UTC.
+Published from the synchronized weak stack model, 2026-12-17 02:07 UTC.
 
-<!-- publication: model_id=d40c03967e072ebc published_at_utc=2026-12-15T19:53:43.889888+00:00 -->
+<!-- publication: model_id=17cc3f2ffbc9494b published_at_utc=2026-12-17T02:07:48.137835+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -32,7 +32,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Tiebreaker (last game, PIT at JAX):** JAX 22 - PIT 14, total 36 (market total 37.5) -- consistent with the JAX -6.5 pick.
 
-**Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, inactives, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: none. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
+**Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: inactives. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
 
 `Cover chance` is the picked side's chance to cover. Cover chances exclude ties. When enough lines are available, we compare the middle spread across sportsbooks with the pool spread and account for line moves already reflected in the pick.
 

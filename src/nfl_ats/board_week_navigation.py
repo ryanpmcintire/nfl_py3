@@ -11,9 +11,10 @@ import pandas as pd
 
 from nfl_ats import board_terminal
 from nfl_ats.board_archive import build_archived_boards
-from nfl_ats.board_content import BoardContent
+from nfl_ats.board_content import BoardContent, LinkPreview, count_noun, pick_lock_label
 from nfl_ats.board_site_content import HistoryPickRow, SiteContent
 from nfl_ats.market_data_halves import current_week_kickoff_window
+from nfl_ats.pick_refresh import PICK_LOCK_TIMEZONE, sunday_pick_lock
 from nfl_ats.splash_lines import load_splash_capture
 from nfl_ats.tiebreaker import newest_schedules_path
 
@@ -22,20 +23,19 @@ def _week_key(season: int, week: int) -> str:
     return f"{season}-{week}"
 
 
-def _current_week(data_root: Path, generated_at: datetime) -> tuple[int, int]:
+def _week_schedule(data_root: Path, generated_at: datetime) -> tuple[tuple[int, int], pd.DataFrame]:
     schedule = pd.read_parquet(
         newest_schedules_path(data_root),
-        columns=["season", "week", "gameday", "gametime"],
+        columns=["season", "week", "gameday", "gametime", "away_team", "home_team"],
     )
     local_kickoffs = pd.to_datetime(
         schedule["gameday"].astype("string") + " " + schedule["gametime"].astype("string"),
         errors="coerce",
     )
-    kickoffs = local_kickoffs.dt.tz_localize(
-        "America/New_York", ambiguous="NaT", nonexistent="NaT"
-    ).dt.tz_convert("UTC")
+    kickoffs = local_kickoffs.dt.tz_localize(PICK_LOCK_TIMEZONE, ambiguous="NaT", nonexistent="NaT")
     start, end = current_week_kickoff_window(generated_at)
-    selected = schedule.loc[(kickoffs >= start) & (kickoffs < end), ["season", "week"]]
+    selected = schedule.loc[(kickoffs >= start) & (kickoffs < end)].copy()
+    selected["kickoff"] = kickoffs.loc[selected.index]
     records = cast(list[dict[str, Any]], selected.to_dict("records"))
     weeks = {
         (int(row["season"]), int(row["week"]))
@@ -44,7 +44,31 @@ def _current_week(data_root: Path, generated_at: datetime) -> tuple[int, int]:
     }
     if len(weeks) != 1:
         raise ValueError("current NFL week is not unique in the schedule")
-    return next(iter(weeks))
+    return next(iter(weeks)), selected
+
+
+def _schedule_html(games: pd.DataFrame, week: int, *, expanded: bool) -> str:
+    sunday = sunday_pick_lock(games["kickoff"])
+    rows = []
+    for instant, group in games.groupby("kickoff", sort=True):
+        kickoff = cast(pd.Timestamp, instant)
+        lock, early = pick_lock_label(kickoff, sunday)
+        note = f"<small>Locks {html.escape(lock)}</small>" if early and lock else ""
+        matchups = "".join(
+            f"<span>{html.escape(str(game.away_team))} at {html.escape(str(game.home_team))}</span>"
+            for game in group.itertuples()
+        )
+        clock = kickoff.strftime("%I:%M %p").lstrip("0")
+        rows.append(
+            f'<div><dt><time datetime="{kickoff.isoformat()}">{kickoff:%a, %b} {kickoff.day}'
+            f" · {clock}</time>{note}</dt><dd>{matchups}</dd></div>"
+        )
+    return (
+        f'<details id="week-schedule"{" open" if expanded else ""}>'
+        f"<summary>Week {week} schedule <span>{count_noun(len(games), 'game')} · "
+        "Kickoffs in ET</span></summary>"
+        f"<dl>{''.join(rows)}</dl></details>"
+    )
 
 
 def _game_data(row: HistoryPickRow) -> dict[str, Any]:
@@ -124,7 +148,7 @@ def archive_boards(
 ) -> tuple[BoardContent, ...]:
     resolved_data_root = data_root or Path(os.environ.get("NFL_ATS_DATA_DIR", "data"))
     try:
-        current = _current_week(resolved_data_root, generated_at)
+        current, _ = _week_schedule(resolved_data_root, generated_at)
     except (OSError, ValueError, KeyError):
         return ()
     return build_archived_boards(content, resolved_data_root, current, artifacts_root)
@@ -146,7 +170,7 @@ def enhance(
     now = (generated_at or datetime.now(UTC)).astimezone(UTC)
     resolved_data_root = data_root or Path(os.environ.get("NFL_ATS_DATA_DIR", "data"))
     try:
-        current = _current_week(resolved_data_root, now)
+        current, games = _week_schedule(resolved_data_root, now)
     except (OSError, ValueError, KeyError):
         module_path = Path(__file__).parent
         css = (module_path / "board_week_navigation.css").read_text(encoding="utf-8")
@@ -208,7 +232,18 @@ def enhance(
         f'<option value="{week["key"]}">{week["label"]} — Published picks</option>'
         for week in weeks
     )
-    readiness_hidden = " hidden" if readiness["status"] == "ready" else ""
+    ready = published == current
+    readiness_hidden = " hidden" if ready else ""
+    if not ready:
+        preview = LinkPreview(
+            title=f"ATS Terminal — Week {current[1]} schedule",
+            description=readiness["message"],
+        )
+        document = document.replace(
+            board_terminal._link_preview_meta_html(content.board.link_preview),
+            board_terminal._link_preview_meta_html(preview),
+            1,
+        )
     browser = (
         '<section id="week-browser" aria-labelledby="week-browser-label">'
         '<label id="week-browser-label" for="week-select">Choose a week</label>'
@@ -216,6 +251,7 @@ def enhance(
         '<button id="week-current" type="button" disabled>Current week</button>'
         f'<p id="week-readiness" data-readiness="{readiness["status"]}"{readiness_hidden}>'
         f"{html.escape(readiness['message'])}</p>"
+        f"{_schedule_html(games, current[1], expanded=not ready)}"
         '<p id="week-selection-status" aria-live="polite">'
         f"{current[0]} · Week {current[1]} · Current week</p></section>"
     )
@@ -236,7 +272,6 @@ def enhance(
     opening_end = document.find(">", main_start)
     if opening_end < 0:
         raise ValueError("board page has an incomplete main-content element")
-    ready = published == current
     document = (
         document[:opening_end]
         + f' data-current-card-ready="{str(ready).lower()}"'
