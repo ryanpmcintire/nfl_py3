@@ -15,25 +15,25 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** IND +1.5 in IND at TEN. The pool scores one Best Pick per regular-season week. This pick was provisionally chosen because it has the highest estimated chance to cover among eligible games. Its estimated lead over the other picks is uncertain.
+**Best Pick of the week (★):** IND +1.5 in IND at TEN. The pool scores one Best Pick per regular-season week. This pick was the Tuesday star, held until the Sunday-morning re-nomination moves it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 17 | SF at LAC  | LAC +11.5        | 54.2%          |
+| Thu, Dec 17 | SF at LAC  | LAC +11.5        | 56.9%          |
 | Sat, Dec 19 | CHI at BUF | BUF -2.5         | 55.3%          |
-| Sat, Dec 19 | SEA at PHI | PHI +10.5        | 52.1%          |
+| Sat, Dec 19 | SEA at PHI | PHI +10.5        | 52.2%          |
 | Sun, Dec 20 | ATL at WAS | WAS -5.5         | 51.3%          |
 | Sun, Dec 20 | BAL at PIT | PIT -2.5         | 51.6%          |
 | Sun, Dec 20 | CIN at CAR | CAR +3.5         | 50.9%          |
 | Sun, Dec 20 | CLE at NYG | NYG -2.5         | 52.8%          |
 | Sun, Dec 20 | DAL at LA  | DAL +3.5         | 54.1%          |
 | Sun, Dec 20 | DEN at LV  | DEN -6.5         | 51.9%          |
-| Sun, Dec 20 | DET at MIN | MIN -3.5         | 61.1%          |
-| Sun, Dec 20 | IND at TEN | ★ IND +1.5       | 68.6%          |
+| Sun, Dec 20 | DET at MIN | MIN -3.5         | 61.3%          |
+| Sun, Dec 20 | IND at TEN | ★ IND +1.5       | 67.5%          |
 | Sun, Dec 20 | JAX at HOU | JAX +3.5         | 56.3%          |
 | Sun, Dec 20 | MIA at GB  | GB -13.5         | 53.9%          |
 | Sun, Dec 20 | NO at TB   | TB -6.5          | 52.4%          |
-| Sun, Dec 20 | NYJ at ARI | NYJ -3.5         | 55.4%          |
+| Sun, Dec 20 | NYJ at ARI | NYJ -3.5         | 61.2%          |
 | Mon, Dec 21 | NE at KC   | KC -10.5         | 58.4%          |
 
 [Open the standalone card](CURRENT_PREDICTIONS.md) for provenance and interpretation.
@@ -47,7 +47,7 @@ close. A close-graded number alone is never grounds to reject a candidate
 (see `AGENTS.md`); it is reported below only as the secondary figure it is.
 
 <!-- ACTIVE_MODEL_STATE:START -->
-Active model: `market_residual` with `weak_stack` features (`266238f09f80427b`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
+Active model: `market_residual` with `weak_stack` features (`bed969c2c27311e6`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
 
 - **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.43%** on **1,537 paired games**, week-blocked 95% interval [50.88%, 55.90%].
 - Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.83%** (1,206 of 2,283 non-push games), week-blocked 95% interval [50.73%, 55.15%].
