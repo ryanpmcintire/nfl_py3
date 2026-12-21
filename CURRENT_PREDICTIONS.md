@@ -40,8 +40,6 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 <!-- LATE_WEEK_REFRESH:START -->
 ## Late-week refresh
 
-The Best Pick moved to NE at KC on the Sunday refresh. It provisionally has the highest estimated chance to cover among games that have not kicked off at the spread the pool locked on Tuesday. Its estimated lead over the other picks is uncertain. Tuesday's Best Pick was IND at TEN.
-
 1 pick changed since the Tuesday card. The new picks below replace the corresponding picks above; each keeps its original grading line. Cover chance uses the latest information available before the pick locked.
 
 | Matchup   | Previous pick   | New pick   | Cover chance   |
