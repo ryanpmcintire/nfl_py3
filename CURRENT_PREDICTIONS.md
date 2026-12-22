@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 15
 
-Published from the synchronized weak stack model, 2026-12-20 17:22 UTC.
+Published from the synchronized weak stack model, 2026-12-21 17:22 UTC.
 
-<!-- publication: model_id=f68712cc29638111 published_at_utc=2026-12-20T17:22:38.334649+00:00 -->
+<!-- publication: model_id=68f8ec6f01af7d2e published_at_utc=2026-12-21T17:22:21.752189+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -10,7 +10,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** KC -10.5 in NE at KC. The pool scores one Best Pick per regular-season week. The star moved here on Sunday morning: it is provisionally the highest estimated chance to cover among games still open for changes at the spread the pool locked on Tuesday. Its estimated lead over the other picks is uncertain. Tuesday's Best Pick was IND +1.5 in IND at TEN.
+**Best Pick of the week (★):** KC -10.5 in NE at KC. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
