@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 15
 
-Published from the synchronized weak stack model, 2026-12-21 17:22 UTC.
+Published from the synchronized weak stack model, 2026-12-22 19:56 UTC.
 
-<!-- publication: model_id=68f8ec6f01af7d2e published_at_utc=2026-12-21T17:22:21.752189+00:00 -->
+<!-- publication: model_id=12aaabaeec73b465 published_at_utc=2026-12-22T19:56:29.871464+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
