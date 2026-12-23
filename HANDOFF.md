@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-23T23:37:16.927548+00:00`
+Refreshed at: `2026-12-23T23:39:36.906144+00:00`
 
 ## Start here
 
@@ -21,11 +21,13 @@ Refreshed at: `2026-12-23T23:37:16.927548+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `27acf81598b4` — Republish the site with the latest settled results
-- Pending change set: 531 paths
+- Baseline commit: `54d0c9c15d95` — Record why NYJ carries the Week 16 star and the DEN alternative
+- Pending change set: 533 paths
   - `M  HANDOFF.md`
+  - ` M README.md`
   - `M  docs/lanes/week16-wednesday-2026-12-23.md`
   - ` M docs/move_reasons.json`
+  - `M  registry/weak_signals/best_pick_deadline_renomination.json`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
   - ` M scripts/lead102_blinded_read.py`
@@ -41,9 +43,7 @@ Refreshed at: `2026-12-23T23:37:16.927548+00:00`
   - ` M scripts/mod24_u2.py`
   - ` M scripts/mod24_u2b.py`
   - ` M scripts/mod24_u7a.py`
-  - ` M scripts/mod24_u7b.py`
-  - ` M scripts/mod25_generator.py`
-  - ...and 511 more
+  - ...and 513 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always

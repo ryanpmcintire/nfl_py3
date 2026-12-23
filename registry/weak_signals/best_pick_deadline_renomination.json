@@ -168,6 +168,34 @@
       ],
       "source": "scripts/best_pick_deadline_renomination_eval.py; artifacts/best_pick_deadline_renomination/20260909T214500Z/summary.json; docs/best_pick_deadline_renomination.md",
       "standard_error": null
+    },
+    "best_pick_early_game_star_move_2020_2025": {
+      "category": "modeling",
+      "classification": "unresolved_below_power",
+      "classification_evidence": "14 of 107 weeks differ, 8-7 in wins; week bootstrap crosses zero with no positive control for this arm",
+      "closing_ground": null,
+      "description": "Best Pick star may move before Sunday to a Wednesday-Saturday game whose out-of-season served probability exceeds the current star, against holding the Tuesday star until the Sunday re-nomination; 68-39 against 67-40",
+      "effect": 0.93,
+      "effect_units": "accuracy_points",
+      "family": "best_pick_deadline_renomination",
+      "interval": [
+        -4.67,
+        6.54
+      ],
+      "league": "nfl",
+      "notes": "",
+      "plain_summary": "Letting the Best Pick move to a Thursday, Friday or Saturday game before Sunday won one more week in six seasons than waiting for Sunday. That is too small a difference to change the rule.",
+      "probability_positive": 0.626,
+      "recorded_at": "2026-12-23",
+      "reliability": null,
+      "sample_blocks": 107,
+      "sample_games": 1503,
+      "seasons": [
+        2020,
+        2025
+      ],
+      "source": "docs/lanes/week16-wednesday-2026-12-23.md",
+      "standard_error": null
     }
   }
 }

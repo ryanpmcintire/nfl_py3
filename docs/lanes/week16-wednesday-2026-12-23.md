@@ -32,14 +32,15 @@ Lock and publish Week 16 on the pool lines, bring the pool panel to Week 15, and
 
 ## Best Pick question (2026-12-23 18:45 ET, owner doubts NYJ)
 - Measured: NYJ -2.5 is 60.7%, of which the model alone gives 53.6%; the division and protection adjustments both fire and the shared weight is added twice (without the second, about 55%). Games since 2020 with both firing: 10, flagged side 5-5, stated 62%. Maye is out (Vrabel, Tuesday), so the DeVito input is right.
-- DEN +3.5 is 62.5% after the 18:23 refresh with no adjustment firing, so it is the card's highest pick, but the star moves only on the Sunday pass and DEN locks Friday 4:30 PM. Recommended to the owner: star DEN. Awaiting the answer.
+- DEN +3.5 is 62.5% after the 18:23 refresh with no adjustment firing, so it is the card's highest pick, but only the Sunday pass moves the star (docs/late_week_refresh.md:957) and DEN locks Friday 4:30 PM.
+- **Decided:** the site keeps NYJ until the Sunday pass and the rule stays. Measured on 107 weeks of 2020-2025: letting the star move early 68-39, holding 67-40; the two differ in 14 weeks (8 against 7 wins); +0.93 pts [-4.67, +6.54], probability_positive 0.626; recorded as best_pick_early_game_star_move_2020_2025. AGENTS.md: a probability just above 0.5 with a near-even record is not enough to serve a change. DEN is a thin lean for a manual star, not a finding.
 - Weekly top pick since 2020: 60-47; with no adjustment 12-14; top by model alone 54-53.
 - Three arms scored leave-one-season-out, not recorded in the registry and not adjudicated: cap at one adjustment 841-662, log loss 0.68657; served 836-667, 0.68673; own weight each 825-678, 0.68770.
 - Team records: TEN 3-11, ARI, KC and DET 4-10 in Weeks 1-15. Shuffled results give a worst team that bad 48% of the time; first-half to second-half correlation -0.04. Picking NYJ 15-23 in 2020-25, 6-5 this season.
 - 18:28 refresh moved WAS +6.5 to MIN -6.5 (52.5%).
 
 ## Next
-0. The running scheduler daemon (pid 23324, started 12-12) predates today's alert and time-limit changes. Restart it with scripts/stop_capture_scheduler.cmd then scripts/start_capture_scheduler.cmd once the owner agrees, and check --health says code current.
+0. The running scheduler daemon (pid 23324, started 12-12) predates today's alert and time-limit changes. The owner runs scripts/stop_capture_scheduler.cmd then scripts/start_capture_scheduler.cmd (session rules allow stopping only processes the session started); then check --health says code current.
 1. Thu 12-24: HOU at PHI locks 8:15 PM ET; watch PICK-CHANGE lines and the 19:15 refresh.
 2. Try `nfl-ats ingest-player-arrests` each day; restore the member when it completes.
 3. Tue 12-29: read the Week 17 board in Chrome at noon; the phone alert now fires at 12:05 if it is missing.
