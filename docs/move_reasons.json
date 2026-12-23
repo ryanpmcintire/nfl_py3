@@ -1,38 +1,14 @@
 {
-  "2026_15_CHI_BUF": {
-    "sentence": "The line moved half a point toward BUF. No captured news explains this move.",
+  "2026_16_NE_NYJ": {
+    "sentence": "The line moved half a point toward NYJ. No captured news explains this move.",
     "evidence": [
-      "2026_15_CHI_BUF half a point toward BUF; move onset 2026-12-16 23:00:45.473072+00:00; no qualifying news"
+      "2026_16_NE_NYJ half a point toward NYJ; move onset 2026-12-22 19:25:30.117358+00:00; no qualifying news"
     ]
   },
-  "2026_15_JAX_HOU": {
-    "sentence": "The line moved half a point toward JAX. No captured news explains this move.",
+  "2026_16_NYG_DET": {
+    "sentence": "The line moved half a point toward NYG. No captured news explains this move.",
     "evidence": [
-      "2026_15_JAX_HOU half a point toward JAX; move onset 2026-12-16 23:00:45.473072+00:00; no qualifying news"
-    ]
-  },
-  "2026_15_IND_TEN": {
-    "sentence": "The line moved 3 points toward IND. No captured news explains this move.",
-    "evidence": [
-      "2026_15_IND_TEN 3 points toward IND; move onset 2026-12-15 17:12:01.605197+00:00; no qualifying news"
-    ]
-  },
-  "2026_15_NYJ_ARI": {
-    "sentence": "The line moved 1 point toward NYJ. No captured news explains this move.",
-    "evidence": [
-      "2026_15_NYJ_ARI 1 point toward NYJ; move onset 2026-12-16 23:00:45.473072+00:00; no qualifying news"
-    ]
-  },
-  "2026_15_DEN_LV": {
-    "sentence": "The line moved half a point toward DEN. No captured news explains this move.",
-    "evidence": [
-      "2026_15_DEN_LV half a point toward DEN; move onset 2026-12-16 23:00:45.473072+00:00; no qualifying news"
-    ]
-  },
-  "2026_15_DET_MIN": {
-    "sentence": "The line moved 1 point toward MIN. No captured news explains this move.",
-    "evidence": [
-      "2026_15_DET_MIN 1 point toward MIN; move onset 2026-12-16 23:00:45.473072+00:00; no qualifying news"
+      "2026_16_NYG_DET half a point toward NYG; move onset 2026-12-22 17:11:02.840106+00:00; no qualifying news"
     ]
   }
 }

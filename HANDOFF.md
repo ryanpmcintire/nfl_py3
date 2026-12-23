@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-23T21:57:09.430886+00:00`
+Refreshed at: `2026-12-23T21:59:50.271127+00:00`
 
 ## Start here
 
@@ -21,29 +21,29 @@ Refreshed at: `2026-12-23T21:57:09.430886+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `30c9a27256e8` — Republish the site with the latest settled results
-- Pending change set: 556 paths
-  - ` M CURRENT_PREDICTIONS.md`
+- Baseline commit: `631f00c07977` — Stop failed refits and missed locks from silently freezing the card
+- Pending change set: 537 paths
+  - `M  CURRENT_PREDICTIONS.md`
   - `M  HANDOFF.md`
-  - ` M README.md`
-  - `M  ROADMAP.md`
-  - ` M docs/findings.html`
-  - ` M docs/history.html`
-  - ` M docs/index.html`
-  - `M  docs/lanes/README.md`
-  - `A  docs/lanes/frozen-logs-roster-rerelease-2026-12-23.md`
-  - `M  docs/lanes/pool-standing-refresh.md`
-  - `A  docs/lanes/week16-wednesday-2026-12-23.md`
-  - ` M docs/lead64_freshness_audit.md`
-  - ` M docs/model.html`
-  - ` M docs/move_reasons.json`
-  - `M  scripts/capture_scheduler.py`
-  - `M  scripts/card_term_recorder.py`
-  - `M  scripts/draftcap_forward_log.py`
+  - `M  docs/findings.html`
+  - `M  docs/history.html`
+  - `M  docs/index.html`
+  - `M  docs/lead64_freshness_audit.md`
+  - `M  docs/model.html`
+  - `M  docs/move_reasons.json`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
-  - `M  scripts/g55_s_all_v2_forward.py`
-  - ...and 536 more
+  - ` M scripts/lead102_blinded_read.py`
+  - ` M scripts/lead76_rule_prior.py`
+  - ` M scripts/lead89_stage_features.py`
+  - ` M scripts/mod23_unit10b.py`
+  - ` M scripts/mod23_unit10r_wide.py`
+  - ` M scripts/mod23_unit6b.py`
+  - ` M scripts/mod23_unit8.py`
+  - ` M scripts/mod23_unit8_span.py`
+  - ` M scripts/mod23_unit9b.py`
+  - ` M scripts/mod24_u1.py`
+  - ...and 517 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always

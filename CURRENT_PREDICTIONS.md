@@ -1,48 +1,38 @@
-# NFL ATS predictions: 2026 Week 15
+# NFL ATS predictions: 2026 Week 16
 
-Published from the synchronized weak stack model, 2026-12-22 19:56 UTC.
+Published from the synchronized weak stack model, 2026-12-23 21:45 UTC.
 
-<!-- publication: model_id=12aaabaeec73b465 published_at_utc=2026-12-22T19:56:29.871464+00:00 -->
+<!-- publication: model_id=33401a97718584ec published_at_utc=2026-12-23T21:45:06.749395+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
-Active model: weak stack (market residual). Its distinct close-graded chronological 2018-2025 evaluation classified **1,206 of 2,283 non-push games correctly (52.83%)**. The 95% range was 50.73%-55.15%. The model's baseline comparison is the separate opener-graded accuracy rule documented in `docs/opener_evaluation.md`.
+Active model: weak stack (market residual). Its distinct close-graded chronological 2018-2025 evaluation classified **1,214 of 2,299 non-push games correctly (52.81%)**. The 95% range was 50.87%-54.87%. The model's baseline comparison is the separate opener-graded accuracy rule documented in `docs/opener_evaluation.md`.
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** KC -10.5 in NE at KC. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
+**Best Pick of the week (★):** NYJ -2.5 in NE at NYJ. The pool scores one Best Pick per regular-season week. This pick was the Tuesday star, held until the Sunday-morning re-nomination moves it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 17 | SF at LAC  | LAC +11.5        | 59.6%          |
-| Sat, Dec 19 | CHI at BUF | BUF -2.5         | 58.1%          |
-| Sat, Dec 19 | SEA at PHI | PHI +10.5        | 52.0%          |
-| Sun, Dec 20 | ATL at WAS | WAS -5.5         | 51.6%          |
-| Sun, Dec 20 | BAL at PIT | PIT -2.5         | 52.1%          |
-| Sun, Dec 20 | CIN at CAR | CAR +3.5         | 52.1%          |
-| Sun, Dec 20 | CLE at NYG | NYG -2.5         | 50.3%          |
-| Sun, Dec 20 | DAL at LA  | DAL +3.5         | 54.2%          |
-| Sun, Dec 20 | DEN at LV  | LV +6.5          | 51.1%          |
-| Sun, Dec 20 | DET at MIN | MIN -3.5         | 55.9%          |
-| Sun, Dec 20 | IND at TEN | IND +1.5         | 52.5%          |
-| Sun, Dec 20 | JAX at HOU | JAX +3.5         | 51.4%          |
-| Sun, Dec 20 | MIA at GB  | GB -13.5         | 54.4%          |
-| Sun, Dec 20 | NO at TB   | TB -6.5          | 52.4%          |
-| Sun, Dec 20 | NYJ at ARI | NYJ -3.5         | 55.8%          |
-| Mon, Dec 21 | NE at KC   | ★ KC -10.5       | 59.1%          |
+| Thu, Dec 24 | HOU at PHI | HOU -6.5         | 53.3%          |
+| Fri, Dec 25 | BUF at DEN | DEN +3.5         | 59.6%          |
+| Fri, Dec 25 | GB at CHI  | CHI -3.5         | 56.6%          |
+| Fri, Dec 25 | LA at SEA  | SEA -3.5         | 57.1%          |
+| Sat, Dec 26 | CIN at IND | IND +7.5         | 54.3%          |
+| Sat, Dec 26 | WAS at MIN | WAS +6.5         | 50.5%          |
+| Sun, Dec 27 | ARI at NO  | ARI +6.5         | 54.7%          |
+| Sun, Dec 27 | CAR at PIT | CAR -2.5         | 56.5%          |
+| Sun, Dec 27 | CLE at BAL | BAL -2.5         | 54.9%          |
+| Sun, Dec 27 | JAX at DAL | DAL +3.5         | 52.3%          |
+| Sun, Dec 27 | LAC at MIA | LAC -3.5         | 51.0%          |
+| Sun, Dec 27 | NE at NYJ  | ★ NYJ -2.5       | 60.2%          |
+| Sun, Dec 27 | SF at KC   | KC +3.5          | 55.5%          |
+| Sun, Dec 27 | TB at ATL  | TB -2.5          | 52.6%          |
+| Sun, Dec 27 | TEN at LV  | LV -2.5          | 51.2%          |
+| Mon, Dec 28 | NYG at DET | NYG +5.5         | 51.4%          |
 
-**Tiebreaker (last game, NE at KC):** KC 25 - NE 10, total 35 (market total 36.5) -- consistent with the KC -10.5 pick.
+**Tiebreaker (last game, NYG at DET):** DET 27 - NYG 22, total 49 (market total 50) -- consistent with the NYG +5.5 pick.
 
 **Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, inactives, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: none. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
 
-`Cover chance` is the picked side's chance to cover. Cover chances exclude ties. When enough lines are available, we compare the middle spread across sportsbooks with the pool spread and account for line moves already reflected in the pick.
-
-<!-- LATE_WEEK_REFRESH:START -->
-## Late-week refresh
-
-1 pick changed since the Tuesday card. The new picks below replace the corresponding picks above; each keeps its original grading line. Cover chance uses the latest information available before the pick locked.
-
-| Matchup   | Previous pick   | New pick   | Cover chance   |
-|:----------|:----------------|:-----------|:---------------|
-| DEN at LV | DEN             | LV         | 51.1%          |
-<!-- LATE_WEEK_REFRESH:END -->
+`Cover chance` is the picked side's chance to cover. Cover chance is a fitted estimate, excluding ties. Across 1,503 past games with each season held out of fitting, strong estimates won 55% using only Tuesday's information and 59% once later line moves were known; slight estimates won 53% and 52%. These broad groups do not establish a large advantage for the single highest estimate.
