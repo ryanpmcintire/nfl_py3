@@ -30,6 +30,14 @@ Lock and publish Week 16 on the pool lines, bring the pool panel to Week 15, and
 - Line movement is 0 of 16 games until the first Wednesday 18:00 capture, as in Week 14; sides near 50% (WAS, LAC, LV, NYG) can move at 18:15.
 - Late changes this season (measured from the paper ledger and revisions, Weeks 1-15): 49 sides changed after first posting, first-posted side won 28, final side won 21; season 122-102 first posted, 115-109 played. One look, no rule; belongs to the MOD-27 audit.
 
+## Best Pick question (2026-12-23 18:45 ET, owner doubts NYJ)
+- Measured: NYJ -2.5 is 60.7%, of which the model alone gives 53.6%; the division and protection adjustments both fire and the shared weight is added twice (without the second, about 55%). Games since 2020 with both firing: 10, flagged side 5-5, stated 62%. Maye is out (Vrabel, Tuesday), so the DeVito input is right.
+- DEN +3.5 is 62.5% after the 18:23 refresh with no adjustment firing, so it is the card's highest pick, but the star moves only on the Sunday pass and DEN locks Friday 4:30 PM. Recommended to the owner: star DEN. Awaiting the answer.
+- Weekly top pick since 2020: 60-47; with no adjustment 12-14; top by model alone 54-53.
+- Three arms scored leave-one-season-out, not recorded in the registry and not adjudicated: cap at one adjustment 841-662, log loss 0.68657; served 836-667, 0.68673; own weight each 825-678, 0.68770.
+- Team records: TEN 3-11, ARI, KC and DET 4-10 in Weeks 1-15. Shuffled results give a worst team that bad 48% of the time; first-half to second-half correlation -0.04. Picking NYJ 15-23 in 2020-25, 6-5 this season.
+- 18:28 refresh moved WAS +6.5 to MIN -6.5 (52.5%).
+
 ## Next
 0. The running scheduler daemon (pid 23324, started 12-12) predates today's alert and time-limit changes. Restart it with scripts/stop_capture_scheduler.cmd then scripts/start_capture_scheduler.cmd once the owner agrees, and check --health says code current.
 1. Thu 12-24: HOU at PHI locks 8:15 PM ET; watch PICK-CHANGE lines and the 19:15 refresh.
