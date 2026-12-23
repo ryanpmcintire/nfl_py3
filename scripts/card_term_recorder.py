@@ -16,6 +16,7 @@ from nfl_ats.active_model import active_forecast_season_week
 from nfl_ats.pick_probability import (
     CALIBRATED_HOME_PROBABILITY_COLUMN,
     CALIBRATED_PICK_SIDE_COLUMN,
+    CONSENSUS_GAP_COLUMN,
     FLAG_SUM_COLUMN,
     MODEL_HOME_PROBABILITY_COLUMN,
     MOVE_AVAILABLE_COLUMN,
@@ -45,12 +46,14 @@ def logit(probability: float) -> float:
 
 
 def served_terms(served: pd.Series, pick_model: PickProbabilityModel) -> dict[str, Any]:
+    pick_model = pick_model.for_game(served)
     base = finite_or_zero(served[MODEL_HOME_PROBABILITY_COLUMN])
     model_logit = logit(base)
     flag_sum = finite_or_zero(served.get(FLAG_SUM_COLUMN))
     move = finite_or_zero(served.get(MOVE_COLUMN))
     move_available = finite_or_zero(served.get(MOVE_AVAILABLE_COLUMN))
     hook = finite_or_zero(served.get(HOOK_COLUMN)) if pick_model.has_pool_hook else 0.0
+    consensus = finite_or_zero(served.get(CONSENSUS_GAP_COLUMN))
     contributions = {
         "intercept_contribution": pick_model.intercept,
         "model_contribution": pick_model.model_logit * model_logit,
@@ -58,6 +61,7 @@ def served_terms(served: pd.Series, pick_model: PickProbabilityModel) -> dict[st
         "move_contribution": pick_model.move_toward_home * move,
         "move_available_contribution": pick_model.move_available * move_available,
         "hook_contribution": pick_model.pool_hook * hook,
+        "consensus_contribution": (pick_model.consensus_gap or 0.0) * consensus,
     }
     return {
         "model_home_probability": base,
@@ -67,6 +71,7 @@ def served_terms(served: pd.Series, pick_model: PickProbabilityModel) -> dict[st
         "move_toward_home": move,
         "move_available": move_available,
         "hook_mass": hook,
+        "consensus_gap": consensus,
         "home_logit": float(sum(contributions.values())),
         "home_cover_probability": float(served[CALIBRATED_HOME_PROBABILITY_COLUMN]),
         "pick_side": str(served[CALIBRATED_PICK_SIDE_COLUMN]),

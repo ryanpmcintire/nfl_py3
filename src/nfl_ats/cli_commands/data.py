@@ -66,12 +66,16 @@ def _reuse_fresh_arrest_snapshot(snapshot_dir: Path, existing: set[str], error: 
         load_latest_complete_arrest_snapshot,
     )
 
-    own_empty_attempt = (
+    own_failed_attempt = (
         snapshot_dir.name not in existing
+        and snapshot_dir.is_dir()
         and not (snapshot_dir / "manifest.json").exists()
-        and not any((snapshot_dir / "pages").glob("page-*.json"))
     )
-    if own_empty_attempt:
+    if own_failed_attempt and any((snapshot_dir / "pages").glob("page-*.json")):
+        failed_root = snapshot_dir.parent.with_name("player_arrests_failed")
+        failed_root.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(snapshot_dir), str(failed_root / snapshot_dir.name))
+    elif own_failed_attempt:
         shutil.rmtree(snapshot_dir)
     if arrest_member_held():
         _print_json(

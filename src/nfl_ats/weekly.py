@@ -11,7 +11,8 @@ from pathlib import Path
 from time import perf_counter
 from typing import Any
 
-from nfl_ats.active_model import load_active_ats_model
+from nfl_ats.active_model import ACTIVE_ATS_MODEL_FILENAME, load_active_ats_model
+from nfl_ats.io import atomic_json
 from nfl_ats.reporting import read_json
 from nfl_ats.snapshots import latest_snapshot
 
@@ -359,6 +360,17 @@ def plan_weekly_run(
     steps.append(
         WeeklyStep(
             number=4,
+            name="ingest-player-arrests",
+            description=(
+                "build a fresh, complete player-arrests snapshot required by the production overlay"
+            ),
+            command=("ingest-player-arrests",),
+            notes=("fatal: runs before activation so a refusal leaves the served model in place",),
+        )
+    )
+    steps.append(
+        WeeklyStep(
+            number=4,
             name="margin-backtest",
             description="re-run the walk-forward evaluation behind the weekly card",
             command=(
@@ -400,17 +412,6 @@ def plan_weekly_run(
                 "abort unless the active manifest is SYNCHRONIZED on this season and week"
             ),
             notes=("no publish runs unless this check passes",),
-        )
-    )
-    steps.append(
-        WeeklyStep(
-            number=7,
-            name="ingest-player-arrests",
-            description=(
-                "build a fresh, complete player-arrests snapshot required by the production overlay"
-            ),
-            command=("ingest-player-arrests",),
-            notes=("fatal: publication is refused when this source refresh fails",),
         )
     )
     steps.extend(
@@ -670,6 +671,8 @@ def run_weekly(
     previous_model_id: str | None = None
     reuse_measurements = False
     published = False
+    manifest_path = artifacts_root / ACTIVE_ATS_MODEL_FILENAME
+    served_manifest: bytes | None = None
     for step in steps:
         record = step.to_dict()
         executed.append(record)
@@ -682,6 +685,8 @@ def run_weekly(
         try:
             if step.name == "margin-predict":
                 previous_model_id = (load_active_ats_model(artifacts_root) or {}).get("model_id")
+                if manifest_path.is_file():
+                    served_manifest = manifest_path.read_bytes()
             if step.name == "assert-synchronized":
                 manifest = assert_synchronized(
                     artifacts_root,
@@ -722,6 +727,8 @@ def run_weekly(
                 record["output"] = execute(step.command)
                 if step.name == "margin-predict":
                     predict_output = record["output"]
+                if step.name == "fit-pick-probability":
+                    served_manifest = None
                 if step.name == "publish-predictions":
                     published = True
         except Exception as error:
@@ -735,6 +742,9 @@ def run_weekly(
                     file=sys.stderr,
                 )
                 continue
+            if served_manifest is not None and manifest_path.read_bytes() != served_manifest:
+                atomic_json(json.loads(served_manifest), manifest_path)
+                summary["active_model_restored"] = True
             summary["failed_step"] = step.name
             summary["published"] = published
             summary["total_seconds"] = perf_counter() - started

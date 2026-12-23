@@ -38,6 +38,10 @@ def _read(path: Path) -> dict[str, Any]:
     return dict(json.loads(path.read_text(encoding="utf-8-sig")))
 
 
+def _calibration(payload: dict[str, Any]) -> dict[str, Any]:
+    return {key: value for key, value in payload.items() if key != "held_members"}
+
+
 def release(root: Path, base: PickProbabilityModel) -> dict[str, Any] | None:
     pointer = root / POINTER
     if not pointer.is_file():
@@ -50,7 +54,10 @@ def release(root: Path, base: PickProbabilityModel) -> dict[str, Any] | None:
     if sha256_file(path) != link["sha256"]:
         raise DataContractError("Consensus release changed after activation")
     payload = _read(path)
-    if payload["reference"] != base.to_dict() or payload["model"]["policy"] != CONSENSUS_POLICY:
+    if (
+        _calibration(payload["reference"]) != _calibration(base.to_dict())
+        or payload["model"]["policy"] != CONSENSUS_POLICY
+    ):
         raise DataContractError("Active calibration and consensus release differ")
     payload["artifact"] = link["artifact"]
     return payload

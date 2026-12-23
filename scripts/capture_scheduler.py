@@ -3583,6 +3583,13 @@ def sweep_missed(now: datetime, state: dict[str, Any]) -> None:
                 else ""
             )
             log(f"MISSED {job.name} (window {start.isoformat()} +{job.grace_minutes}m{blocked})")
+            if job.name == LOCK_JOB_NAME:
+                send_notification(
+                    "NFL picks not locked",
+                    "This week's picks were not locked, so the site still shows last week. "
+                    "Read the pool board, save the lines, then run the lock by hand.",
+                    priority="urgent",
+                )
 
 
 def failure_detail(stderr: str | None, stdout_tail: str, *, limit: int = 300) -> str:
@@ -3591,7 +3598,7 @@ def failure_detail(stderr: str | None, stdout_tail: str, *, limit: int = 300) ->
     return text[-limit:]
 
 
-JOB_SUBPROCESS_TIMEOUT_SECONDS = 3600
+JOB_SUBPROCESS_TIMEOUT_SECONDS = 7200
 
 
 def execute_job(command: list[str]) -> tuple[str, str]:
@@ -3759,9 +3766,18 @@ def describe_pick_change(game: dict[str, Any]) -> str:
 
 ALARM_JOB_PREFIXES: tuple[str, ...] = ("served_terms_check_", "pool_standing_check_")
 ALARM_DETAIL_CHARS = 180
+BOARD_JOB_NAME = "splash_board_tue"
+LOCK_JOB_NAME = "weekly_lock"
 
 
 def notify_after_job(job: Job, status: str, detail: str, stdout: str) -> None:
+    if job.name in {BOARD_JOB_NAME, LOCK_JOB_NAME}:
+        if status not in {"OK", "CAUGHT_UP"}:
+            title = (
+                "NFL pool lines needed" if job.name == BOARD_JOB_NAME else "NFL picks not locked"
+            )
+            send_notification(title, detail[:ALARM_DETAIL_CHARS], priority="urgent")
+        return
     if job.name.startswith(ALARM_JOB_PREFIXES):
         if status not in {"OK", "CAUGHT_UP"}:
             send_notification("NFL card check failed", detail[:ALARM_DETAIL_CHARS])
@@ -3776,11 +3792,10 @@ def notify_after_job(job: Job, status: str, detail: str, stdout: str) -> None:
     if not job.name.startswith(("refresh_", "lineups_")):
         return
     if status not in {"OK", "CAUGHT_UP"}:
-        if "inactives" in job.name:
-            send_notification(
-                f"Refresh failed: {job.name}",
-                f"{status} {detail[:180]} -- the card was NOT refreshed after inactives.",
-            )
+        send_notification(
+            f"Refresh failed: {job.name}",
+            f"{status} {detail[:ALARM_DETAIL_CHARS]} -- the card was NOT refreshed.",
+        )
         return
     payload = parse_job_json(stdout)
     if payload is None:
@@ -4106,7 +4121,8 @@ def run_job_locked(
     attempt_note = f", attempt {retries + 1}" if previous is not None else ""
     log(f"{label} {job.name} (window {start.isoformat()}{attempt_note})")
     status, detail, stdout = execute_job_with_output(list(job.command))
-    notify_after_job(job, status, detail, stdout)
+    if status == "OK" or not retries:
+        notify_after_job(job, status, detail, stdout)
     if catch_up and status == "OK":
         status = "CAUGHT_UP"
     record: dict[str, Any] = {

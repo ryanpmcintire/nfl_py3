@@ -99,6 +99,12 @@ V2_WITHDRAWN = OUT / "frozen_v2_withdrawn.json"
 V1_INPUTS_DIGEST = OUT / "v1_inputs_digest.json"
 SERVED_MANIFEST = SERVED_FEATURES.with_suffix(".manifest.json")
 RESTORED_HISTORY = "carried_from_baseline"
+ROSTER_BEFORE_REFILL = "before_roster_id_refill"
+ROSTER_REFILLED = "roster_ids_refilled"
+BUCKET_ORIGINAL = "original_or_restored_inputs"
+BUCKET_RERELEASED = "rereleased_inputs"
+BUCKET_ROSTER = "roster_refilled_inputs"
+INPUT_BUCKETS = (BUCKET_ORIGINAL, BUCKET_RERELEASED, BUCKET_ROSTER)
 
 
 def sha_file(path):
@@ -862,6 +868,18 @@ def inputs_rereleased(raw, digest, accepted):
     return bool(accepted.get("inputs_rereleased", True))
 
 
+def roster_state(digest, accepted):
+    if accepted is None or digest != accepted["accepted_history_feature_digest"]:
+        return None
+    return accepted.get("roster_state", ROSTER_BEFORE_REFILL)
+
+
+def input_bucket(rereleased, roster):
+    if rereleased:
+        return BUCKET_RERELEASED
+    return BUCKET_ROSTER if roster == ROSTER_REFILLED else BUCKET_ORIGINAL
+
+
 def enrollment_v2(week, dry):
     if V2_WITHDRAWN.is_file():
         print(f"v2 withdrawn ({V2_WITHDRAWN.name}); no v2 row written")
@@ -922,6 +940,7 @@ def cmd_pregame(a):
     tags = {
         "enrollment_version": V1,
         "inputs_rereleased": inputs_rereleased(raw, digest, accepted),
+        "roster_state": roster_state(digest, accepted),
         "history_feature_digest": digest,
         **raw,
     }
@@ -1094,6 +1113,7 @@ def admissible_rows(folder, sha, version, first_week, u8_sha):
         mtime = pd.Timestamp(f.stat().st_mtime, unit="s", tz="UTC")
         u8_file = u8_sha is not None and d.get("u8_sha256") == u8_sha
         tagged = bool(d["inputs_rereleased"]) if "inputs_rereleased" in d else f.name in listed
+        bucket = input_bucket(tagged, d.get("roster_state", ROSTER_BEFORE_REFILL))
         for g in d["games"]:
             cut = min(pd.Timestamp(g["kickoff_utc"]), pd.Timestamp(g["pick_deadline_utc"]))
             if made < cut and mtime < cut and g["arm_home_probability"] is not None:
@@ -1105,6 +1125,7 @@ def admissible_rows(folder, sha, version, first_week, u8_sha):
                         "created": d["created_at_utc"],
                         "u8_ok": u8_ok,
                         "inputs_rereleased": tagged,
+                        "input_bucket": bucket,
                     }
                 )
     return rows
@@ -1153,11 +1174,9 @@ def cmd_score(a):
         part = {**grade(t), "frozen_sha256": shas[version]}
         part["games_on_rereleased_inputs"] = int(t["inputs_rereleased"].sum())
         if version == V1:
-            tagged = t["inputs_rereleased"].astype(bool)
-            part["by_inputs"] = {
-                "original_or_restored_inputs": grade(t.loc[~tagged]) if (~tagged).any() else "none",
-                "rereleased_inputs": grade(t.loc[tagged]) if tagged.any() else "none",
-            }
+            part["games_on_roster_refilled_inputs"] = int(t["input_bucket"].eq(BUCKET_ROSTER).sum())
+            split = {name: t.loc[t["input_bucket"].eq(name)] for name in INPUT_BUCKETS}
+            part["by_inputs"] = {k: grade(v) if len(v) else "none" for k, v in split.items()}
             t8 = settle(every.loc[every["u8_ok"]], sch)
             part["u8"] = u8_report(t8, u8_sha) if len(t8) else "no admissible U8 rows"
         report[version] = part

@@ -17,6 +17,15 @@ SITE_PATHS = (
     "CURRENT_PREDICTIONS.md",
     "tiebreaker.json",
 )
+LINEUPS_COMMAND = (
+    str(UV),
+    "run",
+    "--no-sync",
+    "python",
+    "scripts/build_week_lineups.py",
+    "--output",
+    "artifacts/lineups/current/lineups.json",
+)
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
 
@@ -51,6 +60,11 @@ def main(argv: list[str] | None = None) -> int:
     if branch != "master":
         print(json.dumps({"status": "skipped", "reason": f"checked out on {branch!r}"}))
         return 1
+
+    lineups = _run(list(LINEUPS_COMMAND), timeout=600)
+    if lineups.returncode != 0:
+        tail = (lineups.stderr or lineups.stdout).strip().splitlines()[-1:]
+        print(f"lineup panels not rebuilt: {tail}", file=sys.stderr)
 
     board = _run([str(UV), "run", "--no-sync", "nfl-ats", "publish-board"], timeout=1200)
     if board.returncode != 0:

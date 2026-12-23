@@ -1197,6 +1197,7 @@ def build_week_timeline(
     )
     deadlines: list[tuple[str, str]] = []
     missing: list[str] = []
+    early_due: list[tuple[pd.Timestamp, str]] = []
     for game in games:
         raw_kickoff = kickoffs.get(game.game_id)
         kickoff = (
@@ -1216,6 +1217,8 @@ def build_week_timeline(
                 f"{state} {_timeline_time(deadline)}{early}."
             )
             events.append((deadline, sentence))
+            if now < deadline < sunday.tz_convert(PICK_LOCK_TIMEZONE).normalize():
+                early_due.append((deadline, f"{game.away} at {game.home}"))
         deadlines.append((game.game_id, sentence))
 
     grouped: dict[str, list[str]] = {}
@@ -1228,6 +1231,7 @@ def build_week_timeline(
         (
             f"Pool lines {'locked' if line_lock <= now else 'lock'} {_timeline_time(line_lock)}.",
             "Each pick is due at its game's kickoff, or Sunday 4:00 PM ET, whichever comes first.",
+            *_early_due_text(early_due),
             (
                 f"Picks can still change; the next check is {_timeline_time(next_refresh)}."
                 if next_refresh is not None
@@ -1246,6 +1250,17 @@ def build_week_timeline(
         groups=tuple((day, tuple(lines)) for day, lines in grouped.items()),
         deadlines=tuple(deadlines),
     )
+
+
+def _early_due_text(early_due: list[tuple[pd.Timestamp, str]]) -> tuple[str, ...]:
+    if not early_due:
+        return ()
+    listed = "; ".join(
+        f"{matchup} by {_timeline_time(deadline)}" for deadline, matchup in sorted(early_due)
+    )
+    count = len(early_due)
+    noun = "pick is" if count == 1 else "picks are"
+    return (f"Enter these first, {count} {noun} due before Sunday: {listed}.",)
 
 
 RIVAL_RULES_TITLE = "Rival rules"
@@ -2782,6 +2797,9 @@ def _load_pool_outlook(
     else:
         lower_text, higher_text = (_percent_text(value) for value in sorted((record.mean, mean)))
         chance_text = lower_text if lower_text == higher_text else f"{lower_text} to {higher_text}"
+        never_first = max(mean, high, record.mean, record.high) == 0
+        if never_first:
+            chance_text = "Under 1%"
         replay_text = _pool_replay_text(replay_root, weeks_played=weeks_played, points=points)
         scenario_text = (
             f"{model_case}, and {_chance_in_100_text(record.mean)} if they keep winning at the "
@@ -2791,6 +2809,8 @@ def _load_pool_outlook(
             "The simulation's own sampling noise leaves the first chance at roughly "
             f"{_percent_text(low)} to {_percent_text(high)} and the second at roughly "
             f"{_percent_text(record.low)} to {_percent_text(record.high)}."
+            if not never_first
+            else "We finished first in none of the simulated seasons at either rate."
         )
         assumption_text = (
             f"{played_out}. Our picks either win as often as the model's stated chances say, "

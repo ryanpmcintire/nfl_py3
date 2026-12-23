@@ -38,3 +38,4 @@ Each Tuesday after the Monday game settles:
 - None.
 
 - 2026-12-09 08:28 ET root, Week 13 refresh finished (measured): pool01_field_best_pick and pool01_weekly_points --points 101 exit 0; forward sims --weeks 5 --points 101 --rank 47 (1200 paths, inner 200): first place 1.0% [0.5, 1.6] at the stated chance (55.3%), 0.2% [0.0, 0.4] at the realised rate (99 of 193); pool04_forward_backtest --points 101 exit 0; check_pool_standing exit 0 (files on Week 13, problems none); publish-board exit 0, panel reads After Week 13, 47 of 250, 10 behind the leader on 111.
+- 2026-12-23 15:37 ET Week 15 read and refreshed (measured, Chrome view only): 250 of 250 rows; our 116 points, rank 45; leader 129; 43 entries above, 12 on 116. Column sums Weeks 14-15 1789 and 1814 equal the pick-distribution winners. field best picks, weekly points, both forward sims (--weeks 3 --points 116 --rank 45) and the backtest exit 0; check_pool_standing exit 0.

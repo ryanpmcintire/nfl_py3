@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-22T20:09:19.409622+00:00`
+Refreshed at: `2026-12-23T21:57:09.430886+00:00`
 
 ## Start here
 
@@ -21,29 +21,29 @@ Refreshed at: `2026-12-22T20:09:19.409622+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `a4bd0ee7fb01` — Republish the site with the latest settled results
-- Pending change set: 524 paths
-  - `M  CURRENT_PREDICTIONS.md`
+- Baseline commit: `30c9a27256e8` — Republish the site with the latest settled results
+- Pending change set: 556 paths
+  - ` M CURRENT_PREDICTIONS.md`
+  - `M  HANDOFF.md`
   - ` M README.md`
-  - `M  docs/findings.html`
-  - `M  docs/history.html`
-  - `M  docs/index.html`
+  - `M  ROADMAP.md`
+  - ` M docs/findings.html`
+  - ` M docs/history.html`
+  - ` M docs/index.html`
+  - `M  docs/lanes/README.md`
+  - `A  docs/lanes/frozen-logs-roster-rerelease-2026-12-23.md`
+  - `M  docs/lanes/pool-standing-refresh.md`
+  - `A  docs/lanes/week16-wednesday-2026-12-23.md`
   - ` M docs/lead64_freshness_audit.md`
-  - `M  docs/model.html`
+  - ` M docs/model.html`
   - ` M docs/move_reasons.json`
+  - `M  scripts/capture_scheduler.py`
+  - `M  scripts/card_term_recorder.py`
+  - `M  scripts/draftcap_forward_log.py`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
-  - ` M scripts/lead102_blinded_read.py`
-  - ` M scripts/lead76_rule_prior.py`
-  - ` M scripts/lead89_stage_features.py`
-  - ` M scripts/mod23_unit10b.py`
-  - ` M scripts/mod23_unit10r_wide.py`
-  - ` M scripts/mod23_unit6b.py`
-  - ` M scripts/mod23_unit8.py`
-  - ` M scripts/mod23_unit8_span.py`
-  - ` M scripts/mod23_unit9b.py`
-  - ` M scripts/mod24_u1.py`
-  - ...and 504 more
+  - `M  scripts/g55_s_all_v2_forward.py`
+  - ...and 536 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -52,18 +52,18 @@ trust live Git output after checkout.
 ## Current model evidence
 
 - Status: **SYNCHRONIZED**; linked artifacts present: **true**
-- Model ID: `12aaabaeec73b465`
+- Model ID: `33401a97718584ec`
 - Method/profile/regressor/alpha/calibration: `market_residual` / `weak_stack` / `ridge` / `10.0` / `none`
-- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.43%** on **1,537 games** (`opener_evaluation/20261222T194912Z`)
+- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.43%** on **1,537 games** (`opener_evaluation/20261223T204014Z`)
 - Promoted player-arrest policy component (opener-graded): **53.76%** versus **53.36%** on **1,503 games** (+0.399 accuracy points; `probability_positive=0.8562`); the live card combines this with the coach component in one fitted calibrated probability, while paired prospective tracking continues
-- Secondary close-grade historical classification: **1,206 / 2,283 (52.83%)**
-- Linked forecast: **2026 Week 15**, created `2026-12-22T19:47:36.515946+00:00`
+- Secondary close-grade historical classification: **1,214 / 2,299 (52.81%)**
+- Linked forecast: **2026 Week 16**, created `2026-12-23T20:39:09.430158+00:00`
 
-The 52.83% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
+The 52.81% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 15** from model `12aaabaeec73b465`, published `2026-12-22T19:56:29.871464+00:00`. It is an early, mutable research preview.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 16** from model `33401a97718584ec`, published `2026-12-23T21:45:06.749395+00:00`. It is an early, mutable research preview.
 
 ## Local reproducibility inventory
 

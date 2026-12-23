@@ -59,7 +59,22 @@ RERELEASE_FIRST_WEEK = 13
 INPUT_ORIGINAL = "original_inputs"
 INPUT_RERELEASED = "rereleased_inputs"
 INPUT_RESTORED = "restored_inputs"
+INPUT_ROSTER = "roster_refilled_inputs"
 INPUT_UNRECOGNISED = "unrecognised_inputs"
+ROSTER_PRIOR_SNAPSHOT = "20261211T111619Z"
+ROSTER_FIRST_SNAPSHOT = "20261211T141549Z"
+ROSTER_REASON = (
+    f"nflverse filled and corrected pfr_id across weekly_rosters, first seen in player snapshot "
+    f"{ROSTER_FIRST_SNAPSHOT} (last earlier pull {ROSTER_PRIOR_SNAPSHOT}). The id joins snap "
+    f"counts to players over all seasons at once, so a few past lineup values moved while "
+    f"team_stats stayed on the restored history. Measured 2026-12-23 against a rebuild on the "
+    f"earlier ids: 8 of 4,431 past games moved, 0 Week 16 sides changed and the largest Week 16 "
+    f"probability move was 1.0e-4. The {V1} frozen numbers and student file are unchanged. The "
+    f"guard is as strict as before: any bit-level change to a digest column on a 2009-"
+    f"{LAST_TRAIN_SEASON} regular-season row refuses the {V1} write. Rows written from this "
+    f"acceptance on are tagged {INPUT_ROSTER} and reported as their own group; earlier rows keep "
+    f"their tags."
+)
 RESTORE_REASON = (
     f"The ingest now carries completed seasons of team_stats from the last raw snapshot before "
     f"the 2026-12-01 nflverse re-release (history carried from {PRIOR_SNAPSHOT}), so 2009-2025 "
@@ -443,18 +458,12 @@ def input_state_of(digest):
     snapshot, block = raw_team_stats_history()
     note = json.loads(V1_NOTE_JSON.read_text()) if V1_NOTE_JSON.exists() else {}
     baseline = (note.get("historical_feature_digest") or {}).get("sha256")
-    mixed = {
-        json.loads(p.read_text())["historical_feature_digest"]["sha256"]
-        for p in superseded_v1_notes()
-    }
-    if note.get("input_state") != INPUT_RESTORED:
-        mixed.add(baseline)
-    if note.get("input_state") == INPUT_RESTORED and digest["sha256"] == baseline:
-        state = INPUT_RESTORED
-    elif digest["sha256"] in mixed:
-        state = INPUT_RERELEASED
-    else:
-        state = INPUT_UNRECOGNISED
+    states = {}
+    for old in (json.loads(p.read_text()) for p in superseded_v1_notes()):
+        accepted = old["historical_feature_digest"]["sha256"]
+        states[accepted] = old.get("input_state", INPUT_RERELEASED)
+    states[baseline] = note.get("input_state", INPUT_RERELEASED)
+    state = states.get(digest["sha256"], INPUT_UNRECOGNISED)
     return {
         "input_state": state,
         "raw_snapshot": snapshot,
@@ -484,7 +493,7 @@ def cmd_rebaseline_v1():
         raise SystemExit(f"{V1_NOTE_JSON.name} missing; nothing to re-baseline")
     old_bytes = V1_NOTE_JSON.read_bytes()
     old = json.loads(old_bytes)
-    if old.get("input_state") == INPUT_RESTORED:
+    if old.get("input_state") in (INPUT_RESTORED, INPUT_ROSTER):
         raise SystemExit(f"{V1} baseline already re-taken on restored inputs")
     frozen = load_frozen()
     frozen_sha = sha256_file(FROZEN_JSON)
@@ -563,6 +572,68 @@ def cmd_rebaseline_v1():
             indent=1,
         )
     )
+
+
+def cmd_accept_roster_v1(expected):
+    old_bytes = V1_NOTE_JSON.read_bytes()
+    old = json.loads(old_bytes)
+    if old.get("input_state") != INPUT_RESTORED:
+        raise SystemExit(f"{V1} note is on {old.get('input_state')}, not {INPUT_RESTORED}")
+    frozen = load_frozen()
+    frozen_sha = sha256_file(FROZEN_JSON)
+    if (
+        frozen_sha != old["frozen_json_sha256"]
+        or frozen["student"]["sha256"] != old["student_sha256"]
+    ):
+        raise SystemExit(f"{V1} frozen files differ from the shas recorded in {V1_NOTE_JSON.name}")
+    snapshot, block = raw_team_stats_history()
+    if block is None or block.get("history") != "carried_from_baseline":
+        raise SystemExit(f"raw snapshot {snapshot} does not carry the restored team_stats history")
+    digest = historical_digest(pd.read_parquet(FEATURES))
+    old_digest = old["historical_feature_digest"]
+    if digest["sha256"] != expected or expected == old_digest["sha256"]:
+        raise SystemExit(
+            f"roster acceptance refused: current historical digest {digest['sha256']}, named "
+            f"digest {expected}, digest in force {old_digest['sha256']}"
+        )
+    stamp = pd.Timestamp(old["written_at_utc"]).strftime("%Y%m%dT%H%M%SZ")
+    superseded = FROZEN_DIR / V1_SUPERSEDED_GLOB.replace("*", stamp)
+    with open(superseded, "xb") as handle:
+        handle.write(old_bytes)
+    changed = sorted(
+        k for k, v in digest["per_column"].items() if old_digest["per_column"].get(k) != v
+    )
+    note = {
+        "schema": "mod25_forward_q/v1_rerelease_note/3",
+        "enrollment_version": V1,
+        "written_at_utc": pd.Timestamp(datetime.now(UTC)).isoformat(),
+        "input_state": INPUT_ROSTER,
+        "reason": ROSTER_REASON,
+        "roster_prior_player_snapshot": ROSTER_PRIOR_SNAPSHOT,
+        "roster_first_player_snapshot": ROSTER_FIRST_SNAPSHOT,
+        "raw_snapshot": snapshot,
+        "team_stats_history": block,
+        "rows_rewritten": False,
+        "frozen_json_sha256": frozen_sha,
+        "student_sha256": frozen["student"]["sha256"],
+        "historical_feature_digest": digest,
+        "supersedes": {
+            "file": superseded.name,
+            "sha256": sha256_file(superseded),
+            "historical_feature_sha256": old_digest["sha256"],
+            "written_at_utc": old["written_at_utc"],
+            "columns_differing": changed,
+        },
+        "scoring": (
+            f"{V1} canonical rows are reported in separate groups by input state: "
+            f"{INPUT_ORIGINAL}, {INPUT_RERELEASED}, {INPUT_RESTORED} and {INPUT_ROSTER}; any "
+            f"pooled read is declared first and counted as a further look in the {LOOK_FAMILY} "
+            f"family"
+        ),
+    }
+    replace_json(V1_NOTE_JSON, note)
+    shown = {k: v for k, v in note.items() if k != "historical_feature_digest"}
+    print(json.dumps({**shown, "historical_feature_sha256": digest["sha256"]}, indent=1))
 
 
 def v2_withdrawal():
@@ -934,6 +1005,8 @@ def write_enrollment(version, plan, week, ctx):
     }
     if tags["scored_on_rereleased_inputs"]:
         payload["rerelease_raw_snapshot"] = RERELEASE_SNAPSHOT
+    if state == INPUT_ROSTER:
+        payload["roster_first_player_snapshot"] = ROSTER_FIRST_SNAPSHOT
     runs_dir.mkdir(parents=True, exist_ok=True)
     stamp = recorded.strftime("%Y%m%dT%H%M%SZ")
     infix = "" if version == V1 else f"{V2}-"
@@ -1138,7 +1211,13 @@ def status():
         coverage.append(entry)
     groups = {}
     if not canon_v1.empty:
-        for state in (INPUT_ORIGINAL, INPUT_RERELEASED, INPUT_RESTORED, INPUT_UNRECOGNISED):
+        for state in (
+            INPUT_ORIGINAL,
+            INPUT_RERELEASED,
+            INPUT_RESTORED,
+            INPUT_ROSTER,
+            INPUT_UNRECOGNISED,
+        ):
             sub = canon_v1.loc[canon_v1["input_state"].eq(state)]
             if not sub.empty:
                 groups[f"{V1}_{state}"] = sub
@@ -1224,6 +1303,12 @@ def main():
         help="re-take the v1 historical digest on the restored table, keeping the old note",
     )
     parser.add_argument(
+        "--accept-roster-v1",
+        metavar="DIGEST",
+        help="accept the named v1 historical digest after the roster id refill, keeping the old "
+        "note; refuses unless the current table hashes to it",
+    )
+    parser.add_argument(
         "--withdraw-v2",
         action="store_true",
         help="withdraw v2 before the first Week 14 kickoff; its files stay on disk unscored",
@@ -1234,6 +1319,9 @@ def main():
         return
     if args.rebaseline_v1:
         cmd_rebaseline_v1()
+        return
+    if args.accept_roster_v1:
+        cmd_accept_roster_v1(args.accept_roster_v1)
         return
     if args.withdraw_v2:
         cmd_withdraw_v2()
