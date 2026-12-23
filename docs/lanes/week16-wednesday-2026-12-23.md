@@ -24,7 +24,14 @@ Lock and publish Week 16 on the pool lines, bring the pool panel to Week 15, and
 - scheduled_weekly_lock.py and capture_scheduler.py: run limits raised to 6900 s and 7200 s.
 - capture_scheduler.py: phone alert for a missing board, a missed or failed lock, and any failed refit or refresh.
 
+## Result (2026-12-23 17:16 ET)
+- Committed and pushed: 631f00c0 (fixes), a69d471e (site). Live page checked by fetch: Week 16, After Week 15, six early deadlines. Durable tests 1,645 passed; ruff and mypy clean on changed files.
+- Blocked Tuesday jobs rerun MANUAL-RUN OK: card_fidelity (all 16 probabilities, card, ledger and quarterbacks agree), card_terms, served_terms_check, forward_terms, mod25_wfj, mod54, mod27_pool_offset, forward_ledger, team_hfa, per13 refresh and log, mos_fetch, mkt25. lead99 read not run.
+- Line movement is 0 of 16 games until the first Wednesday 18:00 capture, as in Week 14; sides near 50% (WAS, LAC, LV, NYG) can move at 18:15.
+- Late changes this season (measured from the paper ledger and revisions, Weeks 1-15): 49 sides changed after first posting, first-posted side won 28, final side won 21; season 122-102 first posted, 115-109 played. One look, no rule; belongs to the MOD-27 audit.
+
 ## Next
+0. The running scheduler daemon (pid 23324, started 12-12) predates today's alert and time-limit changes. Restart it with scripts/stop_capture_scheduler.cmd then scripts/start_capture_scheduler.cmd once the owner agrees, and check --health says code current.
 1. Thu 12-24: HOU at PHI locks 8:15 PM ET; watch PICK-CHANGE lines and the 19:15 refresh.
 2. Try `nfl-ats ingest-player-arrests` each day; restore the member when it completes.
 3. Tue 12-29: read the Week 17 board in Chrome at noon; the phone alert now fires at 12:05 if it is missing.

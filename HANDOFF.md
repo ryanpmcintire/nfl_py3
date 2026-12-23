@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-23T21:59:50.271127+00:00`
+Refreshed at: `2026-12-23T22:15:57.408074+00:00`
 
 ## Start here
 
@@ -21,16 +21,10 @@ Refreshed at: `2026-12-23T21:59:50.271127+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `631f00c07977` — Stop failed refits and missed locks from silently freezing the card
-- Pending change set: 537 paths
-  - `M  CURRENT_PREDICTIONS.md`
+- Baseline commit: `a69d471ecb61` — Publish all 16 Week 16 picks on the pool lines with standings after Week 15
+- Pending change set: 530 paths
   - `M  HANDOFF.md`
-  - `M  docs/findings.html`
-  - `M  docs/history.html`
-  - `M  docs/index.html`
-  - `M  docs/lead64_freshness_audit.md`
-  - `M  docs/model.html`
-  - `M  docs/move_reasons.json`
+  - `M  docs/lanes/week16-wednesday-2026-12-23.md`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
   - ` M scripts/lead102_blinded_read.py`
@@ -43,7 +37,13 @@ Refreshed at: `2026-12-23T21:59:50.271127+00:00`
   - ` M scripts/mod23_unit8_span.py`
   - ` M scripts/mod23_unit9b.py`
   - ` M scripts/mod24_u1.py`
-  - ...and 517 more
+  - ` M scripts/mod24_u2.py`
+  - ` M scripts/mod24_u2b.py`
+  - ` M scripts/mod24_u7a.py`
+  - ` M scripts/mod24_u7b.py`
+  - ` M scripts/mod25_generator.py`
+  - ` M scripts/mod25_linemove.py`
+  - ...and 510 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
