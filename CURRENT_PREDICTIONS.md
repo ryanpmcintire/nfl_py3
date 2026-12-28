@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 16
 
-Published from the synchronized weak stack model, 2026-12-25 17:37 UTC.
+Published from the synchronized weak stack model, 2026-12-27 17:30 UTC.
 
-<!-- publication: model_id=c754c8a10e64f2c1 published_at_utc=2026-12-25T17:37:08.415822+00:00 -->
+<!-- publication: model_id=413af19f398b30db published_at_utc=2026-12-27T17:30:15.960210+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -16,24 +16,24 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 |:------------|:-----------|:-----------------|:---------------|
 | Thu, Dec 24 | HOU at PHI | HOU -6.5         | 52.2%          |
 | Fri, Dec 25 | BUF at DEN | DEN +3.5         | 62.5%          |
-| Fri, Dec 25 | GB at CHI  | CHI -3.5         | 56.2%          |
+| Fri, Dec 25 | GB at CHI  | CHI -3.5         | 57.7%          |
 | Fri, Dec 25 | LA at SEA  | SEA -3.5         | 60.3%          |
-| Sat, Dec 26 | CIN at IND | CIN -7.5         | 50.9%          |
+| Sat, Dec 26 | CIN at IND | CIN -7.5         | 56.4%          |
 | Sat, Dec 26 | WAS at MIN | MIN -6.5         | 52.1%          |
-| Sun, Dec 27 | ARI at NO  | ARI +6.5         | 54.1%          |
-| Sun, Dec 27 | CAR at PIT | CAR -2.5         | 57.9%          |
-| Sun, Dec 27 | CLE at BAL | BAL -2.5         | 58.4%          |
-| Sun, Dec 27 | JAX at DAL | DAL +3.5         | 50.3%          |
-| Sun, Dec 27 | LAC at MIA | LAC -3.5         | 53.5%          |
-| Sun, Dec 27 | NE at NYJ  | ★ NYJ -2.5       | 63.9%          |
-| Sun, Dec 27 | SF at KC   | KC +3.5          | 58.4%          |
-| Sun, Dec 27 | TB at ATL  | TB -2.5          | 54.7%          |
-| Sun, Dec 27 | TEN at LV  | LV -2.5          | 54.4%          |
+| Sun, Dec 27 | ARI at NO  | ARI +6.5         | 51.0%          |
+| Sun, Dec 27 | CAR at PIT | CAR -2.5         | 57.1%          |
+| Sun, Dec 27 | CLE at BAL | BAL -2.5         | 58.1%          |
+| Sun, Dec 27 | JAX at DAL | DAL +3.5         | 53.1%          |
+| Sun, Dec 27 | LAC at MIA | LAC -3.5         | 52.2%          |
+| Sun, Dec 27 | NE at NYJ  | ★ NYJ -2.5       | 62.3%          |
+| Sun, Dec 27 | SF at KC   | KC +3.5          | 60.9%          |
+| Sun, Dec 27 | TB at ATL  | TB -2.5          | 58.4%          |
+| Sun, Dec 27 | TEN at LV  | LV -2.5          | 54.0%          |
 | Mon, Dec 28 | NYG at DET | DET -5.5         | 51.8%          |
 
-**Tiebreaker (last game, NYG at DET):** DET 28 - NYG 21, total 49 (market total 50) -- consistent with the DET -5.5 pick.
+**Tiebreaker (last game, NYG at DET):** DET 28 - NYG 22, total 50 (market total 50.5) -- consistent with the DET -5.5 pick.
 
-**Source freshness: DEGRADED.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): inactives. Blocked: none. Not due yet: none. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
+**Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, inactives, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: none. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
 
 `Cover chance` is the picked side's chance to cover. Cover chances exclude ties. When enough lines are available, we compare the middle spread across sportsbooks with the pool spread and account for line moves already reflected in the pick.
 
@@ -44,7 +44,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 | Matchup    | Previous pick   | New pick   | Cover chance   |
 |:-----------|:----------------|:-----------|:---------------|
-| CIN at IND | IND             | CIN        | 50.9%          |
+| CIN at IND | IND             | CIN        | 56.4%          |
 | NYG at DET | NYG             | DET        | 51.8%          |
 | WAS at MIN | WAS             | MIN        | 52.1%          |
 <!-- LATE_WEEK_REFRESH:END -->

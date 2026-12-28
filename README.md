@@ -22,18 +22,18 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Thu, Dec 24 | HOU at PHI | HOU -6.5         | 52.2%          |
 | Fri, Dec 25 | BUF at DEN | DEN +3.5         | 62.5%          |
 | Fri, Dec 25 | GB at CHI  | CHI -3.5         | 57.7%          |
-| Fri, Dec 25 | LA at SEA  | SEA -3.5         | 57.6%          |
-| Sat, Dec 26 | CIN at IND | IND +7.5         | 54.7%          |
+| Fri, Dec 25 | LA at SEA  | SEA -3.5         | 60.3%          |
+| Sat, Dec 26 | CIN at IND | CIN -7.5         | 56.4%          |
 | Sat, Dec 26 | WAS at MIN | MIN -6.5         | 52.1%          |
-| Sun, Dec 27 | ARI at NO  | ARI +6.5         | 54.1%          |
-| Sun, Dec 27 | CAR at PIT | CAR -2.5         | 57.9%          |
-| Sun, Dec 27 | CLE at BAL | BAL -2.5         | 58.4%          |
-| Sun, Dec 27 | JAX at DAL | DAL +3.5         | 50.3%          |
-| Sun, Dec 27 | LAC at MIA | LAC -3.5         | 52.3%          |
-| Sun, Dec 27 | NE at NYJ  | ★ NYJ -2.5       | 62.8%          |
-| Sun, Dec 27 | SF at KC   | KC +3.5          | 58.4%          |
-| Sun, Dec 27 | TB at ATL  | TB -2.5          | 54.7%          |
-| Sun, Dec 27 | TEN at LV  | LV -2.5          | 54.4%          |
+| Sun, Dec 27 | ARI at NO  | ARI +6.5         | 51.0%          |
+| Sun, Dec 27 | CAR at PIT | CAR -2.5         | 57.1%          |
+| Sun, Dec 27 | CLE at BAL | BAL -2.5         | 58.1%          |
+| Sun, Dec 27 | JAX at DAL | DAL +3.5         | 53.1%          |
+| Sun, Dec 27 | LAC at MIA | LAC -3.5         | 52.2%          |
+| Sun, Dec 27 | NE at NYJ  | ★ NYJ -2.5       | 62.3%          |
+| Sun, Dec 27 | SF at KC   | KC +3.5          | 60.9%          |
+| Sun, Dec 27 | TB at ATL  | TB -2.5          | 58.4%          |
+| Sun, Dec 27 | TEN at LV  | LV -2.5          | 54.0%          |
 | Mon, Dec 28 | NYG at DET | DET -5.5         | 51.8%          |
 
 [Open the standalone card](CURRENT_PREDICTIONS.md) for provenance and interpretation.
@@ -47,7 +47,7 @@ close. A close-graded number alone is never grounds to reject a candidate
 (see `AGENTS.md`); it is reported below only as the secondary figure it is.
 
 <!-- ACTIVE_MODEL_STATE:START -->
-Active model: `market_residual` with `weak_stack` features (`c754c8a10e64f2c1`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
+Active model: `market_residual` with `weak_stack` features (`413af19f398b30db`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
 
 - **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.43%** on **1,537 paired games**, week-blocked 95% interval [50.88%, 55.90%].
 - Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.81%** (1,214 of 2,299 non-push games), week-blocked 95% interval [50.87%, 54.87%].
