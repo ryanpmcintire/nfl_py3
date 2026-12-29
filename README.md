@@ -7,34 +7,34 @@ constructs every feature strictly from information available before kickoff,
 and evaluates model choices with nested chronological walk-forward tests.
 
 <!-- CURRENT_PREDICTIONS:START -->
-## Current ATS forecast: 2026 Week 16
+## Current ATS forecast: 2026 Week 17
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
-Active model: weak stack (market residual). Its distinct close-graded chronological 2018-2025 evaluation classified **1,214 of 2,299 non-push games correctly (52.81%)**. The 95% range was 50.87%-54.87%. The model's baseline comparison is the separate opener-graded accuracy rule documented in `docs/opener_evaluation.md`.
+Active model: weak stack (market residual). Its distinct close-graded chronological 2018-2025 evaluation classified **1,222 of 2,315 non-push games correctly (52.79%)**. The 95% range was 50.62%-54.75%. The model's baseline comparison is the separate opener-graded accuracy rule documented in `docs/opener_evaluation.md`.
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** NYJ -2.5 in NE at NYJ. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
+**Best Pick of the week (★):** NO -2.5 in NO at ATL. The pool scores one Best Pick per regular-season week. This pick was provisionally chosen because it has the highest estimated chance to cover among eligible games. Its estimated lead over the other picks is uncertain.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 24 | HOU at PHI | HOU -6.5         | 52.2%          |
-| Fri, Dec 25 | BUF at DEN | DEN +3.5         | 62.5%          |
-| Fri, Dec 25 | GB at CHI  | CHI -3.5         | 57.7%          |
-| Fri, Dec 25 | LA at SEA  | SEA -3.5         | 60.3%          |
-| Sat, Dec 26 | CIN at IND | CIN -7.5         | 56.4%          |
-| Sat, Dec 26 | WAS at MIN | MIN -6.5         | 52.1%          |
-| Sun, Dec 27 | ARI at NO  | ARI +6.5         | 51.0%          |
-| Sun, Dec 27 | CAR at PIT | CAR -2.5         | 57.1%          |
-| Sun, Dec 27 | CLE at BAL | BAL -2.5         | 58.1%          |
-| Sun, Dec 27 | JAX at DAL | DAL +3.5         | 53.1%          |
-| Sun, Dec 27 | LAC at MIA | LAC -3.5         | 52.2%          |
-| Sun, Dec 27 | NE at NYJ  | ★ NYJ -2.5       | 62.3%          |
-| Sun, Dec 27 | SF at KC   | KC +3.5          | 60.9%          |
-| Sun, Dec 27 | TB at ATL  | TB -2.5          | 58.4%          |
-| Sun, Dec 27 | TEN at LV  | LV -2.5          | 54.0%          |
-| Mon, Dec 28 | NYG at DET | DET -5.5         | 51.8%          |
+| Thu, Dec 31 | BAL at CIN | BAL +8.5         | 54.3%          |
+| Sat, Jan 02 | KC at LAC  | LAC +6.5         | 50.4%          |
+| Sat, Jan 02 | WAS at JAX | WAS +6.5         | 50.1%          |
+| Sun, Jan 03 | BUF at MIA | MIA +16.5        | 55.3%          |
+| Sun, Jan 03 | DEN at NE  | DEN -3.5         | 50.1%          |
+| Sun, Jan 03 | DET at CHI | DET +4.5         | 53.3%          |
+| Sun, Jan 03 | IND at CLE | CLE -4.5         | 52.6%          |
+| Sun, Jan 03 | LA at TB   | TB +3.5          | 52.1%          |
+| Sun, Jan 03 | LV at ARI  | LV -5.5          | 51.2%          |
+| Sun, Jan 03 | MIN at NYJ | NYJ +4.5         | 51.8%          |
+| Sun, Jan 03 | NO at ATL  | ★ NO -2.5        | 61.8%          |
+| Sun, Jan 03 | NYG at DAL | NYG +3.5         | 51.8%          |
+| Sun, Jan 03 | PHI at SF  | SF -17.5         | 51.5%          |
+| Sun, Jan 03 | PIT at TEN | PIT -1.5         | 50.6%          |
+| Sun, Jan 03 | SEA at CAR | SEA -3.5         | 50.6%          |
+| Mon, Jan 04 | HOU at GB  | GB -3.5          | 51.1%          |
 
 [Open the standalone card](CURRENT_PREDICTIONS.md) for provenance and interpretation.
 <!-- CURRENT_PREDICTIONS:END -->
@@ -47,10 +47,10 @@ close. A close-graded number alone is never grounds to reject a candidate
 (see `AGENTS.md`); it is reported below only as the secondary figure it is.
 
 <!-- ACTIVE_MODEL_STATE:START -->
-Active model: `market_residual` with `weak_stack` features (`dbd6b20744d077fe`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
+Active model: `market_residual` with `weak_stack` features (`21e9e587a83aa128`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
 
 - **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.43%** on **1,537 paired games**, week-blocked 95% interval [50.88%, 55.90%].
-- Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.81%** (1,214 of 2,299 non-push games), week-blocked 95% interval [50.87%, 54.87%].
+- Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.79%** (1,222 of 2,315 non-push games), week-blocked 95% interval [50.62%, 54.75%].
 
 Neither figure is a game-specific probability, and neither is proof of a profitable or stable market edge (see `AGENTS.md`).
 <!-- ACTIVE_MODEL_STATE:END -->
