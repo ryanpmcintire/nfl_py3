@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-29T21:04:33.322717+00:00`
+Refreshed at: `2026-12-29T21:05:43.242267+00:00`
 
 ## Start here
 
@@ -21,17 +21,11 @@ Refreshed at: `2026-12-29T21:04:33.322717+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `a48db1323d0c` — Republish the site with the latest settled results
-- Pending change set: 606 paths
+- Baseline commit: `4d42398e51e2` — Lock Week 17, guard the weekly run against overlap, pool panel after Week 16
+- Pending change set: 595 paths
   - `M  HANDOFF.md`
-  - `M  ROADMAP.md`
-  - `M  docs/findings.html`
-  - `M  docs/history.html`
-  - `M  docs/index.html`
-  - `M  docs/lanes/README.md`
-  - `A  docs/lanes/week17-tuesday-2026-12-29.md`
+  - `M  docs/lanes/week17-tuesday-2026-12-29.md`
   - ` M docs/lead64_freshness_audit.md`
-  - `M  docs/model.html`
   - ` M docs/move_reasons.json`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
@@ -43,7 +37,13 @@ Refreshed at: `2026-12-29T21:04:33.322717+00:00`
   - ` M scripts/mod23_unit6b.py`
   - ` M scripts/mod23_unit8.py`
   - ` M scripts/mod23_unit8_span.py`
-  - ...and 586 more
+  - ` M scripts/mod23_unit9b.py`
+  - ` M scripts/mod24_u1.py`
+  - ` M scripts/mod24_u2.py`
+  - ` M scripts/mod24_u2b.py`
+  - ` M scripts/mod24_u7a.py`
+  - ` M scripts/mod24_u7b.py`
+  - ...and 575 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always

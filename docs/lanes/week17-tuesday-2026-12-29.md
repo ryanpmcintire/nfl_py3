@@ -3,7 +3,8 @@
 ## Goal
 Lock and publish Week 17 on the pool lines the same Tuesday, and bring the pool panel to Week 16. Done = card and site on Week 17, panel reads After Week 16, pushed.
 
-## State (2026-12-29 16:20 ET)
+## State (2026-12-29 16:05 ET)
+- **Pushed.** 4d42398e at 16:03 ET (fixes, pool panel, lane). Gates: durable tests 1,645 passed; ruff and mypy clean on the edited files (repo-wide ruff and mypy counts are from files this change did not touch).
 - **Board.** Measured in Chrome 14:21 ET, two reads agree: data/splash/2026_week17_20261229_1421.json, 16 games, deadline Sun Jan 3 4:00 PM ET, tiebreaker HOU at GB. Entry had 0 of 16 picks; nothing was changed on Splash.
 - **Lock.** Second run `--run-job weekly_lock` 15:08-15:52 ET: recorded_and_verified, 16 games; all 16 card lines equal the Splash lines; `card-ledger-check` no disagreements.
 - **Picks.** BAL +8.5, LAC +6.5, WAS +6.5, MIA +16.5, DEN -3.5, DET +4.5, CLE -4.5, TB +3.5, LV -5.5, NYJ +4.5, NO -2.5 (Best Pick, 61.8%), NYG +3.5, SF -17.5, PIT -1.5, SEA -3.5, GB -3.5; tiebreaker 40.
