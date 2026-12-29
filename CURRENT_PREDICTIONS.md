@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 16
 
-Published from the synchronized weak stack model, 2026-12-27 17:30 UTC.
+Published from the synchronized weak stack model, 2026-12-28 17:23 UTC.
 
-<!-- publication: model_id=413af19f398b30db published_at_utc=2026-12-27T17:30:15.960210+00:00 -->
+<!-- publication: model_id=dbd6b20744d077fe published_at_utc=2026-12-28T17:23:37.981827+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -10,7 +10,7 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** NYJ -2.5 in NE at NYJ. The pool scores one Best Pick per regular-season week. This pick was the Tuesday star, held until the Sunday-morning re-nomination moves it.
+**Best Pick of the week (★):** NYJ -2.5 in NE at NYJ. The pool scores one Best Pick per regular-season week. This pick was the star this card carried when the picks locked; once a game is past its deadline the star stays where the pool saw it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
