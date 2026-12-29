@@ -19,6 +19,7 @@ from nfl_ats.cli_common import (
     _registry_root,
 )
 from nfl_ats.handoff import check_session_handoff, write_session_handoff
+from nfl_ats.io import exclusive_run_lock
 from nfl_ats.lockday_package import capture_ledger_state, write_decision_package
 from nfl_ats.preflight import preflight_exit_code, run_preflight
 from nfl_ats.snapshots import describe_snapshot, latest_snapshot
@@ -113,9 +114,20 @@ def parse_weekly_run_request(args: argparse.Namespace) -> WeeklyRunRequest:
     )
 
 
+WEEKLY_RUN_LOCK_FILENAME = "weekly_run.lock"
+
+
 def orchestrate_weekly_run(request: WeeklyRunRequest) -> dict[str, Any]:
 
     artifacts_root = _artifacts_root()
+    if request.dry_run:
+        return _orchestrate_weekly_run(request, artifacts_root)
+    with exclusive_run_lock(artifacts_root / WEEKLY_RUN_LOCK_FILENAME, what="weekly-run"):
+        return _orchestrate_weekly_run(request, artifacts_root)
+
+
+def _orchestrate_weekly_run(request: WeeklyRunRequest, artifacts_root: Path) -> dict[str, Any]:
+
     write_package = bool(request.record_decisions) and not bool(request.no_package)
     ledgers_before = capture_ledger_state(artifacts_root) if write_package else None
     summary: dict[str, Any] = {}

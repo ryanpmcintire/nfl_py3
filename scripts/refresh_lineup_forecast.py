@@ -4,10 +4,15 @@ import argparse
 import json
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
+import pandas as pd
+
 from nfl_ats.active_model import load_active_ats_model
+from nfl_ats.market_data import POOL_TIMEZONE
 from nfl_ats.public_board import active_artifact_path
+from nfl_ats.snapshots import latest_snapshot, load_verified_snapshot
 
 REPO = Path(__file__).resolve().parents[1]
 UV = REPO / ".tools" / "uv.exe"
@@ -29,6 +34,18 @@ def main(argv: list[str] | None = None) -> int:
     metadata = json.loads((forecast / "metadata.json").read_text(encoding="utf-8"))
     season = int(metadata["season"])
     week = int(metadata["week"])
+    schedules, _ = load_verified_snapshot(latest_snapshot(REPO / "data" / "raw"))
+    week_games = schedules.loc[
+        schedules["season"].astype(int).eq(season) & schedules["week"].astype(int).eq(week)
+    ]
+    today = datetime.now(tz=POOL_TIMEZONE).date()
+    last_game_day = pd.to_datetime(week_games["gameday"]).dt.date.max()
+    if week_games.empty or last_game_day < today:
+        raise SystemExit(
+            f"Refusing to refresh lineups for {season} week {week}: its last game day "
+            f"({last_game_day}) has passed, so the weekly lock has not yet moved the active "
+            "forecast to the new week"
+        )
     command = [
         str(UV),
         "run",

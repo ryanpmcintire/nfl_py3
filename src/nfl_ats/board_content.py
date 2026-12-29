@@ -2755,10 +2755,20 @@ def _load_pool_outlook(
             f"This outlook is from after Week {weeks_played} and has not been "
             "refreshed for later games."
         )
+    ahead = sum(1 for total in totals if total > points)
+    level = sum(1 for total in totals if total == points) - 1
+    level_text = (
+        ""
+        if level <= 0
+        else f" and {level} {'other is' if level == 1 else 'others are'} level with us"
+    )
     gap_text = (
         "We lead the entries counted."
         if gap <= 0
-        else f"{gap} {'point' if gap == 1 else 'points'} behind the leader, who has {leader}."
+        else (
+            f"{gap} {'point' if gap == 1 else 'points'} behind the leader, who has {leader}. "
+            f"{ahead} {'entry is' if ahead == 1 else 'entries are'} ahead of us{level_text}."
+        )
     )
     coin_low = _binomial_quantile(games_played, 0.05)
     coin_high = _binomial_quantile(games_played, 0.95)

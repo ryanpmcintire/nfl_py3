@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import sys
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -88,6 +89,42 @@ def file_lock(path: Path, *, timeout: float = 60.0, poll: float = 0.05) -> Itera
         yield
     finally:
         lock_path.unlink(missing_ok=True)
+
+
+class RunInProgressError(ValueError):
+    pass
+
+
+@contextmanager
+def exclusive_run_lock(path: Path, *, what: str) -> Iterator[None]:
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_RDWR | os.O_CREAT)
+    try:
+        try:
+            if sys.platform == "win32":
+                import msvcrt
+
+                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise RunInProgressError(
+                f"Another {what} is already running (it holds {path}); "
+                "refusing to start a second one beside it"
+            ) from error
+        try:
+            yield
+        finally:
+            if sys.platform == "win32":
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
 
 
 def render_json(payload: dict[str, Any]) -> str:

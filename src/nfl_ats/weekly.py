@@ -609,8 +609,15 @@ def _cli_runner(command: Sequence[str]) -> dict[str, Any]:
 
     args = cli.build_parser().parse_args(list(command))
     buffer = io.StringIO()
-    with redirect_stdout(buffer):
-        args.handler(args)
+    try:
+        with redirect_stdout(buffer):
+            args.handler(args)
+    except SystemExit as stop:
+        if stop.code not in (0, None):
+            print(buffer.getvalue().rstrip(), file=sys.stderr)
+            raise WeeklyRunError(
+                f"{command[0]} exited with status {stop.code}; its own output is printed above"
+            ) from stop
     text = buffer.getvalue().strip()
     return _final_json_document(text) if text else {}
 
