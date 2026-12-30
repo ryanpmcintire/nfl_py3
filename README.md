@@ -15,16 +15,16 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 
 **Production policy active:** one calibrated probability combines the model, situational evidence and available line movement to choose each side.
 
-**Best Pick of the week (★):** NO -2.5 in NO at ATL. The pool scores one Best Pick per regular-season week. This pick was provisionally chosen because it has the highest estimated chance to cover among eligible games. Its estimated lead over the other picks is uncertain.
+**Best Pick of the week (★):** NO -2.5 in NO at ATL. The pool scores one Best Pick per regular-season week. This pick was the Tuesday star, held until the Sunday-morning re-nomination moves it.
 
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
-| Thu, Dec 31 | BAL at CIN | BAL +8.5         | 54.3%          |
-| Sat, Jan 02 | KC at LAC  | LAC +6.5         | 50.4%          |
-| Sat, Jan 02 | WAS at JAX | WAS +6.5         | 50.1%          |
+| Thu, Dec 31 | BAL at CIN | BAL +8.5         | 54.0%          |
+| Sat, Jan 02 | KC at LAC  | LAC +6.5         | 50.7%          |
+| Sat, Jan 02 | WAS at JAX | WAS +6.5         | 50.4%          |
 | Sun, Jan 03 | BUF at MIA | MIA +16.5        | 55.3%          |
 | Sun, Jan 03 | DEN at NE  | DEN -3.5         | 50.1%          |
-| Sun, Jan 03 | DET at CHI | DET +4.5         | 53.3%          |
+| Sun, Jan 03 | DET at CHI | DET +4.5         | 53.2%          |
 | Sun, Jan 03 | IND at CLE | CLE -4.5         | 52.6%          |
 | Sun, Jan 03 | LA at TB   | TB +3.5          | 52.1%          |
 | Sun, Jan 03 | LV at ARI  | LV -5.5          | 51.2%          |
@@ -47,7 +47,7 @@ close. A close-graded number alone is never grounds to reject a candidate
 (see `AGENTS.md`); it is reported below only as the secondary figure it is.
 
 <!-- ACTIVE_MODEL_STATE:START -->
-Active model: `market_residual` with `weak_stack` features (`21e9e587a83aa128`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
+Active model: `market_residual` with `weak_stack` features (`a3b76884eaf94a54`), regressor `ridge`, ridge alpha `10.0`, calibration `none`.
 
 - **Opener-graded, probability-rule accuracy (the pool-relevant grade -- picks lock Tuesday against a frozen line):** **53.43%** on **1,537 paired games**, week-blocked 95% interval [50.88%, 55.90%].
 - Close-graded accuracy (secondary -- the market's sharpest, and least representative, decision point): **52.79%** (1,222 of 2,315 non-push games), week-blocked 95% interval [50.62%, 54.75%].

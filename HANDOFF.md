@@ -6,7 +6,7 @@ index, not a substitute for inspecting them.
 
 Handoff schema: `1`
 
-Refreshed at: `2026-12-29T21:05:43.242267+00:00`
+Refreshed at: `2026-12-30T23:53:08.161433+00:00`
 
 ## Start here
 
@@ -21,11 +21,15 @@ Refreshed at: `2026-12-29T21:05:43.242267+00:00`
 ## Commit context before this refresh
 
 - Branch: `master`
-- Baseline commit: `4d42398e51e2` — Lock Week 17, guard the weekly run against overlap, pool panel after Week 16
-- Pending change set: 595 paths
-  - `M  HANDOFF.md`
-  - `M  docs/lanes/week17-tuesday-2026-12-29.md`
+- Baseline commit: `25e2851433bc` — Record the Week 17 push and gate results in the lane
+- Pending change set: 606 paths
+  - `M  CURRENT_PREDICTIONS.md`
+  - ` M README.md`
+  - `M  docs/findings.html`
+  - `M  docs/history.html`
+  - `M  docs/index.html`
   - ` M docs/lead64_freshness_audit.md`
+  - `M  docs/model.html`
   - ` M docs/move_reasons.json`
   - ` M scripts/eng54_served_regrade.py`
   - ` M scripts/futures_anchor.py`
@@ -39,11 +43,7 @@ Refreshed at: `2026-12-29T21:05:43.242267+00:00`
   - ` M scripts/mod23_unit8_span.py`
   - ` M scripts/mod23_unit9b.py`
   - ` M scripts/mod24_u1.py`
-  - ` M scripts/mod24_u2.py`
-  - ` M scripts/mod24_u2b.py`
-  - ` M scripts/mod24_u7a.py`
-  - ` M scripts/mod24_u7b.py`
-  - ...and 575 more
+  - ...and 586 more
 
 The baseline commit and pending paths were observed before the automatic refresh.
 They normally describe the parent and contents of the handoff-bearing commit. Always
@@ -52,18 +52,18 @@ trust live Git output after checkout.
 ## Current model evidence
 
 - Status: **SYNCHRONIZED**; linked artifacts present: **true**
-- Model ID: `21e9e587a83aa128`
+- Model ID: `a3b76884eaf94a54`
 - Method/profile/regressor/alpha/calibration: `market_residual` / `weak_stack` / `ridge` / `10.0` / `none`
-- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.43%** on **1,537 games** (`opener_evaluation/20261229T202423Z`)
+- Served-policy baseline (opener-graded probability rule, home-side push applied): **53.43%** on **1,537 games** (`opener_evaluation/20261230T171616Z`)
 - Promoted player-arrest policy component (opener-graded): **53.76%** versus **53.36%** on **1,503 games** (+0.399 accuracy points; `probability_positive=0.8562`); the live card combines this with the coach component in one fitted calibrated probability, while paired prospective tracking continues
 - Secondary close-grade historical classification: **1,222 / 2,315 (52.79%)**
-- Linked forecast: **2026 Week 17**, created `2026-12-29T20:23:58.421431+00:00`
+- Linked forecast: **2026 Week 17**, created `2026-12-30T17:15:56.157348+00:00`
 
 The 52.79% figure is the distinct secondary close-grade historical classification, not the raw-model opener baseline, the promoted player-arrest policy evaluation, a game-specific probability, or proof of a profitable or stable market edge.
 
 ## Last tracked weekly publication
 
-[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 17** from model `21e9e587a83aa128`, published `2026-12-29T20:27:20.115544+00:00`. It is an early, mutable research preview.
+[CURRENT_PREDICTIONS.md](CURRENT_PREDICTIONS.md) contains **2026 Week 17** from model `a3b76884eaf94a54`, published `2026-12-30T17:35:53.087861+00:00`. It is an early, mutable research preview.
 
 ## Local reproducibility inventory
 

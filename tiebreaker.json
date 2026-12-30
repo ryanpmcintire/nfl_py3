@@ -4,9 +4,9 @@
   "comparison_total_blend_k01": 41.331234099540715,
   "consistency_note": "consistent with the GB -3.5 pick",
   "current_median_total": 41.5,
-  "forecast_artifact": "margin_predictions/2026-week-17-20261229T202358Z",
+  "forecast_artifact": "margin_predictions/2026-week-17-20261230T171556Z",
   "game_id": "2026_17_HOU_GB",
-  "generated_at_utc": "2026-12-29T20:27:20.115544+00:00",
+  "generated_at_utc": "2026-12-30T17:35:53.087861+00:00",
   "guess_away": 17,
   "guess_home": 23,
   "home": "GB",
@@ -14,7 +14,7 @@
   "lattice_centre_margin": 5.619674302426631,
   "market_total": 41.5,
   "method_note": "one lattice, one margin, one total -- see docs/tiebreaker.md",
-  "model_id": "21e9e587a83aa128",
+  "model_id": "a3b76884eaf94a54",
   "pick_cover_probability": 0.5391993686430875,
   "pick_push_probability": 0.0,
   "pick_side": "HOME",
@@ -31,7 +31,7 @@
   "total_move_baseline": {
     "blended_total": 40.2291984127913,
     "consistency_note": "consistent with the GB -3.5 pick",
-    "generated_at_utc": "2026-12-29T20:27:20.115544+00:00",
+    "generated_at_utc": "2026-12-30T17:35:53.087861+00:00",
     "guess_away": 17,
     "guess_home": 23,
     "lattice_centre_margin": 5.619674302426631,
@@ -42,9 +42,20 @@
     "pick_spread_line": 3.5,
     "served_total": 40.2291984127913
   },
-  "total_move_fit": null,
-  "total_move_slope": null,
-  "total_move_status": "tuesday_baseline",
+  "total_move_deadline_utc": "2027-01-03T21:00:00+00:00",
+  "total_move_fit": {
+    "path": "artifacts\\tiebreaker_total_move\\fit.json",
+    "sha256": "05f969696ef8a6486c963f828bde358ed1513c639ca377d4c59d3098273f7ea4"
+  },
+  "total_move_quote": {
+    "books": 1,
+    "observed_at_utc": "2026-12-30T23:02:12.135604+00:00",
+    "path": "data\\market\\raw\\20261230T230212Z\\quotes.parquet",
+    "sha256": "ef7eb6940c50a665e4281f4d3c122dc574cd4f21a11e6a089855a996877a5b27"
+  },
+  "total_move_refreshed_at_utc": "2026-12-30T23:45:41.931909+00:00",
+  "total_move_slope": 0.8,
+  "total_move_status": "zero_adjustment",
   "tuesday_total": 41.5,
   "week": 17
 }
