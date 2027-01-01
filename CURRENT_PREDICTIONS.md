@@ -1,8 +1,8 @@
 # NFL ATS predictions: 2026 Week 17
 
-Published from the synchronized weak stack model, 2026-12-31 22:25 UTC.
+Published from the synchronized weak stack model, 2027-01-01 17:30 UTC.
 
-<!-- publication: model_id=dc04440fb8177cce published_at_utc=2026-12-31T22:25:14.504263+00:00 -->
+<!-- publication: model_id=ea82f8ba37a402ad published_at_utc=2027-01-01T17:30:53.310436+00:00 -->
 
 > **Lines, injuries, depth charts, and model inputs may change before kickoff.** Regenerate and republish this card as the week approaches.
 
@@ -15,23 +15,23 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 | Date        | Matchup    | ATS prediction   | Cover chance   |
 |:------------|:-----------|:-----------------|:---------------|
 | Thu, Dec 31 | BAL at CIN | BAL +8.5         | 51.6%          |
-| Sat, Jan 02 | KC at LAC  | KC -6.5          | 53.7%          |
-| Sat, Jan 02 | WAS at JAX | JAX -6.5         | 50.2%          |
-| Sun, Jan 03 | BUF at MIA | MIA +16.5        | 54.2%          |
-| Sun, Jan 03 | DEN at NE  | NE +3.5          | 53.0%          |
-| Sun, Jan 03 | DET at CHI | DET +4.5         | 51.4%          |
-| Sun, Jan 03 | IND at CLE | CLE -4.5         | 54.9%          |
+| Sat, Jan 02 | KC at LAC  | KC -6.5          | 53.3%          |
+| Sat, Jan 02 | WAS at JAX | WAS +6.5         | 50.3%          |
+| Sun, Jan 03 | BUF at MIA | MIA +16.5        | 54.6%          |
+| Sun, Jan 03 | DEN at NE  | NE +3.5          | 52.9%          |
+| Sun, Jan 03 | DET at CHI | DET +4.5         | 51.2%          |
+| Sun, Jan 03 | IND at CLE | CLE -4.5         | 55.3%          |
 | Sun, Jan 03 | LA at TB   | TB +3.5          | 50.7%          |
-| Sun, Jan 03 | LV at ARI  | ARI +5.5         | 50.3%          |
-| Sun, Jan 03 | MIN at NYJ | NYJ +4.5         | 52.9%          |
+| Sun, Jan 03 | LV at ARI  | ARI +5.5         | 50.1%          |
+| Sun, Jan 03 | MIN at NYJ | NYJ +4.5         | 52.8%          |
 | Sun, Jan 03 | NO at ATL  | ★ NO -2.5        | 62.8%          |
 | Sun, Jan 03 | NYG at DAL | NYG +3.5         | 51.4%          |
 | Sun, Jan 03 | PHI at SF  | PHI +17.5        | 53.7%          |
-| Sun, Jan 03 | PIT at TEN | PIT -1.5         | 50.4%          |
-| Sun, Jan 03 | SEA at CAR | CAR +3.5         | 52.1%          |
-| Mon, Jan 04 | HOU at GB  | GB -3.5          | 51.8%          |
+| Sun, Jan 03 | PIT at TEN | PIT -1.5         | 50.3%          |
+| Sun, Jan 03 | SEA at CAR | CAR +3.5         | 52.5%          |
+| Mon, Jan 04 | HOU at GB  | GB -3.5          | 52.0%          |
 
-**Tiebreaker (last game, HOU at GB):** GB 22 - HOU 17, total 39 (market total 41) -- consistent with the GB -3.5 pick.
+**Tiebreaker (last game, HOU at GB):** GB 23 - HOU 17, total 40 (market total 41) -- consistent with the GB -3.5 pick.
 
 **Source freshness: COMPLETE.** Complete: odds opener, odds refresh, injuries nflverse, injuries nflverse timestamps, inactives, projected lineups, referee assignments, pfr transactions, airnow weather. Degraded (allowed fallback): none. Blocked: none. Not due yet: none. Not set up: injuries sportradar. Budgets, fallbacks and source states: `docs/source_freshness_policy.md`.
 
@@ -40,14 +40,13 @@ Active model: weak stack (market residual). Its distinct close-graded chronologi
 <!-- LATE_WEEK_REFRESH:START -->
 ## Late-week refresh
 
-6 picks changed since the Tuesday card. The new picks below replace the corresponding picks above; each keeps its original grading line. Cover chance uses the latest information available before the pick locked.
+5 picks changed since the Tuesday card. The new picks below replace the corresponding picks above; each keeps its original grading line. Cover chance uses the latest information available before the pick locked.
 
 | Matchup    | Previous pick   | New pick   | Cover chance   |
 |:-----------|:----------------|:-----------|:---------------|
-| DEN at NE  | DEN             | NE         | 53.0%          |
-| KC at LAC  | LAC             | KC         | 53.7%          |
-| LV at ARI  | LV              | ARI        | 50.3%          |
+| DEN at NE  | DEN             | NE         | 52.9%          |
+| KC at LAC  | LAC             | KC         | 53.3%          |
+| LV at ARI  | LV              | ARI        | 50.1%          |
 | PHI at SF  | SF              | PHI        | 53.7%          |
-| SEA at CAR | SEA             | CAR        | 52.1%          |
-| WAS at JAX | WAS             | JAX        | 50.2%          |
+| SEA at CAR | SEA             | CAR        | 52.5%          |
 <!-- LATE_WEEK_REFRESH:END -->
